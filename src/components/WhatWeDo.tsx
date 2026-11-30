@@ -3,35 +3,36 @@
 import Reveal from "./Reveal";
 import AnimatedHeading from "./AnimatedHeading";
 import Image from "next/image";
+import Link from "next/link";
 
 const cards = [
+  {
+    title: "Events and Activation",
+    name: "Events & Activations — Live Events, Corporate Summits & Brand Activations by Anthem",
+    alt: "Live events, festivals, and brand activations produced by Anthem",
+    href: "/events-and-activations",
+    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-events.webp",
+  },
+  {
+    title: "Retail",
+    name: "Retail Experiences — Store Design, Pop-Ups & Multi-Store Rollouts by Anthem",
+    alt: "Flagship retail store launch and spatial brand experience by Anthem",
+    href: "/retail",
+    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/projects-ARKS-1.webp",
+  },
+  {
+    title: "Amplify",
+    name: "Anthem Amplify — Creators, Seeding, Media & Brand Production by Anthem",
+    alt: "Digital campaigns, creator collaborations, and content production by Anthem",
+    href: "/amplify",
+    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-digital.webp",
+  },
   {
     title: "Owned IPs",
     name: "Owned IPs — Cultural & Lifestyle Platforms by Anthem",
     alt: "Owned IPs and cultural lifestyle festivals curated by Anthem",
-    href: "/services#owned-ips",
+    href: "/our-work#owned-ips",
     img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-owned-ip.webp",
-  },
-  {
-    title: "Events",
-    name: "Live Events & Large-Scale Productions by Anthem",
-    alt: "Live events, festivals, and corporate experiences produced by Anthem",
-    href: "/services#events",
-    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-events.webp",
-  },
-  {
-    title: "Experiential Brand Activation",
-    name: "Experiential Brand Activations by Anthem",
-    alt: "Immersive experiential brand activation and consumer engagement by Anthem",
-    href: "/services#experiential",
-    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-brand-activation.webp",
-  },
-  {
-    title: "Digital",
-    name: "Digital & Creator-Led Campaigns by Anthem",
-    alt: "Digital campaigns, creator collaborations, and content production by Anthem",
-    href: "/services#digital",
-    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-digital.webp",
   },
 ];
 
@@ -64,7 +65,7 @@ export default function WhatWeDo() {
         <div className="grid gap-5 sm:grid-cols-2">
           {cards.map((card, i) => (
             <Reveal key={card.title} delay={0.08 * i}>
-              <a
+              <Link
                 href={card.href}
                 className="group relative block overflow-hidden rounded-2xl border border-border transition-transform duration-300 hover:scale-[1.02]"
               >
@@ -86,7 +87,7 @@ export default function WhatWeDo() {
                     {card.title}
                   </h3>
                 </div>
-              </a>
+              </Link>
             </Reveal>
           ))}
         </div>

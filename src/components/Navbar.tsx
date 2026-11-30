@@ -5,8 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const serviceLinks = [
+  { label: "Events & Activations", href: "/events-and-activations" },
+  { label: "Retail", href: "/retail" },
+  { label: "Amplify", href: "/amplify" },
+];
+
 const links = [
   { label: "Home", href: "/", kind: "route" as const },
+  { label: "Services", href: "/#what-we-do", kind: "dropdown" as const },
   { label: "Our Work", href: "/our-work", kind: "route" as const },
   { label: "Careers", href: "/careers", kind: "route" as const },
   { label: "Contact Us", href: "/#enquiry", kind: "hash" as const },
@@ -82,32 +89,65 @@ export default function Navbar() {
 
         {/* desktop */}
         <ul className="hidden items-center gap-6 lg:flex">
-          {links.map((l) => (
-            <li key={l.href} className="relative">
-              <Link
-                href={resolve(l)}
-                className="group relative font-body text-sm text-muted transition-colors hover:text-foreground"
-              >
-                {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
-              </Link>
-
-              {l.label === "Contact Us" && (
-                <span
-                  className="absolute right-0 top-full mt-3 whitespace-nowrap pointer-events-none"
-                  style={{ animation: "badge-appear 0.4s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both" }}
+          {links.map((l) =>
+            l.kind === "dropdown" ? (
+              <li key={l.label} className="group/services relative">
+                <button
+                  type="button"
+                  className="group relative flex cursor-pointer items-center gap-1.5 font-body text-sm text-muted transition-colors hover:text-foreground"
                 >
-                  <span className="absolute -top-[5px] right-4 h-2.5 w-2.5 rotate-45 bg-accent" />
-                  <span
-                    className="relative block rounded-2xl rounded-tr-sm bg-accent px-3.5 py-1.5 font-hand text-xs text-black font-medium shadow-[0_2px_12px_var(--accent-glow)]"
-                    style={{ animation: "badge-bounce 2.5s ease-in-out infinite" }}
-                  >
-                    Hit us up
+                  {l.label}
+                  <span className="text-[10px] transition-transform duration-200 group-hover/services:rotate-180">
+                    ▾
                   </span>
-                </span>
-              )}
-            </li>
-          ))}
+                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover/services:w-full" />
+                </button>
+                <div className="pointer-events-none invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-200 group-hover/services:pointer-events-auto group-hover/services:visible group-hover/services:opacity-100 group-focus-within/services:pointer-events-auto group-focus-within/services:visible group-focus-within/services:opacity-100">
+                  <ul className="w-56 rounded-2xl border border-white/10 bg-black/90 p-2 shadow-2xl backdrop-blur-xl">
+                    {serviceLinks.map((sl) => (
+                      <li key={sl.href}>
+                        <Link
+                          href={sl.href}
+                          className={`block rounded-xl px-3.5 py-2.5 font-body text-sm transition-colors ${
+                            pathname === sl.href
+                              ? "bg-accent/15 text-accent"
+                              : "text-muted hover:bg-white/[0.06] hover:text-foreground"
+                          }`}
+                        >
+                          {sl.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ) : (
+              <li key={l.href} className="relative">
+                <Link
+                  href={resolve(l)}
+                  className="group relative font-body text-sm text-muted transition-colors hover:text-foreground"
+                >
+                  {l.label}
+                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
+                </Link>
+
+                {l.label === "Contact Us" && (
+                  <span
+                    className="absolute right-0 top-full mt-3 whitespace-nowrap pointer-events-none"
+                    style={{ animation: "badge-appear 0.4s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both" }}
+                  >
+                    <span className="absolute -top-[5px] right-4 h-2.5 w-2.5 rotate-45 bg-accent" />
+                    <span
+                      className="relative block rounded-2xl rounded-tr-sm bg-accent px-3.5 py-1.5 font-hand text-xs text-black font-medium shadow-[0_2px_12px_var(--accent-glow)]"
+                      style={{ animation: "badge-bounce 2.5s ease-in-out infinite" }}
+                    >
+                      Hit us up
+                    </span>
+                  </span>
+                )}
+              </li>
+            ),
+          )}
         </ul>
 
         {/* mobile toggle */}
@@ -151,6 +191,31 @@ export default function Navbar() {
         <div className="overflow-hidden">
           <ul className="container-x flex flex-col py-3 divide-y divide-border/30">
             {links.map((l) => {
+              if (l.kind === "dropdown") {
+                return (
+                  <li key={l.label} className="py-3.5">
+                    <span className="block font-body text-xs uppercase tracking-wider text-muted-2 mb-2">
+                      {l.label}
+                    </span>
+                    <div className="flex flex-col gap-1 pl-3">
+                      {serviceLinks.map((sl) => (
+                        <Link
+                          key={sl.href}
+                          href={sl.href}
+                          onClick={() => setOpen(false)}
+                          className={`py-2 font-body text-base transition-colors ${
+                            pathname === sl.href
+                              ? "text-accent font-medium"
+                              : "text-muted hover:text-foreground"
+                          }`}
+                        >
+                          {sl.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </li>
+                );
+              }
               const href = resolve(l);
               const isActive = pathname === href;
               return (

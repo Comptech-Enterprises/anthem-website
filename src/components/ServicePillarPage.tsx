@@ -1,0 +1,206 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import Reveal from "./Reveal";
+import { getCase } from "@/data/cases";
+import type { ServicePillar } from "@/data/service-pillars";
+
+export default function ServicePillarPage({ pillar }: { pillar: ServicePillar }) {
+  const linkedCases = pillar.caseSlugs
+    .map((slug) => getCase(slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+  return (
+    <div className="relative overflow-hidden pt-32 pb-24 sm:pt-36">
+      <div className="container-x space-y-24">
+        {/* 1. Glassmorphism Hero */}
+        <section className="relative overflow-hidden rounded-3xl border border-white/10">
+          <div className="relative min-h-[460px] w-full sm:min-h-[540px]">
+            <Image
+              src={pillar.heroImage}
+              alt={pillar.heroAlt}
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25" />
+
+            <div className="relative z-10 flex min-h-[460px] items-end p-6 sm:min-h-[540px] sm:p-10 lg:p-14">
+              <div className="max-w-2xl rounded-2xl border border-white/15 bg-black/45 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:p-10">
+                <p className="mb-4 flex items-center gap-3 font-hand text-lg text-accent">
+                  <span className="h-px w-10 bg-accent" aria-hidden="true" />
+                  {pillar.eyebrow}
+                </p>
+
+                <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                  {pillar.titlePrefix}{" "}
+                  <span className="text-gradient">{pillar.titleHighlight}</span>
+                </h1>
+
+                <p className="mt-5 font-body text-base leading-relaxed text-white/85 sm:text-lg">
+                  {pillar.intro}
+                </p>
+
+                <div className="mt-7">
+                  <a
+                    href="#enquiry"
+                    className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 font-display text-sm font-semibold text-white transition-colors hover:bg-accent/90"
+                  >
+                    Get in Touch
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Capabilities — Frosted Glass Grid */}
+        <section aria-label={`${pillar.eyebrow} Capabilities`}>
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-10 lg:p-14">
+            <div className="pointer-events-none absolute inset-0 z-0">
+              <Image
+                src={pillar.secondaryImage}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="scale-110 object-cover opacity-25 blur-2xl"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/65 to-black/85" />
+            </div>
+
+            <div className="relative z-10">
+              <Reveal>
+                <div className="mb-12 max-w-2xl">
+                  <p className="mb-3 flex items-center gap-3 font-hand text-lg text-accent">
+                    <span className="h-px w-10 bg-accent" aria-hidden="true" />
+                    What We Do
+                  </p>
+                  <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+                    Our <span className="text-gradient">{pillar.eyebrow}</span> Capabilities
+                  </h2>
+                </div>
+              </Reveal>
+
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {pillar.items.map((item, i) => (
+                  <Reveal key={item.title} delay={i * 0.04}>
+                    <div className="h-full rounded-2xl border border-white/[0.12] bg-white/[0.05] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl transition-colors duration-300 hover:border-accent/50 hover:bg-white/[0.08]">
+                      <span className="mb-4 block font-display text-sm font-semibold text-accent">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 font-body text-sm leading-relaxed text-white/75">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Selected Work */}
+        {linkedCases.length > 0 && (
+          <section className="border-t border-border pt-16" aria-label="Selected Work">
+            <Reveal>
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="mb-3 flex items-center gap-3 font-hand text-lg text-accent">
+                    <span className="h-px w-10 bg-accent" aria-hidden="true" />
+                    Selected Work
+                  </p>
+                  <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+                    Ideas We&apos;ve <span className="text-gradient">Brought to Life</span>
+                  </h2>
+                </div>
+                <Link
+                  href="/our-work"
+                  className="font-body text-sm font-medium text-accent hover:underline"
+                >
+                  Explore all work →
+                </Link>
+              </div>
+            </Reveal>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {linkedCases.map((c, i) => (
+                <Reveal key={c.slug} delay={i * 0.06}>
+                  <Link
+                    href={`/services/${c.slug}`}
+                    className="group relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-white/[0.04] p-7 backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:shadow-[0_28px_80px_-32px_var(--accent-glow)]"
+                  >
+                    {c.media[0] && (
+                      <div className="pointer-events-none absolute inset-0 z-0 opacity-15 transition-opacity duration-500 group-hover:opacity-30">
+                        <Image
+                          src={c.media[0]}
+                          alt={c.mediaMeta?.[0]?.alt ?? `${c.title} — ${c.company}`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className={`object-cover ${c.bgPosition || "object-center"}`}
+                        />
+                      </div>
+                    )}
+
+                    <span className="relative z-10 self-end rounded-full border border-border/70 bg-background/70 px-3 py-1 font-body text-[10px] uppercase tracking-[0.14em] text-muted-2 group-hover:border-accent/50 group-hover:text-accent">
+                      {c.tags[0]}
+                    </span>
+
+                    <div className="relative z-10 mt-6 flex flex-1 flex-col">
+                      <h3 className="font-display text-xl font-semibold text-foreground">
+                        {c.title}
+                      </h3>
+                      <p className="mt-2.5 font-body text-sm leading-relaxed text-muted">
+                        {c.summary}
+                      </p>
+                      <span className="mt-auto flex items-center gap-2 border-t border-border/50 pt-6 font-body text-sm font-medium text-accent">
+                        View case study
+                        <span className="transition-transform duration-300 group-hover:translate-x-1">
+                          →
+                        </span>
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 4. Explore Other Verticals */}
+        <section className="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-body text-sm text-muted-2">Also explore:</span>
+            {pillar.otherPillars.map((op) => (
+              <Link
+                key={op.href}
+                href={op.href}
+                className="rounded-full border border-border px-4 py-2 font-body text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
+              >
+                {op.name}
+              </Link>
+            ))}
+            <Link
+              href="/our-work#owned-ips"
+              className="rounded-full border border-border px-4 py-2 font-body text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
+            >
+              Owned IPs
+            </Link>
+          </div>
+
+          <a
+            href="#enquiry"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-display text-sm font-semibold text-white transition-colors hover:bg-accent/90"
+          >
+            Get in Touch
+          </a>
+        </section>
+      </div>
+    </div>
+  );
+}
