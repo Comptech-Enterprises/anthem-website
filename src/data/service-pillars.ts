@@ -54,9 +54,9 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     metaTitle:
       "Events & Activations Agency India — Brand Activations, Live Events & Experiential Marketing | Anthem",
     metaDescription:
-      "Anthem is an experiential marketing agency in India with 150+ brand activations, live events, corporate conferences, immersive installations, roadshows and trade shows delivered across 30+ cities including Delhi NCR, Mumbai and Bengaluru.",
+      "Anthem is an experiential marketing agency in India. 150+ brand activations, live events, corporate conferences, immersive installations, roadshows and trade shows across 30+ cities including Delhi NCR, Mumbai and Bengaluru.",
     intro:
-      "Anthem is an experiential events and brand activation agency that has produced over 150 large-scale experiences across 30+ Indian cities and international markets. From multi-day festivals and executive summits to immersive brand worlds and multi-city roadshows, we handle concept, production and on-ground delivery end to end.",
+      "We have produced over 150 large-scale brand experiences across 30+ Indian cities and international markets. Festivals, executive summits, immersive brand worlds, multi-city roadshows. Concept to production to on-ground delivery, all under one roof.",
     heroImage: `${R2}/what-we-do-events.webp`,
     heroAlt: "Live events, festivals, and large-scale brand productions by Anthem",
     secondaryImage: `${R2}/what-we-do-brand-activation.webp`,
@@ -64,35 +64,35 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     items: [
       {
         title: "Brand Activations",
-        desc: "On-ground brand activation campaigns including product sampling, consumer engagement, mall activations, campus connect programs and venue-based launches. We design activations that drive measurable footfall, trials and brand recall across FMCG, spirits, tech and lifestyle categories.",
+        desc: "Product sampling, consumer engagement, mall activations, campus programs, venue-based launches. We build activations that get people to show up, try the product and talk about it. FMCG, spirits, tech, lifestyle.",
       },
       {
         title: "Large-scale and Live Events",
-        desc: "End-to-end production of festivals, concerts, ticketed IPs and mass-audience live events. Anthem has delivered large-scale experiences for audiences of 5,000 to 50,000+, handling creative direction, artist management, staging and crowd logistics from concept to execution.",
+        desc: "Festivals, concerts, ticketed IPs, mass-audience experiences. We have done events for 5,000 people and events for 50,000+. Creative direction, artist management, staging, crowd logistics, all handled in-house.",
       },
       {
         title: "Conferences, Summits & Corporate Events",
-        desc: "Corporate conference management including leadership summits, annual offsites, award ceremonies, dealer meets and partner conferences. Our team manages delegate registration, AV production, speaker coordination and post-event reporting for organisations such as BCG, Diageo and Google.",
+        desc: "Leadership summits, annual offsites, award nights, dealer meets, partner conferences. Delegate registration, AV production, speaker coordination, post-event reporting. We have delivered for BCG, Diageo and Google.",
       },
       {
         title: "Roadshows & Outreach",
-        desc: "Multi-city roadshow planning and execution across India, including mobile experiential units, college outreach tours, community engagement drives and regional product launches. Roadshows are designed for scalable, city-by-city rollout with consistent branding.",
+        desc: "Multi-city tours across India. Mobile experiential units, college outreach, community drives, regional product launches. Same branding, same quality, city after city.",
       },
       {
         title: "Event Production & Management",
-        desc: "Full-service event production covering venue scouting, stage design, sound and lighting engineering, artist and talent management, local licensing, logistics, on-site crew coordination and live show calling. Anthem's production team operates across 30+ Indian cities.",
+        desc: "Venue scouting, stage design, sound and lighting, artist and talent management, local licensing, logistics, crew coordination, live show calling. Our production team works across 30+ Indian cities.",
       },
       {
         title: "Immersive Brand Experiences & Installations",
-        desc: "Design and build of immersive brand worlds, interactive art installations, experience zones and technology-led activations. We create environments that drive dwell time, social sharing and emotional brand connection — from pop-up brand museums to AR/VR-enhanced installations.",
+        desc: "Brand worlds, art installations, experience zones, tech-led activations. Spaces that hold people longer and get shared online. Pop-up museums, AR/VR setups, interactive environments.",
       },
       {
         title: "IP Development",
-        desc: "Creation and scaling of owned and co-created experiential properties with built-in sponsorship and ticketing models. Anthem has developed IPs such as Food Talk India and Explorers Club, formats designed for multi-city scale, repeat editions and long-term brand partnerships.",
+        desc: "We create and scale our own experiential properties. Food Talk India and Explorers Club are formats we built for multi-city runs, ticketing and sponsorship. We apply the same thinking to brand-owned IPs.",
       },
       {
         title: "Exhibitions & Trade Shows",
-        desc: "Exhibition stall design and fabrication, custom pavilions, product showcases, visitor engagement zones and trade show booth management. We handle everything from spatial design to on-ground build and staffing for trade exhibitions across India and international markets.",
+        desc: "Stall design and fabrication, custom pavilions, product showcases, visitor engagement zones. Spatial design through to on-ground build and staffing for trade exhibitions across India and internationally.",
       },
     ],
     caseSlugs: [
@@ -107,57 +107,57 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     faqs: [
       {
         q: "What types of events and brand activations does Anthem produce?",
-        a: "Anthem produces on-ground brand activations, large-scale festivals and live concerts, corporate conferences and leadership summits, multi-city roadshows, immersive brand installations, proprietary IP development, and custom exhibition pavilions. According to the EY-BookMyShow report, India's live events and experiential marketing industry is valued at over ₹13,000 crore, and Anthem operates across all major segments within it.",
+        a: "Brand activations, large-scale festivals, live concerts, corporate conferences, leadership summits, multi-city roadshows, immersive installations, owned IPs and exhibition pavilions. India's live events industry is valued at over ₹13,000 crore (EY-BookMyShow report), and we work across all major segments.",
       },
       {
         q: "Which cities does Anthem execute events and activations in?",
-        a: "Headquartered in Delhi NCR with offices in Mumbai and Bengaluru, Anthem has delivered 150+ brand experiences across 30+ Indian cities including Hyderabad, Pune, Chennai, Kolkata, Jaipur and Goa, as well as international markets.",
+        a: "We are headquartered in Delhi NCR with offices in Mumbai and Bengaluru. So far we have delivered 150+ brand experiences across 30+ Indian cities, including Hyderabad, Pune, Chennai, Kolkata, Jaipur and Goa, plus international markets.",
       },
       {
         q: "Does Anthem manage end-to-end event production?",
-        a: "Yes. Anthem's production team handles venue scouting, stage and spatial design, sound and lighting engineering, artist and talent management, local licensing and permissions, logistics, on-site crew coordination and live show calling. We manage the entire event lifecycle from initial creative concept through post-event reporting.",
+        a: "Yes. Our production team covers venue scouting, stage and spatial design, sound and lighting, artist and talent management, local licensing, logistics, crew coordination and live show calling. We take it from the first creative concept all the way through to post-event reporting.",
       },
       {
         q: "Can Anthem build custom experiential IPs for brands?",
-        a: "Yes. Anthem has created and scaled owned experiential properties including Food Talk India and Explorers Club. We design co-created and brand-owned formats built for multi-city scale, repeat editions, ticketing and sponsorship, giving brands a recurring platform for audience engagement.",
+        a: "Yes. We have built and scaled our own properties, including Food Talk India and Explorers Club. We use the same approach for brand-owned formats: multi-city scale, repeat editions, ticketing and sponsorship baked in from day one.",
       },
       {
         q: "What is a brand activation and why do companies invest in it?",
-        a: "A brand activation is a marketing campaign that uses live, in-person experiences to drive consumer interaction with a product or brand. Companies invest in brand activations because experiential marketing generates higher recall rates than traditional advertising — industry data from Freeman shows that 91% of consumers feel more positive about a brand after attending a live event. Anthem designs activations including product sampling, mall pop-ups, campus programs and launch events.",
+        a: "A brand activation is a live, in-person experience designed to get consumers to interact with a product or brand. Companies invest in them because they work. Freeman research shows 91% of consumers feel more positive about a brand after attending a live event. We design activations like product sampling, mall pop-ups, campus programs and launch events.",
       },
       {
         q: "How much does it cost to organise a brand activation or corporate event in India?",
-        a: "Costs vary significantly based on scale, city and format. A single-city brand activation may start from ₹5–10 lakh, while a multi-city roadshow or large-scale corporate conference can range from ₹25 lakh to several crore. Anthem provides detailed proposals after a briefing call, with transparent breakdowns covering venue, production, talent, logistics and staffing.",
+        a: "It depends on scale, city and format. A single-city brand activation can start from ₹5 to 10 lakh. A multi-city roadshow or large corporate conference can range from ₹25 lakh to several crore. We share detailed proposals with transparent breakdowns after a briefing call.",
       },
       {
         q: "What industries does Anthem work with for experiential marketing?",
-        a: "Anthem works across FMCG, spirits and beverages, technology, automotive, luxury, fashion, real estate and financial services. Clients include global brands such as Diageo, BCG, Google and Hendrick's Gin, as well as homegrown companies scaling their consumer engagement through live events and brand activations.",
+        a: "FMCG, spirits and beverages, technology, automotive, luxury, fashion, real estate and financial services. Clients include Diageo, BCG, Google and Hendrick's Gin, alongside homegrown companies looking to grow their consumer engagement through live events.",
       },
       {
-        q: "How does Anthem differ from other event management companies in India?",
-        a: "Anthem combines experiential strategy, in-house creative and end-to-end production under one roof. Unlike traditional event management companies that focus on logistics alone, Anthem integrates brand activation design, IP development, immersive installations and digital amplification through its Amplify vertical — making it a full-service experiential marketing agency rather than a vendor.",
+        q: "How is Anthem different from other event management companies in India?",
+        a: "Most event companies handle logistics. We do that too, but we also do brand strategy, creative, activation design, IP development, immersive installations and digital amplification through Amplify. Everything in-house, one team, no outsourcing the parts that matter.",
       },
       {
         q: "What is experiential marketing and how is it different from event management?",
-        a: "Experiential marketing is a strategy that creates direct, interactive brand experiences designed to build emotional connections and drive consumer action. Event management is a subset — focused on logistics and production. Experiential marketing encompasses the broader strategic layer: brand storytelling, audience targeting, activation design, measurement and digital extension. Anthem operates as an experiential marketing agency, covering both strategy and execution.",
+        a: "Event management is about logistics and production. Getting the stage built, the sound right, the crowd in. Experiential marketing is the layer above that: brand storytelling, audience targeting, activation design, measurement and turning the event into content. We do both.",
       },
     ],
     approach: {
       heading: "How We Build Events That Brands and Audiences",
       headingHighlight: "Remember",
-      lead: "Most event agencies start with a venue and a date. Anthem starts with a brand problem — what do you need your audience to feel, do, or remember? Every activation, festival, summit and roadshow we produce is reverse-engineered from that answer, not from a production checklist.",
+      lead: "Most event agencies start with a venue and a date. We start with a brand problem. What should your audience feel, do or remember? Every activation, festival, summit and roadshow we produce is built backwards from that answer, not from a production checklist.",
       points: [
         {
           title: "Strategy Before Staging",
-          desc: "Every event begins with a brand and audience brief, not a production plan. We identify the experience gap — the moment where a brand message becomes a physical, shareable interaction — and design the format, flow and touchpoints around it. This is what separates experiential marketing from event management.",
+          desc: "Every event starts with a brand and audience brief, not a production plan. We find the experience gap: the moment where a brand message turns into something physical and shareable. Then we design the format, flow and touchpoints around it. That is the difference between experiential marketing and event management.",
         },
         {
           title: "Creative, Production and Content in One Team",
-          desc: "Anthem does not outsource creative to one agency and production to another. Our strategists, designers, spatial producers and show callers work as one team from pitch to post-event wrap. The result: faster execution, fewer hand-offs, and activations where the creative idea survives all the way to the ground.",
+          desc: "We do not outsource creative to one agency and production to another. Strategists, designers, spatial producers and show callers work as one team from pitch to post-event wrap. Faster execution, fewer handoffs, and the creative idea actually makes it to the ground.",
         },
         {
           title: "Every Event Becomes Content",
-          desc: "Through Anthem Amplify, every live moment is built to generate digital reach. We embed creator teams, clipping crews and social-first content producers directly into on-ground activations — so a single brand experience in one city generates weeks of online conversation across platforms.",
+          desc: "Through Anthem Amplify, we build every live moment to generate digital reach. Creator teams, clipping crews and social-first producers are embedded directly into on-ground activations. One brand experience in one city turns into weeks of online conversation.",
         },
       ],
     },
