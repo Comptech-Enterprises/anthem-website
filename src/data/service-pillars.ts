@@ -291,27 +291,27 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     items: [
       {
         title: "Seeding",
-        desc: "Product seeding and gifting programmes that put your product in the right hands before launch day. We design launch kits, build always-on seeding calendars and manage sampling campaigns for FMCG, beauty, spirits and lifestyle brands. Every drop is tracked from dispatch to unboxing post. Seeding drives organic conversation at a fraction of paid media cost and 68% of consumers trust creator recommendations over brand ads (Nielsen).",
+        desc: "Product seeding and gifting programmes that put your product in the right hands before launch day. We design launch kits, build always-on seeding calendars and manage sampling campaigns for FMCG, beauty, spirits and lifestyle brands. Each drop is tracked from dispatch to unboxing post, and 68% of consumers trust creator recommendations over brand ads (Nielsen).",
       },
       {
         title: "Media",
-        desc: "Media planning and buying across Meta, Google, YouTube, programmatic and OTT platforms. We handle paid amplification for creator content, partnership ads, page network distribution and content clipping for short-form reels. Our media desk optimises spend daily against reach, CPV and engagement benchmarks. India's digital ad spend crossed $6 billion in 2025 (Dentsu), and we help brands get more from every rupee.",
+        desc: "Media planning and buying across Meta, Google, YouTube, programmatic and OTT platforms. Paid amplification for creator content, partnership ads, page network distribution and content clipping for short-form reels. Our media desk optimises spend daily against reach, CPV and engagement benchmarks. India's digital ad spend crossed $6 billion in 2025 (Dentsu).",
       },
       {
         title: "Creators",
-        desc: "Full-spectrum influencer and creator marketing across India. We recruit, brief and manage nano, micro, macro and celebrity creators along with brand ambassadors, regional-language creators and UGC talent. Campaigns span Instagram, YouTube, LinkedIn and emerging platforms. 93% of Indian brands now prioritise Instagram for influencer campaigns (Kofluence), and we build creator ecosystems that deliver reach, engagement and content at scale.",
+        desc: "Influencer and creator marketing across India, from nano and regional-language creators to celebrity talent. We recruit, brief and manage every tier: micro, macro, brand ambassadors, collectives and UGC creators. Campaigns run on Instagram, YouTube, LinkedIn and emerging platforms. 93% of Indian brands now prioritise Instagram for influencer campaigns (Kofluence).",
       },
       {
         title: "Digital",
-        desc: "Digital and social media strategy for brands that need more than a posting calendar. We handle always-on content creation, community management, social listening, monthly reporting and platform-specific growth plans. From Instagram Reels strategy to LinkedIn thought leadership, we build a consistent brand voice and grow engaged audiences month over month.",
+        desc: "Digital and social media strategy beyond the posting calendar. Always-on content creation, community management, social listening, monthly reporting and platform-specific growth plans. Instagram Reels strategy, LinkedIn thought leadership, YouTube Shorts calendars. We build a consistent brand voice and grow engaged audiences month over month.",
       },
       {
         title: "Memes & Culture",
-        desc: "Meme marketing and culture-led content that makes brands part of the conversation. We create trend-jacking content, moment marketing around festivals, cricket, pop culture and news cycles, and meme-led product launches. Meme content averages 3-5x higher share rates than standard branded posts. Our in-house meme studio tracks trending formats daily and turns them around in hours, not days.",
+        desc: "Meme marketing and culture-led content that puts brands inside the conversation. Trend-jacking, moment marketing around festivals, cricket, pop culture and news cycles, and meme-led product launches. Meme content averages 3-5x higher share rates than standard branded posts. Our in-house meme studio tracks trending formats daily and ships same-day.",
       },
       {
         title: "Owned Media & IPs",
-        desc: "Branded content and sponsorship integrations on Anthem's owned media platforms, Food Talk India (1M+ followers) and Explorers Club. We also build publisher partnerships for native content distribution across lifestyle, food and travel verticals. Owned media gives brands editorial credibility and audience access that paid placements alone cannot match.",
+        desc: "Branded content and sponsorship integrations on Anthem's owned media platforms: Food Talk India (1M+ followers) and Explorers Club. Publisher partnerships for native content distribution across lifestyle, food and travel verticals. Owned media gives brands editorial credibility and direct audience access alongside paid campaigns.",
       },
       {
         title: "Creative & Brand",
@@ -319,11 +319,11 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       },
       {
         title: "Production",
-        desc: "Brand film production from script to final cut, TVC shoots, product photography, behind-the-scenes content, print design and marketing collateral. Our production team handles pre-production, casting, location scouting, filming and post across documentary, narrative and commercial formats. India's branded content video market is growing 25%+ year on year, and we produce films that earn shares, not just views.",
+        desc: "Brand film production from script to final cut: TVC shoots, product photography, behind-the-scenes content, print design and marketing collateral. Our production team covers casting, location scouting, filming and post-production across documentary, narrative and commercial formats. India's branded content video market is growing 25%+ year on year.",
       },
       {
         title: "Web & Experience Design",
-        desc: "Website design, campaign microsites, interactive landing pages and immersive digital brand experiences. We build on modern frameworks with performance, mobile-first design and SEO baked in from day one. From product launch microsites to full brand websites, every build is designed to convert visitors into enquiries.",
+        desc: "Website design, campaign microsites, interactive landing pages and immersive digital brand experiences. Built on modern frameworks with performance, mobile-first design and SEO from the start. Product launch microsites, full brand websites and interactive campaign pages, all built to convert visitors into enquiries.",
       },
       {
         title: "Experience to Content",
