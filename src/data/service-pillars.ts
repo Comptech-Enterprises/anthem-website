@@ -10,6 +10,18 @@ export type PillarFAQ = {
   a: string;
 };
 
+export type ApproachPoint = {
+  title: string;
+  desc: string;
+};
+
+export type PillarApproach = {
+  heading: string;
+  headingHighlight: string;
+  lead: string;
+  points: ApproachPoint[];
+};
+
 export type ServicePillar = {
   id: PillarId;
   slug: string;
@@ -27,6 +39,7 @@ export type ServicePillar = {
   caseSlugs: string[];
   otherPillars: { href: string; name: string }[];
   faqs: PillarFAQ[];
+  approach?: PillarApproach;
 };
 
 const R2 = "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads";
@@ -129,6 +142,25 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
         a: "Experiential marketing is a strategy that creates direct, interactive brand experiences designed to build emotional connections and drive consumer action. Event management is a subset — focused on logistics and production. Experiential marketing encompasses the broader strategic layer: brand storytelling, audience targeting, activation design, measurement and digital extension. Anthem operates as an experiential marketing agency, covering both strategy and execution.",
       },
     ],
+    approach: {
+      heading: "How We Build Events That Brands and Audiences",
+      headingHighlight: "Remember",
+      lead: "Most event agencies start with a venue and a date. Anthem starts with a brand problem — what do you need your audience to feel, do, or remember? Every activation, festival, summit and roadshow we produce is reverse-engineered from that answer, not from a production checklist.",
+      points: [
+        {
+          title: "Strategy Before Staging",
+          desc: "Every event begins with a brand and audience brief, not a production plan. We identify the experience gap — the moment where a brand message becomes a physical, shareable interaction — and design the format, flow and touchpoints around it. This is what separates experiential marketing from event management.",
+        },
+        {
+          title: "Creative, Production and Content in One Team",
+          desc: "Anthem does not outsource creative to one agency and production to another. Our strategists, designers, spatial producers and show callers work as one team from pitch to post-event wrap. The result: faster execution, fewer hand-offs, and activations where the creative idea survives all the way to the ground.",
+        },
+        {
+          title: "Every Event Becomes Content",
+          desc: "Through Anthem Amplify, every live moment is built to generate digital reach. We embed creator teams, clipping crews and social-first content producers directly into on-ground activations — so a single brand experience in one city generates weeks of online conversation across platforms.",
+        },
+      ],
+    },
   },
 
   retail: {
