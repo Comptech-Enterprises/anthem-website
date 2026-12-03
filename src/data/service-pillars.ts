@@ -123,7 +123,7 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       },
       {
         q: "What is a brand activation and why do companies invest in it?",
-        a: "A brand activation is a live, in-person experience designed to get consumers to interact with a product or brand. Companies invest in them because they work. Freeman research shows 91% of consumers feel more positive about a brand after attending a live event. We design activations like product sampling, mall pop-ups, campus programs and launch events.",
+        a: "A brand activation is a live, in-person experience designed to get consumers to interact with a product or brand. Companies invest in them because they work. Freeman research shows 91% of consumers feel more positive about a brand after attending a live event. We design activations like product sampling, mall pop-ups, campus programs and launch events. For in-store activations, see our <a href=\"/retail\">Retail</a> services.",
       },
       {
         q: "How much does it cost to organise a brand activation or corporate event in India?",
@@ -131,11 +131,11 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       },
       {
         q: "What industries does Anthem work with for experiential marketing?",
-        a: "FMCG, spirits and beverages, technology, automotive, luxury, fashion, real estate and financial services. Clients include Diageo, BCG, Google and Hendrick's Gin, alongside homegrown companies looking to grow their consumer engagement through live events.",
+        a: "FMCG, spirits and beverages, technology, automotive, luxury, fashion, real estate and financial services. Clients include Diageo, BCG, Google and <a href=\"/services/hendricks-house-of-oddities\">Hendrick's Gin</a>, alongside homegrown companies looking to grow their consumer engagement through live events.",
       },
       {
         q: "How is Anthem different from other event management companies in India?",
-        a: "Most event companies handle logistics. We do that too, but we also do brand strategy, creative, activation design, IP development, immersive installations and digital amplification through Amplify. Everything in-house, one team, no outsourcing the parts that matter.",
+        a: "Most event companies handle logistics. We do that too, but we also do brand strategy, creative, activation design, IP development, immersive installations and digital amplification through <a href=\"/amplify\">Anthem Amplify</a>. Everything in-house, one team, no outsourcing the parts that matter.",
       },
       {
         q: "What is experiential marketing and how is it different from event management?",
@@ -225,7 +225,7 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       },
       {
         q: "Does Anthem handle flagship store launches?",
-        a: "Yes. We do end-to-end flagship launches, from spatial design and visual merchandising to guest curation, celebrity management and launch-day operations. We launched ARKS: A Ranbir Kapoor Studio at DLF Avenue, Saket, Delhi with an immersive brand experience across the entire store.",
+        a: "Yes. We do end-to-end flagship launches, from spatial design and visual merchandising to guest curation, celebrity management and launch-day operations. We launched <a href=\"/services/arks-store-launch\">ARKS: A Ranbir Kapoor Studio</a> at DLF Avenue, Saket, Delhi with an immersive brand experience across the entire store.",
       },
       {
         q: "Can Anthem manage multi-city retail rollouts?",
@@ -233,7 +233,7 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       },
       {
         q: "What is a retail activation and why do brands invest in it?",
-        a: "A retail activation is a live, in-store experience designed to drive trial and purchase at the point of sale. Product sampling, demonstrations, festive campaigns, mall activations. Brands invest because in-store activations influence up to 70% of purchase decisions (POPAI research). We staff, train and manage activation teams on the ground.",
+        a: "A retail activation is a live, in-store experience designed to drive trial and purchase at the point of sale. Product sampling, demonstrations, festive campaigns, mall activations. Brands invest because in-store activations influence up to 70% of purchase decisions (POPAI research). We staff, train and manage activation teams on the ground. For large-scale brand activations outside stores, see our <a href=\"/events-and-activations\">Events &amp; Activations</a> work.",
       },
       {
         q: "How much does a pop-up store cost in India?",
@@ -241,11 +241,11 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       },
       {
         q: "What industries does Anthem work with for retail marketing?",
-        a: "FMCG, spirits and beverages, fashion and lifestyle, electronics, luxury and beauty. Clients include Diageo, Johnnie Walker and ARKS. We also work with D2C brands building their first physical retail presence through pop-ups and experience centres.",
+        a: "FMCG, spirits and beverages, fashion and lifestyle, electronics, luxury and beauty. Clients include Diageo, Johnnie Walker and <a href=\"/services/arks-store-launch\">ARKS</a>. We also work with D2C brands building their first physical retail presence through pop-ups and experience centres.",
       },
       {
         q: "How does Anthem connect retail activations with digital reach?",
-        a: "Through Anthem Amplify, our digital and creator vertical. Flagship launches, pop-ups and in-store activations get paired with creator visits, product seeding, live social coverage and content production. One retail moment in one city turns into weeks of online conversation.",
+        a: "Through <a href=\"/amplify\">Anthem Amplify</a>, our digital and creator vertical. Flagship launches, pop-ups and in-store activations get paired with creator visits, product seeding, live social coverage and content production. One retail moment in one city turns into weeks of online conversation.",
       },
       {
         q: "What is visual merchandising and why does it matter for retail?",

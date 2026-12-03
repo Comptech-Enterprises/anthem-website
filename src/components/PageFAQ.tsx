@@ -59,9 +59,10 @@ export default function PageFAQ({ faqs }: { faqs: FAQItem[] }) {
                     }}
                   >
                     <div className="overflow-hidden">
-                      <p className="pb-6 leading-relaxed text-muted">
-                        {faq.a}
-                      </p>
+                      <p
+                        className="pb-6 leading-relaxed text-muted [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-accent/80"
+                        dangerouslySetInnerHTML={{ __html: faq.a }}
+                      />
                     </div>
                   </div>
                 </div>
