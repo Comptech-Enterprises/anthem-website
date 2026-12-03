@@ -1,10 +1,88 @@
 "use client";
 
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import { getCase } from "@/data/cases";
 import type { ServicePillar } from "@/data/service-pillars";
+
+function ExpandableDesc({ desc, isOpen }: { desc: string; isOpen: boolean }) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    if (contentRef.current) {
+      setHeight(contentRef.current.scrollHeight);
+    }
+  }, [desc]);
+
+  return (
+    <div
+      className="overflow-hidden transition-all duration-350 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
+      style={{ height: isOpen ? height : 0, opacity: isOpen ? 1 : 0 }}
+      aria-hidden={!isOpen}
+    >
+      <div ref={contentRef}>
+        <p
+          className="mt-4 border-t border-white/[0.08] pt-4 font-body text-sm leading-relaxed text-white/75 transition-transform duration-350 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
+          style={{ transform: isOpen ? "translateX(0)" : "translateX(-20px)" }}
+        >
+          {desc}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function CapabilityGrid({ items }: { items: ServicePillar["items"] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  return (
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item, i) => {
+        const isOpen = openIndex === i;
+        return (
+          <Reveal key={item.title} delay={i * 0.04}>
+            <button
+              type="button"
+              onClick={() => setOpenIndex(isOpen ? null : i)}
+              className={`group h-full w-full cursor-pointer rounded-2xl border text-left transition-all duration-300 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ${
+                isOpen
+                  ? "border-accent/50 bg-white/[0.08]"
+                  : "border-white/[0.12] bg-white/[0.05] hover:border-accent/30 hover:bg-white/[0.07]"
+              }`}
+            >
+              <div className="p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1">
+                    <span className="mb-4 block font-display text-sm font-semibold text-accent">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <span
+                    className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.15] text-white/40 transition-all duration-300 ${
+                      isOpen ? "rotate-45 border-accent/50 text-accent" : "group-hover:border-accent/30 group-hover:text-accent"
+                    }`}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                </div>
+
+                <ExpandableDesc desc={item.desc} isOpen={isOpen} />
+              </div>
+            </button>
+          </Reveal>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function ServicePillarPage({ pillar }: { pillar: ServicePillar }) {
   const linkedCases = pillar.caseSlugs
@@ -84,23 +162,7 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
                 </div>
               </Reveal>
 
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {pillar.items.map((item, i) => (
-                  <Reveal key={item.title} delay={i * 0.04}>
-                    <div className="h-full rounded-2xl border border-white/[0.12] bg-white/[0.05] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl transition-colors duration-300 hover:border-accent/50 hover:bg-white/[0.08]">
-                      <span className="mb-4 block font-display text-sm font-semibold text-accent">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 font-body text-sm leading-relaxed text-white/75">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
+              <CapabilityGrid items={pillar.items} />
             </div>
           </div>
         </section>
