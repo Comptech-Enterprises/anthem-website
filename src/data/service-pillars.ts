@@ -145,15 +145,15 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     approach: {
       heading: "How We Build Events That Brands and Audiences",
       headingHighlight: "Remember",
-      lead: "Most event agencies start with a venue and a date. We start with a brand problem. What should your audience feel, do or remember? Every activation, festival, summit and roadshow we produce is built backwards from that answer, not from a production checklist.",
+      lead: "Before we book a venue or pick a date, we ask one question: what should your audience feel, do or remember? Every activation, festival, summit and roadshow we produce is built backwards from that answer.",
       points: [
         {
           title: "Strategy Before Staging",
-          desc: "Every event starts with a brand and audience brief, not a production plan. We find the experience gap: the moment where a brand message turns into something physical and shareable. Then we design the format, flow and touchpoints around it. That is the difference between experiential marketing and event management.",
+          desc: "Every event starts with a brand and audience brief. We find the experience gap, the moment where a brand message turns into something physical and shareable, then design the format, flow and touchpoints around it. That is what separates experiential marketing from event management: the strategy work happens before the production plan.",
         },
         {
           title: "Creative, Production and Content in One Team",
-          desc: "We do not outsource creative to one agency and production to another. Strategists, designers, spatial producers and show callers work as one team from pitch to post-event wrap. Faster execution, fewer handoffs, and the creative idea actually makes it to the ground.",
+          desc: "Strategists, designers, spatial producers and show callers work as one team from pitch to post-event wrap. No outsourced creative, no separate production vendor. The creative idea actually makes it to the ground because the people who came up with it are the same people building it.",
         },
         {
           title: "Every Event Becomes Content",
@@ -252,6 +252,25 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
         a: "Visual merchandising is how products are displayed and presented in a store to attract shoppers and drive sales. It covers window displays, store layout, fixture design, signage and product grouping. Well-executed VM can increase retail sales by 20 to 30% (Retail Design Institute). We create VM guidelines and handle implementation across single stores or multi-city rollouts.",
       },
     ],
+    approach: {
+      heading: "How Anthem Builds Retail Experiences That",
+      headingHighlight: "Sell",
+      lead: "India's retail market crossed $1 trillion in 2025 (IBEF). Over 12 million retail outlets, organised retail growing at double digits year on year, and every brand fighting for the same shopper's attention. Store design and in-store branding directly affect whether someone walks in, picks something up, or walks past. We build the retail experiences that make that difference.",
+      points: [
+        {
+          title: "Retail Strategy That Starts With the Shopper",
+          desc: "We work backwards from the person walking through the door. Who are they, what are they looking for, what makes them pick up a product instead of moving on. We map customer journeys, define store zones, plan fixture layouts and create visual merchandising guidelines before anything gets fabricated. Same process for a 200 sq ft pop-up kiosk and a 5,000 sq ft flagship store. Clients in FMCG, spirits, fashion, electronics and lifestyle retail use this work to increase dwell time and conversion at the shelf.",
+        },
+        {
+          title: "Design, Production and Rollout Under One Roof",
+          desc: "Our in-house teams handle store design, POSM production, signage systems, spatial installations and multi-city rollouts end to end. No third-party fabricator in between. For the <a href=\"/services/arks-store-launch\">ARKS: A Ranbir Kapoor Studio</a> flagship launch at DLF Avenue, Saket, Delhi, we managed spatial design, brand installations, guest curation and launch-day operations as one team. That same setup scales to 30+ city rollouts where consistent branding and on-ground audits matter. The design intent stays intact because nobody is translating it for someone else to build.",
+        },
+        {
+          title: "Every Retail Moment Becomes Content",
+          desc: "A flagship launch or pop-up activation happens once. The content from it can run for weeks. Through <a href=\"/amplify\">Anthem Amplify</a>, we embed creator teams, photographers and social-first producers directly into retail activations. Product seeding, creator walkthroughs, live coverage, clipping crews. Brands like Diageo and Johnnie Walker use this to extend the value of a retail investment well past the event itself, turning a single store moment into an online campaign.",
+        },
+      ],
+    },
   },
 
   amplify: {

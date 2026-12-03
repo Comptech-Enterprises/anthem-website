@@ -5,6 +5,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
 import ServicePillarPage from "@/components/ServicePillarPage";
 import PageFAQ from "@/components/PageFAQ";
+import PillarApproach from "@/components/PillarApproach";
 import { SERVICE_PILLARS, buildPillarSchemas } from "@/data/service-pillars";
 
 const EnquiryForm = dynamic(() => import("@/components/EnquiryForm"));
@@ -62,6 +63,7 @@ export default function RetailPage() {
       <main className="flex-1">
         <ServicePillarPage pillar={pillar} />
         <PageFAQ faqs={pillar.faqs} />
+        {pillar.approach && <PillarApproach approach={pillar.approach} />}
         <EnquiryForm />
       </main>
       <Footer />

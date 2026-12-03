@@ -33,9 +33,10 @@ export default function PillarApproach({ approach }: { approach: PillarApproach 
                 <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
                   {point.title}
                 </h3>
-                <p className="mt-3 font-body text-sm leading-relaxed text-white/75">
-                  {point.desc}
-                </p>
+                <p
+                  className="mt-3 font-body text-sm leading-relaxed text-white/75 [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-accent/80"
+                  dangerouslySetInnerHTML={{ __html: point.desc }}
+                />
               </div>
             </Reveal>
           ))}
