@@ -342,19 +342,39 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     faqs: [
       {
         q: "What is Anthem Amplify?",
-        a: "Anthem Amplify is Anthem's digital, creator, creative and production vertical — spanning product seeding, paid media, influencer ecosystems, social strategy, meme marketing, owned media IPs, brand films, web design and experience-to-content.",
+        a: "Anthem Amplify is Anthem's digital, creator, creative and production vertical. It covers product seeding, paid media buying, influencer and creator marketing, social strategy, meme marketing, owned media IPs (Food Talk India, Explorers Club), brand film production, web design and experience-to-content campaigns. Amplify works as a standalone service or alongside Anthem's <a href=\"/events-and-activations\">Events &amp; Activations</a> and <a href=\"/retail\">Retail</a> verticals.",
       },
       {
-        q: "Is Anthem Amplify available as a standalone retainer or per campaign?",
-        a: "Both. Brands partner with Anthem Amplify for standalone launches, seeding drops and film production, as well as always-on monthly retainers for social, creator management and media amplification.",
+        q: "How much does influencer marketing cost in India?",
+        a: "It depends on creator tier, platform and campaign scope. Nano creators (1K to 10K followers) typically charge ₹2,000 to ₹10,000 per post. Micro creators (10K to 100K) range from ₹10,000 to ₹75,000. Macro and celebrity creators vary widely, from ₹1 lakh to ₹25 lakh+ per deliverable. India's influencer marketing industry is valued at roughly ₹3,500 crore in 2026 (Kofluence). We share detailed proposals with rate cards after a briefing call.",
+      },
+      {
+        q: "What is product seeding and how does it work?",
+        a: "Product seeding is sending your product to creators, media and community figures before or during a launch, without a paid posting obligation. The goal is organic conversation. We design seeding kits, build creator lists by category and city, manage dispatch logistics and track every delivery through to unboxing content. Seeding works well for FMCG, beauty, spirits and D2C launches where peer recommendations carry more weight than ads. 68% of consumers trust creator recommendations over brand advertising (Nielsen).",
       },
       {
         q: "What creator tiers does Anthem work with?",
-        a: "We manage full-spectrum creator ecosystems — from nano, regional and UGC creators to lifestyle collectives, brand ambassadors and celebrity talent across India.",
+        a: "Every tier: nano (1K to 10K), micro (10K to 100K), macro (100K to 1M), mega and celebrity creators. We also manage brand ambassadors, regional-language creators, UGC talent and lifestyle collectives across India. Campaigns run on Instagram, YouTube, LinkedIn and emerging platforms. 93% of Indian brands prioritise Instagram for influencer campaigns (Kofluence).",
+      },
+      {
+        q: "What is meme marketing and does it work for brands?",
+        a: "Meme marketing uses internet memes, trending formats and pop-culture references to promote a brand in a way that feels native to social feeds. It works because meme content averages 3 to 5x higher share rates than standard branded posts. Our in-house meme studio tracks trending formats daily, creates brand-safe adaptations and ships same-day. We handle moment marketing around festivals, cricket, Bollywood and news cycles, plus meme-led product launches.",
+      },
+      {
+        q: "Is Anthem Amplify available as a standalone retainer or per campaign?",
+        a: "Both. Brands partner with Amplify for standalone launches, seeding drops and film production, or for always-on monthly retainers covering social content, creator management, community management and media amplification. Retainer clients get a dedicated account team, monthly reporting and quarterly strategy reviews.",
       },
       {
         q: "How does Experience to Content work for live events?",
-        a: "We embed dedicated content, clipping and creator teams directly into on-ground activations and festivals so physical brand moments immediately translate into high-reach digital stories and social conversation.",
+        a: "We embed dedicated creator teams, videographers and clipping editors directly into on-ground activations and festivals. Content goes live the same day across Instagram, YouTube Shorts and brand channels. Brands that pair events with real-time content see 40 to 60% higher post-event engagement. For the full range of live experiences we produce, see <a href=\"/events-and-activations\">Events &amp; Activations</a>.",
+      },
+      {
+        q: "Does Anthem produce brand films and video content?",
+        a: "Yes. Our production team handles brand films, TVCs, product shoots, behind-the-scenes content, photography and print collateral from script to final cut. We cover casting, location scouting, filming and post-production across documentary, narrative and commercial formats. India's branded content video market is growing 25%+ year on year. For a recent example, see the <a href=\"/services/roku-gin-come-alive\">Roku Gin Come Alive</a> campaign.",
+      },
+      {
+        q: "What industries does Anthem Amplify work with?",
+        a: "FMCG, spirits and beverages, beauty, fashion, technology, automotive, luxury, real estate and financial services. Clients include Diageo, Don Julio, Roku Gin and Google. We also work with D2C brands building their first digital and creator marketing stack. For the <a href=\"/services/por-amor-potluck-don-julio\">Don Julio Por Amor</a> campaign, we combined seeding, creator content and media amplification into one integrated push.",
       },
     ],
   },
