@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
@@ -8,22 +8,16 @@ import { getCase } from "@/data/cases";
 import type { ServicePillar } from "@/data/service-pillars";
 
 function ExpandableDesc({ desc, isOpen }: { desc: string; isOpen: boolean }) {
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
-
-  useEffect(() => {
-    if (contentRef.current) {
-      setHeight(contentRef.current.scrollHeight);
-    }
-  }, [desc]);
-
   return (
     <div
-      className="overflow-hidden transition-all duration-350 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
-      style={{ height: isOpen ? height : 0, opacity: isOpen ? 1 : 0 }}
+      className="grid transition-all duration-350 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
+      style={{
+        gridTemplateRows: isOpen ? "1fr" : "0fr",
+        opacity: isOpen ? 1 : 0,
+      }}
       aria-hidden={!isOpen}
     >
-      <div ref={contentRef}>
+      <div className="overflow-hidden">
         <p
           className="mt-4 border-t border-white/[0.08] pt-4 font-body text-sm leading-relaxed text-white/75 transition-transform duration-350 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
           style={{ transform: isOpen ? "translateX(0)" : "translateX(-20px)" }}
