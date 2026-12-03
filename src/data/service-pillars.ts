@@ -169,11 +169,12 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     eyebrow: "Retail",
     titlePrefix: "Retail",
     titleHighlight: "Experiences",
-    metaTitle: "Retail Experiences — Store Design, Pop-Ups, In-Store Branding & Rollouts",
+    metaTitle:
+      "Retail Marketing Agency India — In-Store Branding, Store Design, Pop-Ups & Activations | Anthem",
     metaDescription:
-      "Anthem designs and executes retail strategy, in-store branding, flagship store launches, retail activations, mall and travel retail pop-ups, shopper marketing and multi-store rollouts across India.",
+      "Anthem builds retail experiences across India. Flagship store launches, pop-ups, in-store branding, visual merchandising, POSM and multi-store rollouts across 30+ cities including Delhi NCR, Mumbai and Bengaluru.",
     intro:
-      "Store concepts, flagship launches, travel retail pop-ups, shopper marketing and audited multi-store rollouts built for discovery and conversion.",
+      "We design and build retail experiences that make people stop, walk in and buy. Flagship store launches, pop-up stores, in-store branding, visual merchandising, shopper marketing and audited multi-store rollouts across 30+ Indian cities. From store concept to on-ground installation, all in-house.",
     heroImage: `${R2}/projects-ARKS-1.webp`,
     heroAlt: "ARKS flagship retail store launch and brand experience by Anthem",
     secondaryImage: `${R2}/projects-ARKS-2.webp`,
