@@ -128,10 +128,6 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
         q: "What is experiential marketing and how is it different from event management?",
         a: "Experiential marketing is a strategy that creates direct, interactive brand experiences designed to build emotional connections and drive consumer action. Event management is a subset — focused on logistics and production. Experiential marketing encompasses the broader strategic layer: brand storytelling, audience targeting, activation design, measurement and digital extension. Anthem operates as an experiential marketing agency, covering both strategy and execution.",
       },
-      {
-        q: "Does Anthem handle international events outside India?",
-        a: "Yes. While Anthem is headquartered in Delhi NCR and operates primarily across India, the team has executed brand activations and experiential projects in international markets. We bring the same end-to-end production capability — venue, staging, creative, logistics and talent — to events abroad, working with local partners for permissions and staffing.",
-      },
     ],
   },
 
