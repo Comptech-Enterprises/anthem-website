@@ -173,32 +173,33 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
         )}
 
         {/* 4. Explore Other Verticals */}
-        <section className="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-10">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-body text-sm text-muted-2">Also explore:</span>
+        <section className="border-t border-white/[0.08] pt-12 pb-2">
+          <p className="mb-5 font-hand text-sm tracking-wide text-white/40">
+            Also explore
+          </p>
+          <div className="flex flex-wrap gap-3">
             {pillar.otherPillars.map((op) => (
               <Link
                 key={op.href}
                 href={op.href}
-                className="rounded-full border border-border px-4 py-2 font-body text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
+                className="group relative inline-flex items-center gap-2.5 rounded-2xl border border-white/[0.12] bg-white/[0.05] px-6 py-3 font-display text-sm font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:bg-white/[0.08] hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
               >
                 {op.name}
+                <span className="text-white/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-accent">
+                  &rarr;
+                </span>
               </Link>
             ))}
             <Link
               href="/our-work#owned-ips"
-              className="rounded-full border border-border px-4 py-2 font-body text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
+              className="group relative inline-flex items-center gap-2.5 rounded-2xl border border-white/[0.12] bg-white/[0.05] px-6 py-3 font-display text-sm font-medium text-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:bg-white/[0.08] hover:text-foreground hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
             >
               Owned IPs
+              <span className="text-white/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-accent">
+                &rarr;
+              </span>
             </Link>
           </div>
-
-          <a
-            href="#enquiry"
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-display text-sm font-semibold text-white transition-colors hover:bg-accent/90"
-          >
-            Get in Touch
-          </a>
         </section>
       </div>
     </div>
