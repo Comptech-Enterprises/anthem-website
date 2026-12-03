@@ -216,20 +216,40 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     ],
     faqs: [
       {
-        q: "What retail marketing and spatial services does Anthem offer?",
-        a: "Anthem covers retail strategy and store design, in-store branding and POSM, flagship store launches and shop-in-shops, promoter-led retail activations, mall and travel retail pop-ups, shopper and trade marketing, and multi-store rollouts.",
+        q: "What retail marketing services does Anthem offer?",
+        a: "Store design and retail strategy, in-store branding and POSM production, flagship store launches, retail activations, pop-up stores and kiosks, shopper and trade marketing, and multi-store rollouts with on-ground audits. We cover concept to installation, all in-house.",
       },
       {
-        q: "Can Anthem manage multi-city retail rollouts with audits?",
-        a: "Yes. We manage fabrication, installation, and pan-India multi-store rollouts across 30+ cities with structured on-ground audits and post-installation reporting.",
+        q: "Which cities does Anthem execute retail projects in?",
+        a: "We are based in Delhi NCR with offices in Mumbai and Bengaluru. Our retail production and rollout teams have delivered across 30+ Indian cities including Hyderabad, Pune, Chennai, Kolkata and Jaipur. Same branding standards, same quality, every city.",
       },
       {
-        q: "Does Anthem design and launch flagship stores and pop-ups?",
-        a: "Yes. From spatial design and visual merchandising to launch-day crowd management, installations, and guest curation — as delivered for projects like ARKS: A Ranbir Kapoor Studio — we handle both build and launch.",
+        q: "Does Anthem handle flagship store launches?",
+        a: "Yes. We do end-to-end flagship launches, from spatial design and visual merchandising to guest curation, celebrity management and launch-day operations. We launched ARKS: A Ranbir Kapoor Studio at DLF Avenue, Saket, Delhi with an immersive brand experience across the entire store.",
       },
       {
-        q: "How does Anthem connect retail activations with digital visibility?",
-        a: "Our Retail vertical plugs directly into Anthem Amplify, allowing flagship launches, pop-ups, and in-store activations to be paired with creator visits, seeding drops, and real-time social coverage.",
+        q: "Can Anthem manage multi-city retail rollouts?",
+        a: "Yes. We handle fabrication, installation and pan-India multi-store rollouts with structured on-ground audits and post-installation reporting. We have rolled out retail branding across 30+ cities for brands including Diageo.",
+      },
+      {
+        q: "What is a retail activation and why do brands invest in it?",
+        a: "A retail activation is a live, in-store experience designed to drive trial and purchase at the point of sale. Product sampling, demonstrations, festive campaigns, mall activations. Brands invest because in-store activations influence up to 70% of purchase decisions (POPAI research). We staff, train and manage activation teams on the ground.",
+      },
+      {
+        q: "How much does a pop-up store cost in India?",
+        a: "It depends on location, size and duration. A basic mall pop-up can start from 3 to 5 lakh for a weekend activation. A fully designed pop-up with custom fabrication runs 10 to 25 lakh. Pop-ups cost roughly 80% less than a permanent retail outlet and let brands test markets or launch products without a long-term lease. We share detailed proposals after a briefing call.",
+      },
+      {
+        q: "What industries does Anthem work with for retail marketing?",
+        a: "FMCG, spirits and beverages, fashion and lifestyle, electronics, luxury and beauty. Clients include Diageo, Johnnie Walker and ARKS. We also work with D2C brands building their first physical retail presence through pop-ups and experience centres.",
+      },
+      {
+        q: "How does Anthem connect retail activations with digital reach?",
+        a: "Through Anthem Amplify, our digital and creator vertical. Flagship launches, pop-ups and in-store activations get paired with creator visits, product seeding, live social coverage and content production. One retail moment in one city turns into weeks of online conversation.",
+      },
+      {
+        q: "What is visual merchandising and why does it matter for retail?",
+        a: "Visual merchandising is how products are displayed and presented in a store to attract shoppers and drive sales. It covers window displays, store layout, fixture design, signage and product grouping. Well-executed VM can increase retail sales by 20 to 30% (Retail Design Institute). We create VM guidelines and handle implementation across single stores or multi-city rollouts.",
       },
     ],
   },
