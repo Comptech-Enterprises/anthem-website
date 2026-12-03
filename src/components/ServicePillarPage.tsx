@@ -177,25 +177,25 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
           <p className="mb-5 font-hand text-sm tracking-wide text-white/40">
             Also explore
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-3 gap-4">
             {pillar.otherPillars.map((op) => (
               <Link
                 key={op.href}
                 href={op.href}
-                className="group relative inline-flex items-center gap-2.5 rounded-2xl border border-white/[0.12] bg-white/[0.05] px-6 py-3 font-display text-sm font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:bg-white/[0.08] hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
+                className="group flex items-center justify-between rounded-2xl border border-white/[0.12] bg-white/[0.05] px-7 py-5 font-display text-base font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:bg-white/[0.08] hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
               >
                 {op.name}
-                <span className="text-white/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-accent">
+                <span className="text-white/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent">
                   &rarr;
                 </span>
               </Link>
             ))}
             <Link
               href="/our-work#owned-ips"
-              className="group relative inline-flex items-center gap-2.5 rounded-2xl border border-white/[0.12] bg-white/[0.05] px-6 py-3 font-display text-sm font-medium text-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:bg-white/[0.08] hover:text-foreground hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
+              className="group flex items-center justify-between rounded-2xl border border-white/[0.12] bg-white/[0.05] px-7 py-5 font-display text-base font-medium text-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:bg-white/[0.08] hover:text-foreground hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
             >
               Owned IPs
-              <span className="text-white/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-accent">
+              <span className="text-white/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent">
                 &rarr;
               </span>
             </Link>
