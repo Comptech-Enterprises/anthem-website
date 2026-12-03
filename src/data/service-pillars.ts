@@ -377,6 +377,25 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
         a: "FMCG, spirits and beverages, beauty, fashion, technology, automotive, luxury, real estate and financial services. Clients include Diageo, Don Julio, Roku Gin and Google. We also work with D2C brands building their first digital and creator marketing stack. For the <a href=\"/services/por-amor-potluck-don-julio\">Don Julio Por Amor</a> campaign, we combined seeding, creator content and media amplification into one integrated push.",
       },
     ],
+    approach: {
+      heading: "How Anthem Amplify Turns Brands Into",
+      headingHighlight: "Culture",
+      lead: "India's creator and influencer marketing industry is valued at roughly ₹3,500 crore in 2026, projected to cross ₹5,000 crore by 2027 (Kofluence). E-commerce accounts for 23% of influencer spend, festive campaigns alone drove ₹900 crore last year. The brands winning in this space treat creator marketing, media buying and content production as one connected system, not three separate agency briefs. That is what Amplify is built for.",
+      points: [
+        {
+          title: "Creators, Seeding and Media as One Campaign",
+          desc: "Most brands run influencer outreach, product seeding and paid media as separate workstreams with separate agencies. We run them together. A seeding drop triggers creator content, which feeds into paid amplification, which drives more organic conversation. For the <a href=\"/services/por-amor-potluck-don-julio\">Don Julio Por Amor</a> campaign, seeding kits went out to 50+ creators, their content was amplified through partnership ads and page networks, and the whole thing ran as one timeline with shared reporting. One team, one dashboard, one set of learnings feeding back into the next wave.",
+        },
+        {
+          title: "Culture-First Content, Not Brand-First Ads",
+          desc: "Meme marketing, moment marketing and trend-led content work because they meet audiences where they already are. Our in-house meme studio tracks trending formats daily and ships same-day. We create content around festivals, cricket, Bollywood, pop culture and news cycles that people share because it is good content, not because it has a logo on it. Meme content averages 3 to 5x higher share rates than standard branded posts. Owned platforms like Food Talk India (1M+ followers) and Explorers Club give brands editorial credibility and direct audience access alongside paid campaigns.",
+        },
+        {
+          title: "Events Become Content, Content Becomes Reach",
+          desc: "Through <a href=\"/events-and-activations\">Events &amp; Activations</a>, we produce brand experiences, festivals, launches and <a href=\"/retail\">retail activations</a> across India. Amplify embeds creator teams, videographers and clipping editors directly into those moments. Content goes live the same day. A flagship launch in one city turns into weeks of Instagram Reels, YouTube Shorts and creator stories. Brands that pair events with real-time content see 40 to 60% higher post-event engagement. The physical moment and the digital reach are designed together from the start.",
+        },
+      ],
+    },
   },
 };
 
