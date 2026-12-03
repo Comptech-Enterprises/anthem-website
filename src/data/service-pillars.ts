@@ -279,11 +279,11 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     eyebrow: "Amplify",
     titlePrefix: "Anthem",
     titleHighlight: "Amplify",
-    metaTitle: "Anthem Amplify — Creators, Seeding, Media, Memes, Content & Brand Production",
+    metaTitle: "Creator & Influencer Marketing Agency India — Anthem Amplify",
     metaDescription:
-      "Anthem Amplify connects brands with culture through product seeding, media buying, creator marketing, digital strategy, meme marketing, owned media IPs, brand films and experience-to-content campaigns.",
+      "India's creator and influencer marketing agency. Product seeding, paid media, meme marketing, brand films, digital strategy and owned media IPs by Anthem.",
     intro:
-      "Creator ecosystems, seeding drops, brand films, culture-led content and owned media built to turn brand moments into conversation.",
+      "Creator and influencer marketing that turns brands into culture. Product seeding, paid media buying, meme marketing, brand films, digital strategy and owned media IPs across India. We build and manage full-spectrum creator ecosystems from nano and regional creators to celebrity talent, run always-on seeding calendars, produce brand films from script to final cut and operate owned media platforms including Food Talk India. Campaign-led or retainer, all in-house.",
     heroImage: `${R2}/what-we-do-digital.webp`,
     heroAlt: "Digital campaigns, creator collaborations, and content production by Anthem",
     secondaryImage: `${R2}/sliders-12.webp`,
