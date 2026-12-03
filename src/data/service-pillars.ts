@@ -182,31 +182,31 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     items: [
       {
         title: "Retail Strategy & Design",
-        desc: "Store concepts, customer journeys, format design and visual merchandising guidelines.",
+        desc: "Store layout planning, customer journey mapping, format design and visual merchandising guidelines. We work with brands to define how a store should look, feel and flow before anything gets built. Covers everything from fixture planning to zone-wise merchandising for FMCG, fashion, electronics and lifestyle retail.",
       },
       {
-        title: "In-store Branding",
-        desc: "Signage, displays, POSM, window dressing and shelf visibility.",
+        title: "In-store Branding & POSM",
+        desc: "Signage systems, product displays, point-of-sale materials, window dressing, shelf branding and visibility solutions. We handle design, production and installation so the branding stays consistent whether it is one store or two hundred. Formats include counter displays, danglers, standees, aisle branders and endcap units.",
       },
       {
-        title: "Store Experiences",
-        desc: "Flagship launches, shop-in-shops, experience zones and in-store events.",
+        title: "Flagship Store Launches",
+        desc: "End-to-end flagship store launch execution. Spatial design, installations, guest curation, celebrity management and launch-day operations. We launched ARKS: A Ranbir Kapoor Studio at DLF Avenue, Saket with an immersive experience that brought the brand's identity to life across the entire store.",
       },
       {
         title: "Retail Activations",
-        desc: "Promoter-led sampling, product demos, festive and seasonal in-store campaigns.",
+        desc: "Promoter-led sampling, product demonstrations, festive campaigns, seasonal in-store activations and mall activations. We staff, train and manage activation teams on the ground. Brands use these to drive trial, collect feedback and move product during key retail windows.",
       },
       {
         title: "Pop-ups & Kiosks",
-        desc: "Pop-up stores, mall kiosks, high-street and travel retail installations.",
+        desc: "Pop-up stores, mall kiosks, high-street installations and travel retail setups. Pop-ups cost roughly 80% less than a permanent store and let brands test markets, launch products or build buzz in high-footfall locations. We handle design, fabrication and on-ground build.",
       },
       {
         title: "Shopper & Trade Marketing",
-        desc: "Shopper promotions, trade programs, retailer engagement and channel incentives.",
+        desc: "Shopper promotions, trade programs, retailer engagement, channel incentives and in-store conversion campaigns. We work with FMCG and spirits brands on programs that move product at the point of purchase. Includes planogram implementation, retailer training and campaign tracking.",
       },
       {
         title: "Retail Production & Rollouts",
-        desc: "Fabrication, installation and multi-store rollouts, with audits and reporting.",
+        desc: "Fabrication, installation and multi-store rollouts across India with structured on-ground audits and post-installation reporting. Same branding, same quality, city after city. We have rolled out store branding and retail environments across 30+ cities for clients including Diageo.",
       },
     ],
     caseSlugs: ["arks-store-launch", "whisky-experiments", "chambal-gin"],
