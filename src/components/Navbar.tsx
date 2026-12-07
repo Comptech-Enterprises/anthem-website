@@ -17,7 +17,7 @@ const links = [
   { label: "Services", href: "/#what-we-do", kind: "dropdown" as const },
   { label: "Our Work", href: "/our-work", kind: "route" as const },
   { label: "Careers", href: "/careers", kind: "route" as const },
-  { label: "Contact Us", href: "/#enquiry", kind: "hash" as const },
+  { label: "Contact Us", href: "/contact", kind: "route" as const },
 ];
 
 export default function Navbar() {

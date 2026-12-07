@@ -117,7 +117,7 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
 
               <div className="mt-7">
                 <a
-                  href="#enquiry"
+                  href="/contact"
                   className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 font-display text-sm font-semibold text-white transition-colors hover:bg-accent/90"
                 >
                   Get in Touch

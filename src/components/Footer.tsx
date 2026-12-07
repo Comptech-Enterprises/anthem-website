@@ -5,7 +5,7 @@ const pages = [
   ["Home", "/"],
   ["Our Work", "/our-work"],
   ["Careers", "/careers"],
-  ["Contact Us", "/#enquiry"],
+  ["Contact Us", "/contact"],
 ];
 
 const socials = [
