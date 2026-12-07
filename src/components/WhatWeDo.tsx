@@ -8,6 +8,7 @@ import Link from "next/link";
 export const cards = [
   {
     title: "Events and Activation",
+    desc: "Live experiences, brand activations and large-scale events across 30+ Indian cities.",
     name: "Events & Activations — Live Events, Corporate Summits & Brand Activations by Anthem",
     alt: "Live events, festivals, and brand activations produced by Anthem",
     href: "/events-and-activations",
@@ -15,6 +16,7 @@ export const cards = [
   },
   {
     title: "Retail",
+    desc: "Store design, pop-ups, flagship launches and multi-store rollouts nationwide.",
     name: "Retail Experiences — Store Design, Pop-Ups & Multi-Store Rollouts by Anthem",
     alt: "Flagship retail store launch and spatial brand experience by Anthem",
     href: "/retail",
@@ -22,6 +24,7 @@ export const cards = [
   },
   {
     title: "Amplify",
+    desc: "Creator collaborations, content production, media seeding and digital campaigns.",
     name: "Anthem Amplify — Creators, Seeding, Media & Brand Production by Anthem",
     alt: "Digital campaigns, creator collaborations, and content production by Anthem",
     href: "/amplify",
@@ -29,6 +32,7 @@ export const cards = [
   },
   {
     title: "Owned IPs",
+    desc: "Cultural and lifestyle platforms built, scaled and operated by Anthem.",
     name: "Owned IPs — Cultural & Lifestyle Platforms by Anthem",
     alt: "Owned IPs and cultural lifestyle festivals curated by Anthem",
     href: "/our-work#owned-ips",
@@ -82,10 +86,13 @@ export default function WhatWeDo() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10 transition-opacity group-hover:from-black/90" />
 
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <h3 className="font-display text-xl font-bold text-white sm:text-2xl lg:text-3xl text-center px-4">
+                <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+                  <h3 className="font-display text-xl font-bold text-white sm:text-2xl lg:text-3xl">
                     {card.title}
                   </h3>
+                  <p className="mt-2 max-w-xs font-body text-sm leading-relaxed text-white/70">
+                    {card.desc}
+                  </p>
                 </div>
               </Link>
             </Reveal>
