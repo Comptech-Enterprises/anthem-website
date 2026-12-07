@@ -34,7 +34,7 @@ function CapabilityGrid({ items }: { items: ServicePillar["items"] }) {
   const [closed, setClosed] = useState<Record<number, boolean>>({});
 
   return (
-    <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => {
         const isOpen = !closed[i];
         return (
