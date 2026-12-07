@@ -48,25 +48,23 @@ function CapabilityGrid({ items }: { items: ServicePillar["items"] }) {
               }`}
             >
               <div className="p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <span className="mb-4 block font-display text-sm font-semibold text-accent">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
-                      {item.title}
-                    </h3>
-                  </div>
+                <div className="mb-4 flex items-center justify-between gap-4">
+                  <span className="font-display text-sm font-semibold text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <span
-                    className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.15] text-white/40 transition-all duration-300 ${
-                      isOpen ? "rotate-45 border-accent/50 text-accent" : "group-hover:border-accent/30 group-hover:text-accent"
+                    className={`shrink-0 rounded-full border px-3 py-1.5 font-body text-xs transition-colors duration-300 ${
+                      isOpen
+                        ? "border-accent/50 text-accent"
+                        : "border-white/[0.15] text-white/60 group-hover:border-accent/30 group-hover:text-accent"
                     }`}
                   >
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                      <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                    </svg>
+                    {isOpen ? "Close" : "Click to read"}
                   </span>
                 </div>
+                <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
+                  {item.title}
+                </h3>
 
                 <ExpandableDesc desc={item.desc} isOpen={isOpen} />
               </div>
@@ -88,21 +86,23 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
       <div className="container-x space-y-24">
         {/* 1. Glassmorphism Hero */}
         <section className="relative overflow-hidden rounded-3xl border border-white/10">
-          <div className="relative min-h-[460px] w-full sm:min-h-[540px]">
-            <Image
-              src={pillar.heroImage}
-              alt={pillar.heroAlt}
-              fill
-              priority
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              className="object-cover"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25" />
+          <div className="relative w-full sm:min-h-[540px]">
+            <div className="relative aspect-[4/3] sm:absolute sm:inset-0 sm:aspect-auto">
+              <Image
+                src={pillar.heroImage}
+                alt={pillar.heroAlt}
+                fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-cover object-top sm:object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-black/85 via-black/45 to-black/25 sm:block" />
+            </div>
 
-            <div className="relative z-10 flex min-h-[460px] items-end p-6 sm:min-h-[540px] sm:p-10 lg:p-14">
-              <div className="max-w-2xl rounded-2xl border border-white/15 bg-black/45 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:p-10">
-                <p className="mb-4 flex items-center gap-3 font-hand text-lg text-accent">
-                  <span className="h-px w-10 bg-accent" aria-hidden="true" />
+            <div className="relative z-10 flex items-end sm:min-h-[540px] sm:p-10 lg:p-14">
+              <div className="max-w-2xl px-5 py-8 text-center sm:rounded-2xl sm:border sm:border-white/15 sm:bg-black/45 sm:p-10 sm:text-left sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:backdrop-blur-xl">
+                <p className="mb-4 flex items-center justify-center gap-3 font-hand text-lg text-accent sm:justify-start">
+                  <span className="hidden h-px w-10 bg-accent sm:block" aria-hidden="true" />
                   {pillar.eyebrow}
                 </p>
 
@@ -233,12 +233,12 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
           <p className="mb-5 font-hand text-sm tracking-wide text-white/40">
             Also explore
           </p>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
             {pillar.otherPillars.map((op) => (
               <Link
                 key={op.href}
                 href={op.href}
-                className="group flex items-center justify-between rounded-2xl border border-white/[0.12] bg-white/[0.05] px-7 py-5 font-display text-base font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:bg-white/[0.08] hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
+                className="group flex items-center justify-between rounded-2xl border border-accent/50 bg-white/[0.05] gap-3 px-6 py-5 font-display text-base font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent hover:bg-white/[0.08] hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
               >
                 {op.name}
                 <span className="text-white/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent">
@@ -248,7 +248,7 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
             ))}
             <Link
               href="/our-work#owned-ips"
-              className="group flex items-center justify-between rounded-2xl border border-white/[0.12] bg-white/[0.05] px-7 py-5 font-display text-base font-medium text-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:bg-white/[0.08] hover:text-foreground hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
+              className="group flex items-center justify-between rounded-2xl border border-accent/50 bg-white/[0.05] gap-3 px-6 py-5 font-display text-base font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent hover:bg-white/[0.08] hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
             >
               Owned IPs
               <span className="text-white/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent">

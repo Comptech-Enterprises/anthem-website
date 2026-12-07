@@ -9,6 +9,7 @@ const serviceLinks = [
   { label: "Events & Activations", href: "/events-and-activations" },
   { label: "Retail", href: "/retail" },
   { label: "Amplify", href: "/amplify" },
+  { label: "Owned IPs", href: "/our-work#owned-ips" },
 ];
 
 const links = [
