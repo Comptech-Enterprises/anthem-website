@@ -43,7 +43,7 @@ function CapabilityGrid({ items }: { items: ServicePillar["items"] }) {
               type="button"
               onClick={() => setClosed((c) => ({ ...c, [i]: isOpen }))}
               aria-expanded={isOpen}
-              className={`group w-full cursor-pointer rounded-2xl border text-left transition-all duration-300 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ${
+              className={`group h-full w-full cursor-pointer rounded-2xl border text-left transition-all duration-300 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ${
                 isOpen
                   ? "border-accent/50 bg-white/[0.08]"
                   : "border-white/[0.12] bg-white/[0.05] hover:border-accent/30 hover:bg-white/[0.07]"
