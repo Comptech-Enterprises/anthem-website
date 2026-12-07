@@ -5,7 +5,7 @@ import AnimatedHeading from "./AnimatedHeading";
 import Image from "next/image";
 import Link from "next/link";
 
-const cards = [
+export const cards = [
   {
     title: "Events and Activation",
     name: "Events & Activations — Live Events, Corporate Summits & Brand Activations by Anthem",

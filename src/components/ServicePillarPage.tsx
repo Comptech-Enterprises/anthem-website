@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
+import { cards } from "./WhatWeDo";
 import { getCase } from "@/data/cases";
 import type { ServicePillar } from "@/data/service-pillars";
 
@@ -30,18 +31,19 @@ function ExpandableDesc({ desc, isOpen }: { desc: string; isOpen: boolean }) {
 }
 
 function CapabilityGrid({ items }: { items: ServicePillar["items"] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [closed, setClosed] = useState<Record<number, boolean>>({});
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => {
-        const isOpen = openIndex === i;
+        const isOpen = !closed[i];
         return (
           <Reveal key={item.title} delay={i * 0.04}>
             <button
               type="button"
-              onClick={() => setOpenIndex(isOpen ? null : i)}
-              className={`group h-full w-full cursor-pointer rounded-2xl border text-left transition-all duration-300 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ${
+              onClick={() => setClosed((c) => ({ ...c, [i]: isOpen }))}
+              aria-expanded={isOpen}
+              className={`group w-full cursor-pointer rounded-2xl border text-left transition-all duration-300 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ${
                 isOpen
                   ? "border-accent/50 bg-white/[0.08]"
                   : "border-white/[0.12] bg-white/[0.05] hover:border-accent/30 hover:bg-white/[0.07]"
@@ -84,45 +86,42 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
   return (
     <div className="relative overflow-hidden pt-32 pb-24 sm:pt-36">
       <div className="container-x space-y-24">
-        {/* 1. Glassmorphism Hero */}
+        {/* 1. Hero */}
         <section className="relative overflow-hidden rounded-3xl border border-white/10">
-          <div className="relative w-full sm:min-h-[540px]">
-            <div className="relative aspect-[4/3] sm:absolute sm:inset-0 sm:aspect-auto">
+          <div className="flex flex-col lg:min-h-[540px] lg:flex-row-reverse">
+            <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:w-1/2">
               <Image
                 src={pillar.heroImage}
                 alt={pillar.heroAlt}
                 fill
                 priority
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="object-cover object-top sm:object-center"
+                sizes="(max-width: 1023px) 100vw, 640px"
+                className="object-cover"
               />
-              <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-black/85 via-black/45 to-black/25 sm:block" />
             </div>
 
-            <div className="relative z-10 flex items-end sm:min-h-[540px] sm:p-10 lg:p-14">
-              <div className="max-w-2xl px-5 py-8 text-center sm:rounded-2xl sm:border sm:border-white/15 sm:bg-black/45 sm:p-10 sm:text-left sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:backdrop-blur-xl">
-                <p className="mb-4 flex items-center justify-center gap-3 font-hand text-lg text-accent sm:justify-start">
-                  <span className="hidden h-px w-10 bg-accent sm:block" aria-hidden="true" />
-                  {pillar.eyebrow}
-                </p>
+            <div className="flex flex-col justify-center px-5 py-8 text-center sm:p-10 lg:w-1/2 lg:p-14 lg:text-left">
+              <p className="mb-4 flex items-center justify-center gap-3 font-hand text-lg text-accent lg:justify-start">
+                <span className="hidden h-px w-10 bg-accent lg:block" aria-hidden="true" />
+                {pillar.eyebrow}
+              </p>
 
-                <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                  {pillar.titlePrefix}{" "}
-                  <span className="text-gradient">{pillar.titleHighlight}</span>
-                </h1>
+              <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                {pillar.titlePrefix}{" "}
+                <span className="text-gradient">{pillar.titleHighlight}</span>
+              </h1>
 
-                <p className="mt-5 font-body text-base leading-relaxed text-white/85 sm:text-lg">
-                  {pillar.intro}
-                </p>
+              <p className="mt-5 font-body text-base leading-relaxed text-white/85 sm:text-lg">
+                {pillar.intro}
+              </p>
 
-                <div className="mt-7">
-                  <a
-                    href="#enquiry"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 font-display text-sm font-semibold text-white transition-colors hover:bg-accent/90"
-                  >
-                    Get in Touch
-                  </a>
-                </div>
+              <div className="mt-7">
+                <a
+                  href="#enquiry"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 font-display text-sm font-semibold text-white transition-colors hover:bg-accent/90"
+                >
+                  Get in Touch
+                </a>
               </div>
             </div>
           </div>
@@ -161,7 +160,50 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
           </div>
         </section>
 
-        {/* 3. Selected Work */}
+        {/* 3. Explore Other Verticals */}
+        <section className="border-t border-white/[0.08] pt-12 pb-2">
+          <p className="mb-5 font-hand text-sm tracking-wide text-white/40">
+            Also explore
+          </p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {cards
+              .filter(
+                (card) =>
+                  card.href === "/our-work#owned-ips" ||
+                  pillar.otherPillars.some((op) => op.href === card.href),
+              )
+              .map((card) => (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className="group relative block overflow-hidden rounded-2xl border border-accent/50 transition-all duration-300 hover:border-accent hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
+                >
+                  <div className="relative aspect-[16/10] w-full">
+                    <Image
+                      src={card.img}
+                      alt={card.alt}
+                      title={card.name}
+                      fill
+                      sizes="(max-width: 640px) 90vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center">
+                    <h3 className="font-display text-xl font-bold text-white">{card.title}</h3>
+                  </div>
+                  <span className="absolute bottom-4 right-5 flex items-center gap-2 font-body text-sm font-medium text-white transition-colors duration-300 group-hover:text-accent">
+                    Click to read
+                    <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                      &rarr;
+                    </span>
+                  </span>
+                </Link>
+              ))}
+          </div>
+        </section>
+
+        {/* 4. Selected Work */}
         {linkedCases.length > 0 && (
           <section className="border-t border-border pt-16" aria-label="Selected Work">
             <Reveal>
@@ -227,36 +269,6 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
             </div>
           </section>
         )}
-
-        {/* 4. Explore Other Verticals */}
-        <section className="border-t border-white/[0.08] pt-12 pb-2">
-          <p className="mb-5 font-hand text-sm tracking-wide text-white/40">
-            Also explore
-          </p>
-          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-            {pillar.otherPillars.map((op) => (
-              <Link
-                key={op.href}
-                href={op.href}
-                className="group flex items-center justify-between rounded-2xl border border-accent/50 bg-white/[0.05] gap-3 px-6 py-5 font-display text-base font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent hover:bg-white/[0.08] hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
-              >
-                {op.name}
-                <span className="text-white/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent">
-                  &rarr;
-                </span>
-              </Link>
-            ))}
-            <Link
-              href="/our-work#owned-ips"
-              className="group flex items-center justify-between rounded-2xl border border-accent/50 bg-white/[0.05] gap-3 px-6 py-5 font-display text-base font-medium text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300 hover:border-accent hover:bg-white/[0.08] hover:shadow-[0_8px_32px_-8px_var(--accent-glow)]"
-            >
-              Owned IPs
-              <span className="text-white/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent">
-                &rarr;
-              </span>
-            </Link>
-          </div>
-        </section>
       </div>
     </div>
   );
