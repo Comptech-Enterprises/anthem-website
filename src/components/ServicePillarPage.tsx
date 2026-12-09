@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
@@ -8,72 +7,26 @@ import { cards } from "./WhatWeDo";
 import { getCase } from "@/data/cases";
 import type { ServicePillar } from "@/data/service-pillars";
 
-function ExpandableDesc({ desc, isOpen }: { desc: string; isOpen: boolean }) {
-  return (
-    <div
-      className="grid transition-all duration-350 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
-      style={{
-        gridTemplateRows: isOpen ? "1fr" : "0fr",
-        opacity: isOpen ? 1 : 0,
-      }}
-      aria-hidden={!isOpen}
-    >
-      <div className="overflow-hidden">
-        <p
-          className="mt-4 border-t border-white/[0.08] pt-4 font-body text-sm leading-relaxed text-white/75 transition-transform duration-350 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
-          style={{ transform: isOpen ? "translateX(0)" : "translateX(-20px)" }}
-        >
-          {desc}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function CapabilityGrid({ items }: { items: ServicePillar["items"] }) {
-  const [closed, setClosed] = useState<Record<number, boolean>>({});
-
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((item, i) => {
-        const isOpen = !closed[i];
-        return (
-          <Reveal key={item.title} delay={i * 0.04}>
-            <button
-              type="button"
-              onClick={() => setClosed((c) => ({ ...c, [i]: isOpen }))}
-              aria-expanded={isOpen}
-              className={`group h-full w-full cursor-pointer rounded-2xl border text-left transition-all duration-300 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] ${
-                isOpen
-                  ? "border-accent/50 bg-white/[0.08]"
-                  : "border-white/[0.12] bg-white/[0.05] hover:border-accent/30 hover:bg-white/[0.07]"
-              }`}
-            >
-              <div className="p-7">
-                <div className="mb-4 flex items-center justify-between gap-4">
-                  <span className="font-display text-sm font-semibold text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    className={`shrink-0 rounded-full border px-3 py-1.5 font-body text-xs transition-colors duration-300 ${
-                      isOpen
-                        ? "border-accent/50 text-accent"
-                        : "border-white/[0.15] text-white/60 group-hover:border-accent/30 group-hover:text-accent"
-                    }`}
-                  >
-                    {isOpen ? "Close" : "Click to read"}
-                  </span>
-                </div>
-                <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
-                  {item.title}
-                </h3>
-
-                <ExpandableDesc desc={item.desc} isOpen={isOpen} />
-              </div>
-            </button>
-          </Reveal>
-        );
-      })}
+      {items.map((item, i) => (
+        <Reveal key={item.title} delay={i * 0.04}>
+          <div className="h-full rounded-2xl border border-accent/50 bg-white/[0.08] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+            <div className="p-7">
+              <span className="mb-4 block font-display text-sm font-semibold text-accent">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="font-display text-xl font-semibold leading-snug text-foreground">
+                {item.title}
+              </h3>
+              <p className="mt-4 border-t border-white/[0.08] pt-4 font-body text-sm leading-relaxed text-white/75">
+                {item.desc}
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      ))}
     </div>
   );
 }
