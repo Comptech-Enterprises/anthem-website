@@ -95,43 +95,63 @@ export default function ContactPage() {
 
         {/* Two-column layout */}
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-          {/* Left — Testimonials + Stats */}
+          {/* Left — Scrolling Testimonials + Stats */}
           <div className="flex flex-col gap-5">
-            {testimonials.map((t, i) => (
-              <Reveal key={t.name} delay={0.08 * i}>
-                <div className="rounded-2xl border border-white/[0.1] bg-white/[0.04] p-6 backdrop-blur-xl sm:p-7">
-                  <div className="mb-4 flex items-center justify-between">
-                    <Stars />
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="h-6 w-6 text-accent/30"
-                      aria-hidden="true"
-                    >
-                      <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 0 1-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 0 1-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
-                    </svg>
-                  </div>
+            <Reveal delay={0.1}>
+              <div
+                className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-white/[0.04] backdrop-blur-xl"
+                style={{ height: "clamp(420px, 50vh, 560px)" }}
+              >
+                <div
+                  className="absolute inset-0 overflow-hidden"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                  }}
+                >
+                  <div className="animate-marquee-vertical flex flex-col gap-5 p-6">
+                    {[...testimonials, ...testimonials].map((t, i) => (
+                      <div
+                        key={`${t.name}-${i}`}
+                        className="shrink-0 rounded-2xl border border-white/[0.1] bg-white/[0.06] p-6"
+                      >
+                        <div className="mb-4 flex items-center justify-between">
+                          <Stars />
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="h-6 w-6 text-accent/30"
+                            aria-hidden="true"
+                          >
+                            <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 0 1-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 0 1-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
+                          </svg>
+                        </div>
 
-                  <blockquote className="mb-5 font-body text-[15px] leading-relaxed text-white/80">
-                    &ldquo;{t.quote}&rdquo;
-                  </blockquote>
+                        <blockquote className="mb-5 font-body text-[15px] leading-relaxed text-white/80">
+                          &ldquo;{t.quote}&rdquo;
+                        </blockquote>
 
-                  <div className="flex items-center gap-3 border-t border-white/[0.08] pt-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 font-display text-sm font-bold text-accent">
-                      {t.initial}
-                    </div>
-                    <div>
-                      <p className="font-display text-sm font-semibold text-foreground">
-                        {t.name}
-                      </p>
-                      <p className="font-body text-xs text-white/50">
-                        {t.role}
-                      </p>
-                    </div>
+                        <div className="flex items-center gap-3 border-t border-white/[0.08] pt-4">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 font-display text-sm font-bold text-accent">
+                            {t.initial}
+                          </div>
+                          <div>
+                            <p className="font-display text-sm font-semibold text-foreground">
+                              {t.name}
+                            </p>
+                            <p className="font-body text-xs text-white/50">
+                              {t.role}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </Reveal>
-            ))}
+              </div>
+            </Reveal>
 
             {/* Stats row */}
             <div className="grid grid-cols-3 gap-4">

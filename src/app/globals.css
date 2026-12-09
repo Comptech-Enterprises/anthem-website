@@ -200,6 +200,19 @@ body {
   );
 }
 
+/* Vertical marquee — cards scroll upward, duplicated for seamless loop */
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+.animate-marquee-vertical {
+  animation: marquee-vertical 25s linear infinite;
+}
+
 /* soft floating for ambient accents */
 @keyframes float-slow {
   0%,
