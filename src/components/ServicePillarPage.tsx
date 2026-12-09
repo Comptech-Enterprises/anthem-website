@@ -189,8 +189,13 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
                     <h3 className="font-display text-xl font-bold text-white">{card.title}</h3>
+                    {"desc" in card && (
+                      <p className="max-w-xs font-body text-sm leading-relaxed text-white/70">
+                        {card.desc}
+                      </p>
+                    )}
                   </div>
                   <span className="absolute bottom-4 right-5 flex items-center gap-2 font-body text-sm font-medium text-white transition-colors duration-300 group-hover:text-accent">
                     Click to read
