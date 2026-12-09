@@ -73,9 +73,10 @@ export default function WhatWeDo() {
                     src={card.img}
                     alt={card.alt}
                     title={card.name}
-                    fill
+                    width={1600}
+                    height={1000}
                     sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
 

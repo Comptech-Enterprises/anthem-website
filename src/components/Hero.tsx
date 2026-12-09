@@ -204,8 +204,9 @@ export default function Hero() {
                     src={s.src}
                     alt={s.alt}
                     title={s.name}
-                    fill
-                    className={`object-cover ${
+                    width={2100}
+                    height={900}
+                    className={`absolute inset-0 h-full w-full object-cover ${
                       s.src === `${R2}/sliders-2.webp`
                         ? "object-top"
                         : s.src === `${R2}/sliders-12.webp`
