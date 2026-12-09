@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const serviceLinks = [
-  { label: "All Services", href: "/services" },
+  { label: "All", href: "/services" },
   { label: "Events & Activations", href: "/events-and-activations" },
   { label: "Retail", href: "/retail" },
   { label: "Amplify", href: "/amplify" },
