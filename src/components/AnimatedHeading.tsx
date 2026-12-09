@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { Fragment, useRef, useEffect } from "react";
 
 type Props = {
   text: string;
@@ -56,17 +56,17 @@ export default function AnimatedHeading({
   return (
     <Tag ref={ref} className={className}>
       {words.map((w, i) => (
-        <span
-          key={`${w}-${i}`}
-          className="me-[0.28em] inline-flex overflow-hidden pb-[0.2em] align-bottom last:me-0"
-        >
-          <span
-            data-hw
-            className={`inline-block heading-word-hide ${hi.has(clean(w)) ? "text-gradient" : ""}`}
-          >
-            {w}
+        <Fragment key={`${w}-${i}`}>
+          {i > 0 && " "}
+          <span className="inline-flex overflow-hidden pb-[0.2em] align-bottom">
+            <span
+              data-hw
+              className={`inline-block heading-word-hide ${hi.has(clean(w)) ? "text-gradient" : ""}`}
+            >
+              {w}
+            </span>
           </span>
-        </span>
+        </Fragment>
       ))}
     </Tag>
   );

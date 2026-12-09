@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, useEffect } from "react";
+import { Fragment, useRef, useState, useEffect } from "react";
 
 const R2 = "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads";
 
@@ -150,14 +150,17 @@ export default function Hero() {
       >
         <h1 className="mx-auto max-w-5xl font-display text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-[5.5rem]">
           {words.map((w, i) => (
-            <span key={w} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-              <span
-                ref={(el) => { wordRefs.current[i] = el; }}
-                className={`mr-4 inline-block hero-word-hide ${w === "Integrated" ? "text-gradient" : ""}`}
-              >
-                {w}
+            <Fragment key={w}>
+              {i > 0 && " "}
+              <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+                <span
+                  ref={(el) => { wordRefs.current[i] = el; }}
+                  className={`inline-block hero-word-hide ${w === "Integrated" ? "text-gradient" : ""}`}
+                >
+                  {w}
+                </span>
               </span>
-            </span>
+            </Fragment>
           ))}
         </h1>
 
