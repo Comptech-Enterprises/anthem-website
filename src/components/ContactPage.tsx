@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 import Reveal from "./Reveal";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -20,6 +19,48 @@ const stats = [
   { value: "30+", label: "Cities Covered" },
   { value: "200+", label: "Brands Served" },
 ];
+
+const testimonials = [
+  {
+    quote:
+      "Anthem transformed our brand launch into an experience people still talk about. Their attention to detail and creative execution is unmatched.",
+    name: "Brand Partner",
+    role: "Fortune 500 FMCG Company",
+    initial: "B",
+  },
+  {
+    quote:
+      "From concept to on-ground delivery, Anthem handled everything flawlessly. Our dealer meet across 5 cities ran without a single hitch.",
+    name: "Marketing Head",
+    role: "Leading Automotive Brand",
+    initial: "M",
+  },
+  {
+    quote:
+      "The retail store launch Anthem designed drove 3x footfall on opening weekend. They understand spatial branding like no one else.",
+    name: "Head of Retail",
+    role: "Premium Lifestyle Brand",
+    initial: "H",
+  },
+];
+
+function Stars() {
+  return (
+    <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className="h-4 w-4 text-accent"
+          aria-hidden="true"
+        >
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
 
 export default function ContactPage() {
   const [status, setStatus] = useState<Status>("idle");
@@ -54,61 +95,49 @@ export default function ContactPage() {
 
         {/* Two-column layout */}
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-          {/* Left — Social proof */}
-          <Reveal delay={0.1}>
-            <div className="flex h-full flex-col gap-8">
-              {/* Testimonial card */}
-              <div className="relative flex-1 overflow-hidden rounded-3xl border border-white/[0.1] bg-white/[0.04] p-8 backdrop-blur-xl sm:p-10">
-                <div className="pointer-events-none absolute inset-0 z-0">
-                  <Image
-                    src="https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-events.webp"
-                    alt=""
-                    aria-hidden="true"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="scale-110 object-cover opacity-20 blur-2xl"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/90" />
-                </div>
-
-                <div className="relative z-10 flex h-full flex-col justify-between">
-                  <div>
+          {/* Left — Testimonials + Stats */}
+          <div className="flex flex-col gap-5">
+            {testimonials.map((t, i) => (
+              <Reveal key={t.name} delay={0.08 * i}>
+                <div className="rounded-2xl border border-white/[0.1] bg-white/[0.04] p-6 backdrop-blur-xl sm:p-7">
+                  <div className="mb-4 flex items-center justify-between">
+                    <Stars />
                     <svg
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      className="mb-6 h-10 w-10 text-accent/40"
+                      className="h-6 w-6 text-accent/30"
                       aria-hidden="true"
                     >
                       <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 0 1-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 0 1-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
                     </svg>
-                    <blockquote className="font-display text-xl font-medium leading-relaxed text-foreground sm:text-2xl">
-                      Anthem transformed our brand launch into an experience people still talk about. Their attention to detail and creative execution is unmatched.
-                    </blockquote>
                   </div>
 
-                  <div className="mt-8 flex items-center gap-4 border-t border-white/[0.08] pt-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 font-display text-lg font-bold text-accent">
-                      A
+                  <blockquote className="mb-5 font-body text-[15px] leading-relaxed text-white/80">
+                    &ldquo;{t.quote}&rdquo;
+                  </blockquote>
+
+                  <div className="flex items-center gap-3 border-t border-white/[0.08] pt-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 font-display text-sm font-bold text-accent">
+                      {t.initial}
                     </div>
                     <div>
                       <p className="font-display text-sm font-semibold text-foreground">
-                        Brand Partner
+                        {t.name}
                       </p>
-                      <p className="font-body text-sm text-white/50">
-                        Fortune 500 FMCG Company
+                      <p className="font-body text-xs text-white/50">
+                        {t.role}
                       </p>
                     </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
+            ))}
 
-              {/* Stats row */}
-              <div className="grid grid-cols-3 gap-4">
-                {stats.map((s) => (
-                  <div
-                    key={s.label}
-                    className="rounded-2xl border border-white/[0.1] bg-white/[0.04] p-5 text-center backdrop-blur-sm"
-                  >
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-4">
+              {stats.map((s) => (
+                <Reveal key={s.label} delay={0.3}>
+                  <div className="rounded-2xl border border-white/[0.1] bg-white/[0.04] p-5 text-center backdrop-blur-sm">
                     <p className="font-display text-2xl font-bold text-accent">
                       {s.value}
                     </p>
@@ -116,10 +145,10 @@ export default function ContactPage() {
                       {s.label}
                     </p>
                   </div>
-                ))}
-              </div>
+                </Reveal>
+              ))}
             </div>
-          </Reveal>
+          </div>
 
           {/* Right — Contact form */}
           <Reveal delay={0.2}>
