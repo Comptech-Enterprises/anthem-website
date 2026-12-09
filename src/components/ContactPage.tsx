@@ -99,7 +99,7 @@ export default function ContactPage() {
           <div className="flex flex-col gap-5">
             <Reveal delay={0.1}>
               <div
-                className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-white/[0.04] backdrop-blur-xl"
+                className="relative overflow-hidden rounded-3xl"
                 style={{ height: "clamp(420px, 50vh, 560px)" }}
               >
                 <div
