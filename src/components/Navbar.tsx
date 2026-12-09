@@ -14,7 +14,7 @@ const serviceLinks = [
 
 const links = [
   { label: "Home", href: "/", kind: "route" as const },
-  { label: "Services", href: "/#what-we-do", kind: "dropdown" as const },
+  { label: "Services", href: "/services", kind: "dropdown" as const },
   { label: "Our Work", href: "/our-work", kind: "route" as const },
   { label: "Careers", href: "/careers", kind: "route" as const },
   { label: "Contact Us", href: "/contact", kind: "route" as const },
@@ -25,18 +25,11 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState("");
   const pathname = usePathname();
-  const onHome = pathname === "/";
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     if (open) setOpen(false);
   }
-
-  const resolve = (l: (typeof links)[number]) => {
-    if (l.kind === "route") return l.href;
-    const hash = l.href.replace(/^\/?/, "");
-    return onHome ? hash : `/${hash}`;
-  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -93,16 +86,22 @@ export default function Navbar() {
           {links.map((l) =>
             l.kind === "dropdown" ? (
               <li key={l.label} className="group/services relative">
-                <button
-                  type="button"
-                  className="group relative flex cursor-pointer items-center gap-1.5 font-body text-sm text-muted transition-colors hover:text-foreground"
+                <Link
+                  href={l.href}
+                  className={`group relative flex cursor-pointer items-center gap-1.5 font-body text-sm transition-colors hover:text-foreground ${
+                    pathname === l.href ? "text-foreground" : "text-muted"
+                  }`}
                 >
                   {l.label}
                   <span className="text-[10px] transition-transform duration-200 group-hover/services:rotate-180">
                     ▾
                   </span>
-                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover/services:w-full" />
-                </button>
+                  <span
+                    className={`absolute -bottom-1 left-0 h-px bg-accent transition-all duration-300 ${
+                      pathname === l.href ? "w-full" : "w-0 group-hover/services:w-full"
+                    }`}
+                  />
+                </Link>
                 <div className="pointer-events-none invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-200 group-hover/services:pointer-events-auto group-hover/services:visible group-hover/services:opacity-100 group-focus-within/services:pointer-events-auto group-focus-within/services:visible group-focus-within/services:opacity-100">
                   <ul className="w-56 rounded-2xl border border-white/10 bg-black/90 p-2 shadow-2xl backdrop-blur-xl">
                     {serviceLinks.map((sl) => (
@@ -125,7 +124,7 @@ export default function Navbar() {
             ) : (
               <li key={l.href} className="relative">
                 <Link
-                  href={resolve(l)}
+                  href={l.href}
                   className="group relative font-body text-sm text-muted transition-colors hover:text-foreground"
                 >
                   {l.label}
@@ -195,9 +194,17 @@ export default function Navbar() {
               if (l.kind === "dropdown") {
                 return (
                   <li key={l.label} className="py-3.5">
-                    <span className="block font-body text-xs uppercase tracking-wider text-muted-2 mb-2">
+                    <Link
+                      href={l.href}
+                      onClick={() => setOpen(false)}
+                      className={`mb-2 block font-body text-xs uppercase tracking-wider transition-colors ${
+                        pathname === l.href
+                          ? "font-medium text-accent"
+                          : "text-muted-2 hover:text-foreground"
+                      }`}
+                    >
                       {l.label}
-                    </span>
+                    </Link>
                     <div className="flex flex-col gap-1 pl-3">
                       {serviceLinks.map((sl) => (
                         <Link
@@ -217,7 +224,7 @@ export default function Navbar() {
                   </li>
                 );
               }
-              const href = resolve(l);
+              const href = l.href;
               const isActive = pathname === href;
               return (
                 <li key={l.href}>
