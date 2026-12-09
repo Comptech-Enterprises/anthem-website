@@ -126,9 +126,10 @@ export default function Services() {
                         src={ip.bg}
                         alt={ip.bgAlt}
                         title={ip.bgName}
-                        fill
+                        width={1200}
+                        height={800}
                         sizes="(max-width: 640px) 100vw, 50vw"
-                        className="object-cover"
+                        className="h-full w-full object-cover"
                       />
                     </div>
                   )}
@@ -202,9 +203,10 @@ export default function Services() {
                       src={c.media[0]}
                       alt={c.mediaMeta?.[0]?.alt ?? `${c.title} — ${c.company} experiential campaign by Anthem`}
                       title={c.mediaMeta?.[0]?.name ?? `${c.title} — ${c.company}`}
-                      fill
+                      width={1200}
+                      height={800}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className={`object-cover ${c.bgPosition || "object-center"}`}
+                      className={`h-full w-full object-cover ${c.bgPosition || "object-center"}`}
                     />
                   </div>
                 )}

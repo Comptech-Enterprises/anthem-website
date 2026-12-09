@@ -100,9 +100,10 @@ export default function Testimonials() {
                           src={item.img}
                           alt={`${item.org} logo`}
                           title={`${item.name} — ${item.org}`}
-                          fill
+                          width={48}
+                          height={48}
                           sizes="48px"
-                          className="object-contain p-1.5"
+                          className="h-full w-full object-contain p-1.5"
                         />
                       </div>
                       <div>

@@ -60,9 +60,10 @@ export default function Founders() {
                       src={f.img}
                       alt={`${f.name}, ${f.role} at Anthem`}
                       title={`${f.name} — ${f.role}`}
-                      fill
+                      width={1200}
+                      height={900}
                       sizes="(max-width: 640px) 100vw, 50vw"
-                      className={`object-cover transition-transform duration-500 ${
+                      className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 ${
                         f.href ? "group-hover:scale-105" : ""
                       }`}
                     />

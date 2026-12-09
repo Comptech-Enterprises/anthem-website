@@ -301,9 +301,10 @@ function MediaCarousel({
                 src={s.src}
                 alt={s.alt}
                 title={s.name}
-                fill
+                width={1600}
+                height={1000}
                 sizes="(max-width: 1024px) 100vw, 70vw"
-                className={fixedAspect ? "object-cover" : "object-contain"}
+                className={`absolute inset-0 h-full w-full ${fixedAspect ? "object-cover" : "object-contain"}`}
                 draggable={false}
                 onLoad={(e) => {
                   const img = e.currentTarget;
