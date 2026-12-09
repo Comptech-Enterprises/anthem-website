@@ -116,10 +116,11 @@ function BentoGlassGrid() {
               src={s.img}
               alt={s.imgAlt}
               title={s.imgName}
-              fill
+              width={1600}
+              height={900}
               priority={i < 2}
               sizes="(max-width: 768px) 92vw, 600px"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-surface via-black/35 to-black/10" />
 
@@ -193,10 +194,11 @@ function EditorialSplitList() {
                   src={s.img}
                   alt={s.imgAlt}
                   title={s.imgName}
-                  fill
+                  width={1600}
+                  height={1000}
                   priority={i < 2}
                   sizes="(max-width: 1024px) 92vw, 520px"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent lg:bg-black/20" />
               </div>
@@ -271,10 +273,11 @@ function CinematicStripGrid() {
             src={s.img}
             alt={s.imgAlt}
             title={s.imgName}
-            fill
+            width={1200}
+            height={1600}
             priority={i < 2}
             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 310px"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/25 transition-opacity duration-300 group-hover:via-black/75" />

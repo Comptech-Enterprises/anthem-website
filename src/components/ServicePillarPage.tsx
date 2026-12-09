@@ -46,10 +46,11 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
               <Image
                 src={pillar.heroImage}
                 alt={pillar.heroAlt}
-                fill
+                width={1600}
+                height={1200}
                 priority
                 sizes="(max-width: 1023px) 100vw, 640px"
-                className="object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
 
@@ -88,9 +89,10 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
                 src={pillar.secondaryImage}
                 alt=""
                 aria-hidden="true"
-                fill
+                width={1280}
+                height={720}
                 sizes="(max-width: 1280px) 100vw, 1280px"
-                className="scale-110 object-cover opacity-25 blur-2xl"
+                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/65 to-black/85" />
             </div>
@@ -136,9 +138,10 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
                       src={card.img}
                       alt={card.alt}
                       title={card.name}
-                      fill
+                      width={1600}
+                      height={1000}
                       sizes="(max-width: 640px) 90vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
@@ -196,9 +199,10 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
                         <Image
                           src={c.media[0]}
                           alt={c.mediaMeta?.[0]?.alt ?? `${c.title} — ${c.company}`}
-                          fill
+                          width={1200}
+                          height={800}
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className={`object-cover ${c.bgPosition || "object-center"}`}
+                          className={`absolute inset-0 h-full w-full object-cover ${c.bgPosition || "object-center"}`}
                         />
                       </div>
                     )}
