@@ -7,7 +7,7 @@ import { cards } from "./WhatWeDo";
 import { getCase } from "@/data/cases";
 import type { ServicePillar } from "@/data/service-pillars";
 
-export function CapabilityGrid({ items }: { items: ServicePillar["items"] }) {
+function CapabilityGrid({ items }: { items: ServicePillar["items"] }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => (

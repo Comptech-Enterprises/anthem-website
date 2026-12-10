@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
-import { CapabilityGrid } from "./ServicePillarPage";
 import { SERVICE_PILLARS } from "@/data/service-pillars";
 
 export type ServiceVertical = {
@@ -96,12 +95,13 @@ export const SERVICE_VERTICALS: ServiceVertical[] = [
   },
 ];
 
-type DesignId = "bento" | "editorial" | "cinematic";
+type DesignId = "detailed" | "bento" | "editorial" | "cinematic";
 
 const DESIGN_TABS: { id: DesignId; num: string; label: string }[] = [
-  { id: "bento", num: "01", label: "Bento Glass" },
-  { id: "editorial", num: "02", label: "Editorial Split" },
-  { id: "cinematic", num: "03", label: "Cinematic Strip" },
+  { id: "detailed", num: "01", label: "Detailed List" },
+  { id: "bento", num: "02", label: "Bento Glass" },
+  { id: "editorial", num: "03", label: "Editorial Split" },
+  { id: "cinematic", num: "04", label: "Cinematic Strip" },
 ];
 
 function BentoGlassGrid() {
@@ -326,43 +326,75 @@ function CinematicStripGrid() {
   );
 }
 
-function AllCapabilities() {
+function DetailedList() {
   return (
-    <div className="mt-24 space-y-16 border-t border-white/[0.08] pt-16">
-      <Reveal>
-        <div className="max-w-2xl">
-          <p className="mb-3 flex items-center gap-3 font-hand text-lg text-accent">
-            <span className="h-px w-10 bg-accent" aria-hidden="true" />
-            In Detail
-          </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Every Service <span className="text-gradient">We Do</span>
-          </h2>
-        </div>
-      </Reveal>
+    <div className="space-y-8">
+      {SERVICE_VERTICALS.map((s, i) => {
+        const pillar = Object.values(SERVICE_PILLARS).find(
+          (p) => `/${p.slug}` === s.href,
+        );
+        const items: { title: string; desc?: string }[] =
+          pillar?.items ?? s.highlights.map((title) => ({ title }));
 
-      {Object.values(SERVICE_PILLARS).map((pillar) => (
-        <div key={pillar.id}>
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-              {pillar.eyebrow}
-            </h2>
+        return (
+          <article
+            key={s.href}
+            className="grid overflow-clip rounded-3xl border border-white/[0.12] bg-surface/80 lg:grid-cols-12"
+          >
             <Link
-              href={`/${pillar.slug}`}
-              className="font-body text-sm font-medium text-accent hover:underline"
+              href={s.href}
+              className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden p-6 sm:p-8 lg:sticky lg:top-24 lg:col-span-4 lg:h-[460px] lg:self-start"
             >
-              Explore {pillar.eyebrow} &rarr;
+              <Image
+                src={s.img}
+                alt={s.imgAlt}
+                title={s.imgName}
+                width={1200}
+                height={1600}
+                priority={i === 0}
+                sizes="(max-width: 1024px) 92vw, 400px"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/20" />
+              <div className="relative z-10">
+                <p className="font-body text-[11px] uppercase tracking-[0.14em] text-accent">
+                  {s.tagline}
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+                  {s.title}
+                </h2>
+                <span className="mt-4 inline-block font-body text-sm font-medium text-accent">
+                  Explore {s.title} &rarr;
+                </span>
+              </div>
             </Link>
-          </div>
-          <CapabilityGrid items={pillar.items} />
-        </div>
-      ))}
+
+            <ul
+              aria-label={`${s.title} services`}
+              className="grid content-start gap-x-8 gap-y-6 p-6 sm:grid-cols-2 sm:p-8 lg:col-span-8"
+            >
+              {items.map((item) => (
+                <li key={item.title} className="border-l-2 border-accent/50 pl-4">
+                  <h3 className="font-display text-base font-semibold text-foreground">
+                    {item.title}
+                  </h3>
+                  {item.desc && (
+                    <p className="mt-1.5 font-body text-sm leading-relaxed text-muted">
+                      {item.desc}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </article>
+        );
+      })}
     </div>
   );
 }
 
 export default function ServicesOverview() {
-  const [design, setDesign] = useState<DesignId>("bento");
+  const [design, setDesign] = useState<DesignId>("detailed");
 
   return (
     <section
@@ -454,12 +486,11 @@ export default function ServicesOverview() {
           id={`panel-${design}`}
           aria-labelledby={`tab-${design}`}
         >
+          {design === "detailed" && <DetailedList />}
           {design === "bento" && <BentoGlassGrid />}
           {design === "editorial" && <EditorialSplitList />}
           {design === "cinematic" && <CinematicStripGrid />}
         </div>
-
-        <AllCapabilities />
       </div>
     </section>
   );
