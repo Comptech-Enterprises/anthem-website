@@ -95,13 +95,22 @@ export const SERVICE_VERTICALS: ServiceVertical[] = [
   },
 ];
 
-type DesignId = "bento" | "editorial" | "cinematic";
+type DesignId = "bento" | "editorial" | "explorer";
 
 const DESIGN_TABS: { id: DesignId; num: string; label: string }[] = [
   { id: "bento", num: "01", label: "Bento Glass" },
   { id: "editorial", num: "02", label: "Editorial Split" },
-  { id: "cinematic", num: "03", label: "Cinematic Strip" },
+  { id: "explorer", num: "03", label: "Explorer" },
 ];
+
+function getServices(
+  vertical: ServiceVertical,
+): { title: string; desc?: string }[] {
+  const pillar = Object.values(SERVICE_PILLARS).find(
+    (p) => `/${p.slug}` === vertical.href,
+  );
+  return pillar?.items ?? vertical.highlights.map((title) => ({ title }));
+}
 
 function ServiceList({
   vertical,
@@ -110,11 +119,7 @@ function ServiceList({
   vertical: ServiceVertical;
   className: string;
 }) {
-  const pillar = Object.values(SERVICE_PILLARS).find(
-    (p) => `/${p.slug}` === vertical.href,
-  );
-  const items: { title: string; desc?: string }[] =
-    pillar?.items ?? vertical.highlights.map((title) => ({ title }));
+  const items = getServices(vertical);
 
   return (
     <ul aria-label={`${vertical.title} services`} className={className}>
@@ -286,57 +291,92 @@ function EditorialSplitList() {
   );
 }
 
-function CinematicStripGrid() {
+function ExplorerView() {
+  const [active, setActive] = useState(0);
+  const s = SERVICE_VERTICALS[active];
+
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {SERVICE_VERTICALS.map((s, i) => (
-        <div
-          key={s.href}
-          className="group relative flex min-h-[440px] flex-col justify-between overflow-hidden rounded-3xl border border-white/15 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent hover:shadow-[0_28px_80px_-28px_var(--accent-glow)] lg:min-h-[520px]"
-        >
+    <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="grid grid-cols-2 gap-2 lg:sticky lg:top-28 lg:col-span-4 lg:flex lg:flex-col lg:self-start">
+        {SERVICE_VERTICALS.map((v, i) => {
+          const selected = i === active;
+          return (
+            <button
+              key={v.href}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => setActive(i)}
+              className={`cursor-pointer border-l-2 px-4 py-4 text-left transition-colors lg:px-6 lg:py-5 ${
+                selected
+                  ? "border-accent bg-accent/10"
+                  : "border-white/10 hover:border-accent/50 hover:bg-white/[0.04]"
+              }`}
+            >
+              <span className="font-body text-xs text-accent">{v.index}</span>
+              <span
+                className={`mt-1 block font-display text-base font-bold sm:text-xl lg:text-2xl ${
+                  selected ? "text-foreground" : "text-muted"
+                }`}
+              >
+                {v.title}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="lg:col-span-8">
+        <div className="relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-8">
           <Image
+            key={s.img}
             src={s.img}
             alt={s.imgAlt}
             title={s.imgName}
-            width={1200}
-            height={1600}
-            priority={i < 2}
-            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 310px"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            width={1600}
+            height={900}
+            sizes="(max-width: 1024px) 92vw, 800px"
+            className="absolute inset-0 h-full w-full object-cover"
           />
-
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/40 transition-opacity duration-300 group-hover:via-black/85" />
-
-          <div className="relative z-10 flex items-center justify-between gap-2">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 font-display text-xs font-bold text-accent backdrop-blur-md">
-              {s.index}
-            </span>
-            <Link
-              href={s.href}
-              aria-label={`Explore ${s.title}`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-sm text-white transition-all duration-300 hover:border-accent hover:bg-accent hover:text-black"
-            >
-              ↗
-            </Link>
-          </div>
-
-          <div className="relative z-10 mt-auto pt-12">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/20" />
+          <div className="relative z-10">
             <p className="font-body text-[11px] uppercase tracking-[0.14em] text-accent">
               {s.tagline}
             </p>
-
-            <h2 className="mt-2 font-display text-2xl font-bold leading-snug text-white">
+            <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
               {s.title}
             </h2>
-
-            <p className="mt-2.5 font-body text-sm leading-relaxed text-white/75">
+            <p className="mt-3 max-w-2xl font-body text-sm leading-relaxed text-white/85 sm:text-base">
               {s.summary}
             </p>
-
-            <ServiceList vertical={s} className="mt-4 border-t border-white/15" />
+            <Link
+              href={s.href}
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-display text-xs font-semibold text-black"
+            >
+              Explore {s.title} <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
         </div>
-      ))}
+
+        <ol aria-label={`${s.title} services`} className="mt-4 divide-y divide-white/10">
+          {getServices(s).map((item, i) => (
+            <li key={item.title} className="flex gap-5 py-6 sm:gap-8">
+              <span className="w-10 shrink-0 font-display text-2xl font-bold text-accent/60 sm:text-3xl">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="font-display text-lg font-semibold text-foreground sm:text-xl">
+                  {item.title}
+                </h3>
+                {item.desc && (
+                  <p className="mt-2 font-body text-sm leading-relaxed text-muted">
+                    {item.desc}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }
@@ -347,7 +387,7 @@ export default function ServicesOverview() {
   return (
     <section
       aria-labelledby="services-heading"
-      className="relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32"
+      className="relative overflow-clip pt-32 pb-24 sm:pt-40 sm:pb-32"
     >
       <div
         aria-hidden="true"
@@ -436,7 +476,7 @@ export default function ServicesOverview() {
         >
           {design === "bento" && <BentoGlassGrid />}
           {design === "editorial" && <EditorialSplitList />}
-          {design === "cinematic" && <CinematicStripGrid />}
+          {design === "explorer" && <ExplorerView />}
         </div>
       </div>
     </section>
