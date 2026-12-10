@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
+import { CapabilityGrid } from "./ServicePillarPage";
+import { SERVICE_PILLARS } from "@/data/service-pillars";
 
 export type ServiceVertical = {
   index: string;
@@ -324,6 +326,41 @@ function CinematicStripGrid() {
   );
 }
 
+function AllCapabilities() {
+  return (
+    <div className="mt-24 space-y-16 border-t border-white/[0.08] pt-16">
+      <Reveal>
+        <div className="max-w-2xl">
+          <p className="mb-3 flex items-center gap-3 font-hand text-lg text-accent">
+            <span className="h-px w-10 bg-accent" aria-hidden="true" />
+            In Detail
+          </p>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            Every Service <span className="text-gradient">We Do</span>
+          </h2>
+        </div>
+      </Reveal>
+
+      {Object.values(SERVICE_PILLARS).map((pillar) => (
+        <div key={pillar.id}>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
+              {pillar.eyebrow}
+            </h2>
+            <Link
+              href={`/${pillar.slug}`}
+              className="font-body text-sm font-medium text-accent hover:underline"
+            >
+              Explore {pillar.eyebrow} &rarr;
+            </Link>
+          </div>
+          <CapabilityGrid items={pillar.items} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function ServicesOverview() {
   const [design, setDesign] = useState<DesignId>("bento");
 
@@ -421,6 +458,8 @@ export default function ServicesOverview() {
           {design === "editorial" && <EditorialSplitList />}
           {design === "cinematic" && <CinematicStripGrid />}
         </div>
+
+        <AllCapabilities />
       </div>
     </section>
   );
