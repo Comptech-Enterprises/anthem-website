@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
@@ -95,14 +94,6 @@ export const SERVICE_VERTICALS: ServiceVertical[] = [
   },
 ];
 
-type DesignId = "bento" | "editorial" | "explorer";
-
-const DESIGN_TABS: { id: DesignId; num: string; label: string }[] = [
-  { id: "bento", num: "01", label: "Bento Glass" },
-  { id: "editorial", num: "02", label: "Editorial Split" },
-  { id: "explorer", num: "03", label: "Explorer" },
-];
-
 function getServices(
   vertical: ServiceVertical,
 ): { title: string; desc?: string }[] {
@@ -148,67 +139,6 @@ function ServiceList({
         </li>
       ))}
     </ul>
-  );
-}
-
-function BentoGlassGrid() {
-  return (
-    <div className="grid gap-6 md:grid-cols-2">
-      {SERVICE_VERTICALS.map((s, i) => (
-        <div
-          key={s.href}
-          className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.12] bg-surface/80 backdrop-blur-xl transition-all duration-300 hover:border-accent/60 hover:shadow-[0_28px_80px_-32px_var(--accent-glow)]"
-        >
-          <div className="relative aspect-[16/9] w-full overflow-hidden">
-            <Image
-              src={s.img}
-              alt={s.imgAlt}
-              title={s.imgName}
-              width={1600}
-              height={900}
-              priority={i < 2}
-              sizes="(max-width: 768px) 92vw, 600px"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-surface via-black/35 to-black/10" />
-
-            <div className="absolute inset-x-6 top-5 flex items-center justify-between gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/60 font-display text-xs font-semibold text-accent backdrop-blur-md">
-                {s.index}
-              </span>
-              <span className="rounded-full border border-white/15 bg-black/60 px-3.5 py-1 font-body text-[11px] tracking-wide text-white/80 backdrop-blur-md">
-                {s.tagline}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-1 flex-col px-6 pb-7 pt-3 sm:px-8 sm:pb-8">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-foreground transition-colors group-hover:text-white sm:text-3xl">
-              {s.title}
-            </h2>
-
-            <p className="mt-3 font-body text-sm leading-relaxed text-muted sm:text-[15px]">
-              {s.summary}
-            </p>
-
-            <ServiceList vertical={s} className="mt-5 mb-7" />
-
-            <Link
-              href={s.href}
-              className="mt-auto flex items-center justify-between pt-2 font-body text-sm font-medium text-accent"
-            >
-              <span>Explore {s.title}</span>
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1.5"
-              >
-                &rarr;
-              </span>
-            </Link>
-          </div>
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -291,99 +221,7 @@ function EditorialSplitList() {
   );
 }
 
-function ExplorerView() {
-  const [active, setActive] = useState(0);
-  const s = SERVICE_VERTICALS[active];
-
-  return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-      <div className="grid grid-cols-2 gap-2 lg:sticky lg:top-28 lg:col-span-4 lg:flex lg:flex-col lg:self-start">
-        {SERVICE_VERTICALS.map((v, i) => {
-          const selected = i === active;
-          return (
-            <button
-              key={v.href}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => setActive(i)}
-              className={`cursor-pointer border-l-2 px-4 py-4 text-left transition-colors lg:px-6 lg:py-5 ${
-                selected
-                  ? "border-accent bg-accent/10"
-                  : "border-white/10 hover:border-accent/50 hover:bg-white/[0.04]"
-              }`}
-            >
-              <span className="font-body text-xs text-accent">{v.index}</span>
-              <span
-                className={`mt-1 block font-display text-base font-bold sm:text-xl lg:text-2xl ${
-                  selected ? "text-foreground" : "text-muted"
-                }`}
-              >
-                {v.title}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="lg:col-span-8">
-        <div className="relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-8">
-          <Image
-            key={s.img}
-            src={s.img}
-            alt={s.imgAlt}
-            title={s.imgName}
-            width={1600}
-            height={900}
-            sizes="(max-width: 1024px) 92vw, 800px"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/20" />
-          <div className="relative z-10">
-            <p className="font-body text-[11px] uppercase tracking-[0.14em] text-accent">
-              {s.tagline}
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
-              {s.title}
-            </h2>
-            <p className="mt-3 max-w-2xl font-body text-sm leading-relaxed text-white/85 sm:text-base">
-              {s.summary}
-            </p>
-            <Link
-              href={s.href}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-display text-xs font-semibold text-black"
-            >
-              Explore {s.title} <span aria-hidden="true">&rarr;</span>
-            </Link>
-          </div>
-        </div>
-
-        <ol aria-label={`${s.title} services`} className="mt-4 divide-y divide-white/10">
-          {getServices(s).map((item, i) => (
-            <li key={item.title} className="flex gap-5 py-6 sm:gap-8">
-              <span className="w-10 shrink-0 font-display text-2xl font-bold text-accent/60 sm:text-3xl">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className="font-display text-lg font-semibold text-foreground sm:text-xl">
-                  {item.title}
-                </h3>
-                {item.desc && (
-                  <p className="mt-2 font-body text-sm leading-relaxed text-muted">
-                    {item.desc}
-                  </p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-}
-
 export default function ServicesOverview() {
-  const [design, setDesign] = useState<DesignId>("bento");
-
   return (
     <section
       aria-labelledby="services-heading"
@@ -398,7 +236,7 @@ export default function ServicesOverview() {
       />
 
       <div className="container-x relative">
-        <div className="mb-12 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-12 lg:mb-14">
           <div className="max-w-2xl">
             <Reveal>
               <p className="mb-3 flex items-center gap-3 font-hand text-lg text-accent">
@@ -424,60 +262,9 @@ export default function ServicesOverview() {
               </p>
             </Reveal>
           </div>
-
-          {/* Design Switcher Tabs */}
-          <Reveal delay={0.1}>
-            <div className="flex flex-col items-start gap-2 lg:items-end">
-              <span className="font-body text-[11px] uppercase tracking-[0.16em] text-muted-2">
-                Switch Layout Design
-              </span>
-              <div
-                role="tablist"
-                aria-label="Service card layout designs"
-                className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-surface-2/90 p-1.5 backdrop-blur-xl"
-              >
-                {DESIGN_TABS.map((tab) => {
-                  const active = design === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      id={`tab-${tab.id}`}
-                      aria-selected={active}
-                      aria-controls={`panel-${tab.id}`}
-                      onClick={() => setDesign(tab.id)}
-                      className={`cursor-pointer rounded-xl px-3.5 py-2 font-body text-xs font-medium transition-all duration-200 sm:px-4 sm:text-sm ${
-                        active
-                          ? "bg-accent text-black font-semibold shadow-[0_2px_16px_var(--accent-glow)]"
-                          : "text-muted hover:bg-white/[0.06] hover:text-foreground"
-                      }`}
-                    >
-                      <span
-                        className={`mr-1.5 font-display text-[11px] ${
-                          active ? "text-black/75" : "text-accent"
-                        }`}
-                      >
-                        {tab.num}
-                      </span>
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </Reveal>
         </div>
 
-        <div
-          role="tabpanel"
-          id={`panel-${design}`}
-          aria-labelledby={`tab-${design}`}
-        >
-          {design === "bento" && <BentoGlassGrid />}
-          {design === "editorial" && <EditorialSplitList />}
-          {design === "explorer" && <ExplorerView />}
-        </div>
+        <EditorialSplitList />
       </div>
     </section>
   );
