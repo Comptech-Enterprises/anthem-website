@@ -95,22 +95,63 @@ export const SERVICE_VERTICALS: ServiceVertical[] = [
   },
 ];
 
-type DesignId = "detailed" | "bento" | "editorial" | "cinematic";
+type DesignId = "bento" | "editorial" | "cinematic";
 
 const DESIGN_TABS: { id: DesignId; num: string; label: string }[] = [
-  { id: "detailed", num: "01", label: "Detailed List" },
-  { id: "bento", num: "02", label: "Bento Glass" },
-  { id: "editorial", num: "03", label: "Editorial Split" },
-  { id: "cinematic", num: "04", label: "Cinematic Strip" },
+  { id: "bento", num: "01", label: "Bento Glass" },
+  { id: "editorial", num: "02", label: "Editorial Split" },
+  { id: "cinematic", num: "03", label: "Cinematic Strip" },
 ];
+
+function ServiceList({
+  vertical,
+  className,
+}: {
+  vertical: ServiceVertical;
+  className: string;
+}) {
+  const pillar = Object.values(SERVICE_PILLARS).find(
+    (p) => `/${p.slug}` === vertical.href,
+  );
+  const items: { title: string; desc?: string }[] =
+    pillar?.items ?? vertical.highlights.map((title) => ({ title }));
+
+  return (
+    <ul aria-label={`${vertical.title} services`} className={className}>
+      {items.map((item) => (
+        <li key={item.title} className="border-b border-white/10">
+          {item.desc ? (
+            <details name={vertical.href} className="group/item">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-2.5 font-body text-sm text-white/85 transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+                {item.title}
+                <span
+                  aria-hidden="true"
+                  className="text-lg leading-none text-accent transition-transform group-open/item:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="pb-3 font-body text-[13px] leading-relaxed text-muted">
+                {item.desc}
+              </p>
+            </details>
+          ) : (
+            <span className="block py-2.5 font-body text-sm text-white/85">
+              {item.title}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function BentoGlassGrid() {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       {SERVICE_VERTICALS.map((s, i) => (
-        <Link
+        <div
           key={s.href}
-          href={s.href}
           className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.12] bg-surface/80 backdrop-blur-xl transition-all duration-300 hover:border-accent/60 hover:shadow-[0_28px_80px_-32px_var(--accent-glow)]"
         >
           <div className="relative aspect-[16/9] w-full overflow-hidden">
@@ -145,21 +186,12 @@ function BentoGlassGrid() {
               {s.summary}
             </p>
 
-            <ul
-              aria-label={`${s.title} key capabilities`}
-              className="mt-5 flex flex-wrap gap-2"
-            >
-              {s.highlights.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-body text-xs text-white/75 transition-colors group-hover:border-accent/30"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            <ServiceList vertical={s} className="mt-5 mb-7" />
 
-            <div className="mt-7 flex items-center justify-between border-t border-white/[0.08] pt-5 font-body text-sm font-medium text-accent">
+            <Link
+              href={s.href}
+              className="mt-auto flex items-center justify-between pt-2 font-body text-sm font-medium text-accent"
+            >
               <span>Explore {s.title}</span>
               <span
                 aria-hidden="true"
@@ -167,9 +199,9 @@ function BentoGlassGrid() {
               >
                 &rarr;
               </span>
-            </div>
+            </Link>
           </div>
-        </Link>
+        </div>
       ))}
     </div>
   );
@@ -181,9 +213,8 @@ function EditorialSplitList() {
       {SERVICE_VERTICALS.map((s, i) => {
         const reverseOnDesktop = i % 2 === 1;
         return (
-          <Link
+          <div
             key={s.href}
-            href={s.href}
             className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl transition-all duration-300 hover:border-accent/55 hover:bg-white/[0.05] hover:shadow-[0_28px_80px_-36px_var(--accent-glow)]"
           >
             <div className="grid lg:grid-cols-12 lg:items-stretch">
@@ -228,22 +259,15 @@ function EditorialSplitList() {
                   {s.summary}
                 </p>
 
-                <ul
-                  aria-label={`${s.title} key capabilities`}
-                  className="mt-5 flex flex-wrap gap-2"
-                >
-                  {s.highlights.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full border border-border bg-background/70 px-3.5 py-1 font-body text-xs text-white/80"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
+                <ServiceList
+                  vertical={s}
+                  className="mt-5 grid items-start gap-x-6 sm:grid-cols-2"
+                />
 
                 <div className="mt-7">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-5 py-2.5 font-display text-xs font-semibold tracking-wide text-accent transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
+                  <Link
+                    href={s.href}
+                    className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-5 py-2.5 font-display text-xs font-semibold tracking-wide text-accent transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
                     Explore {s.title}
                     <span
                       aria-hidden="true"
@@ -251,11 +275,11 @@ function EditorialSplitList() {
                     >
                       &rarr;
                     </span>
-                  </span>
+                  </Link>
                 </div>
               </div>
             </div>
-          </Link>
+          </div>
         );
       })}
     </div>
@@ -266,9 +290,8 @@ function CinematicStripGrid() {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {SERVICE_VERTICALS.map((s, i) => (
-        <Link
+        <div
           key={s.href}
-          href={s.href}
           className="group relative flex min-h-[440px] flex-col justify-between overflow-hidden rounded-3xl border border-white/15 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent hover:shadow-[0_28px_80px_-28px_var(--accent-glow)] lg:min-h-[520px]"
         >
           <Image
@@ -282,15 +305,19 @@ function CinematicStripGrid() {
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/25 transition-opacity duration-300 group-hover:via-black/75" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/80 to-black/40 transition-opacity duration-300 group-hover:via-black/85" />
 
           <div className="relative z-10 flex items-center justify-between gap-2">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 font-display text-xs font-bold text-accent backdrop-blur-md">
               {s.index}
             </span>
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-sm text-white transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black">
-              &nearr;
-            </span>
+            <Link
+              href={s.href}
+              aria-label={`Explore ${s.title}`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-sm text-white transition-all duration-300 hover:border-accent hover:bg-accent hover:text-black"
+            >
+              ↗
+            </Link>
           </div>
 
           <div className="relative z-10 mt-auto pt-12">
@@ -306,95 +333,16 @@ function CinematicStripGrid() {
               {s.summary}
             </p>
 
-            <ul
-              aria-label={`${s.title} key capabilities`}
-              className="mt-4 flex flex-wrap gap-1.5 border-t border-white/15 pt-4"
-            >
-              {s.highlights.slice(0, 3).map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full bg-white/10 px-2.5 py-1 font-body text-[11px] text-white/85 backdrop-blur-sm"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            <ServiceList vertical={s} className="mt-4 border-t border-white/15" />
           </div>
-        </Link>
+        </div>
       ))}
     </div>
   );
 }
 
-function DetailedList() {
-  return (
-    <div className="space-y-8">
-      {SERVICE_VERTICALS.map((s, i) => {
-        const pillar = Object.values(SERVICE_PILLARS).find(
-          (p) => `/${p.slug}` === s.href,
-        );
-        const items: { title: string; desc?: string }[] =
-          pillar?.items ?? s.highlights.map((title) => ({ title }));
-
-        return (
-          <article
-            key={s.href}
-            className="grid overflow-clip rounded-3xl border border-white/[0.12] bg-surface/80 lg:grid-cols-12"
-          >
-            <Link
-              href={s.href}
-              className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden p-6 sm:p-8 lg:sticky lg:top-24 lg:col-span-4 lg:h-[460px] lg:self-start"
-            >
-              <Image
-                src={s.img}
-                alt={s.imgAlt}
-                title={s.imgName}
-                width={1200}
-                height={1600}
-                priority={i === 0}
-                sizes="(max-width: 1024px) 92vw, 400px"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/20" />
-              <div className="relative z-10">
-                <p className="font-body text-[11px] uppercase tracking-[0.14em] text-accent">
-                  {s.tagline}
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-                  {s.title}
-                </h2>
-                <span className="mt-4 inline-block font-body text-sm font-medium text-accent">
-                  Explore {s.title} &rarr;
-                </span>
-              </div>
-            </Link>
-
-            <ul
-              aria-label={`${s.title} services`}
-              className="grid content-start gap-x-8 gap-y-6 p-6 sm:grid-cols-2 sm:p-8 lg:col-span-8"
-            >
-              {items.map((item) => (
-                <li key={item.title} className="border-l-2 border-accent/50 pl-4">
-                  <h3 className="font-display text-base font-semibold text-foreground">
-                    {item.title}
-                  </h3>
-                  {item.desc && (
-                    <p className="mt-1.5 font-body text-sm leading-relaxed text-muted">
-                      {item.desc}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </article>
-        );
-      })}
-    </div>
-  );
-}
-
 export default function ServicesOverview() {
-  const [design, setDesign] = useState<DesignId>("detailed");
+  const [design, setDesign] = useState<DesignId>("bento");
 
   return (
     <section
@@ -486,7 +434,6 @@ export default function ServicesOverview() {
           id={`panel-${design}`}
           aria-labelledby={`tab-${design}`}
         >
-          {design === "detailed" && <DetailedList />}
           {design === "bento" && <BentoGlassGrid />}
           {design === "editorial" && <EditorialSplitList />}
           {design === "cinematic" && <CinematicStripGrid />}
