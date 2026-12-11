@@ -4,6 +4,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
 import ContactPage from "@/components/ContactPage";
 import Footer from "@/components/Footer";
+import { contactFAQStructuredData } from "@/data/contact-faqs";
 
 export const metadata: Metadata = {
   title: "Contact Us — Anthem | Experiential Marketing Agency India",
@@ -15,6 +16,12 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactFAQStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <ScrollProgress />
       <SmoothScroll />
       <Navbar />

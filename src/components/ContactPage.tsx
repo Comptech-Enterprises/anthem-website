@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import Reveal from "./Reveal";
+import PageFAQ from "./PageFAQ";
+import { contactFAQsWithLinks } from "@/data/contact-faqs";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -78,6 +80,7 @@ export default function ContactPage() {
   }
 
   return (
+    <>
     <div className="relative overflow-hidden pt-32 pb-24 sm:pt-40">
       <div className="container-x">
         {/* Header */}
@@ -232,6 +235,7 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form
+                  id="enquiry-form"
                   action={ZOHO_ACTION}
                   method="POST"
                   target="zoho_target_contact"
@@ -361,5 +365,7 @@ export default function ContactPage() {
         </div>
       </div>
     </div>
+    <PageFAQ faqs={contactFAQsWithLinks} />
+    </>
   );
 }
