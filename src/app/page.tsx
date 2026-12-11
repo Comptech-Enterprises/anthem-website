@@ -7,18 +7,6 @@ import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import Brands from "@/components/Brands";
 
-const ServicesOptionA = dynamic(
-  () => import("@/components/demo/ServicesOptionA"),
-);
-const ServicesOptionB = dynamic(
-  () => import("@/components/demo/ServicesOptionB"),
-);
-const ServicesOptionD = dynamic(
-  () => import("@/components/demo/ServicesOptionD"),
-);
-const ServicesOptionE = dynamic(
-  () => import("@/components/demo/ServicesOptionE"),
-);
 const WhatWeDo = dynamic(() => import("@/components/WhatWeDo"));
 const Founders = dynamic(() => import("@/components/Founders"));
 const FAQ = dynamic(() => import("@/components/FAQ"));
@@ -95,10 +83,6 @@ export default function Home() {
         <Stats />
         <RibbonFlight>
           <Brands />
-          <ServicesOptionA />
-          <ServicesOptionB />
-          <ServicesOptionD />
-          <ServicesOptionE />
           <WhatWeDo />
         </RibbonFlight>
         {/* <Testimonials /> */}
