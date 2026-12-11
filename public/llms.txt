@@ -2,7 +2,7 @@
 
 > Anthem is an integrated creative and experiential marketing agency in India, delivering brand activations, corporate events, digital campaigns, content production, influencer marketing and large-scale experiences across 30+ cities since 2014.
 
-Last updated: 2026-11-18
+Last updated: 2026-11-30
 Update frequency: Monthly
 
 ## About
@@ -31,7 +31,10 @@ Anthem also owns two original intellectual properties: Food Talk India (foodtalk
 ## Key Pages
 
 - [Homepage](https://theanthem.in/): Agency overview, capabilities and featured work
-- [Services](https://theanthem.in/services): Full service offerings across creative, experiential, corporate events, digital and entertainment
+- [Events & Activations](https://theanthem.in/events-and-activations): Brand activations, large-scale live events, corporate conferences, roadshows, immersive installations, IP development and trade shows
+- [Retail](https://theanthem.in/retail): Retail strategy and design, in-store branding, flagship store launches, retail activations, pop-ups and kiosks, shopper and trade marketing, and multi-store rollouts
+- [Anthem Amplify](https://theanthem.in/amplify): Seeding, media buying, creators, digital strategy, memes and culture, owned media IPs, creative and brand, production, web and experience design, and experience-to-content
+- [Our Work](https://theanthem.in/our-work): Portfolio of brand activations, live events, retail launches and owned IPs
 - [Careers](https://theanthem.in/careers): Open positions and culture
 - [Contact](https://theanthem.in/#enquiry): Business enquiries and new project briefs
 

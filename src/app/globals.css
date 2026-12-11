@@ -48,7 +48,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes body a scroll container and breaks position: sticky */
+  overflow-x: clip;
 }
 
 ::selection {
@@ -198,6 +199,19 @@ body {
     #000 92%,
     transparent
   );
+}
+
+/* Vertical marquee — cards scroll upward, duplicated for seamless loop */
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+.animate-marquee-vertical {
+  animation: marquee-vertical 25s linear infinite;
 }
 
 /* soft floating for ambient accents */
