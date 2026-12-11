@@ -99,6 +99,18 @@ export default function WhatWeDo() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.35}>
+          <div className="mt-12 flex justify-center">
+            <Link
+              href="/services"
+              className="group inline-flex items-center gap-2 rounded-full border border-accent bg-accent/10 px-8 py-3.5 font-display text-sm font-semibold text-accent transition-all duration-300 hover:bg-accent hover:text-white"
+            >
+              Check All Services
+              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
