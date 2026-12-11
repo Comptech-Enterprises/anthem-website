@@ -6,7 +6,6 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import Brands from "@/components/Brands";
-import OurServices from "@/components/OurServices";
 
 const ServicesOptionA = dynamic(
   () => import("@/components/demo/ServicesOptionA"),
@@ -96,7 +95,6 @@ export default function Home() {
         <Stats />
         <RibbonFlight>
           <Brands />
-          <OurServices />
           <ServicesOptionA />
           <ServicesOptionB />
           <ServicesOptionD />
