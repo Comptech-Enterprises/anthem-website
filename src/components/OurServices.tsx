@@ -4,15 +4,15 @@ import { useRef, useEffect } from "react";
 import Reveal from "./Reveal";
 
 const services: { label: string; bold: boolean }[] = [
-  { label: "Brand Activations", bold: true },
-  { label: "Live Events", bold: false },
-  { label: "Retail Experiences", bold: true },
-  { label: "Pop-ups & Kiosks", bold: false },
+  { label: "Experience Design", bold: true },
+  { label: "Brand Activations", bold: false },
+  { label: "Event Management", bold: true },
+  { label: "Luxury Experiences", bold: false },
   { label: "Creator Collaborations", bold: true },
-  { label: "Seeding & Culture", bold: false },
-  { label: "Content Production", bold: true },
-  { label: "IP Development", bold: false },
-  { label: "Corporate Events", bold: true },
+  { label: "Content Production", bold: false },
+  { label: "IP Development", bold: true },
+  { label: "Corporate Events", bold: false },
+  { label: "Influencer Marketing", bold: true },
 ];
 
 export default function OurServices() {

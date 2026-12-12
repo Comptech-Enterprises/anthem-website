@@ -39,7 +39,6 @@ export default function PageFAQ({ faqs }: { faqs: FAQItem[] }) {
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors hover:text-accent"
                     aria-expanded={isOpen}
-                    aria-controls={`faq-panel-${i}`}
                   >
                     <span className="font-display text-lg font-semibold sm:text-xl">
                       {faq.q}
@@ -53,8 +52,6 @@ export default function PageFAQ({ faqs }: { faqs: FAQItem[] }) {
                     </span>
                   </button>
                   <div
-                    id={`faq-panel-${i}`}
-                    inert={!isOpen}
                     className="grid transition-all duration-300 ease-in-out"
                     style={{
                       gridTemplateRows: isOpen ? "1fr" : "0fr",
@@ -62,10 +59,9 @@ export default function PageFAQ({ faqs }: { faqs: FAQItem[] }) {
                     }}
                   >
                     <div className="overflow-hidden">
-                      <p
-                        className="pb-6 leading-relaxed text-muted [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-accent/80"
-                        dangerouslySetInnerHTML={{ __html: faq.a }}
-                      />
+                      <p className="pb-6 leading-relaxed text-muted">
+                        {faq.a}
+                      </p>
                     </div>
                   </div>
                 </div>

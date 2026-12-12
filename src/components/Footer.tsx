@@ -3,10 +3,9 @@ import Link from "next/link";
 
 const pages = [
   ["Home", "/"],
-  ["Services", "/services"],
   ["Our Work", "/our-work"],
   ["Careers", "/careers"],
-  ["Contact Us", "/contact"],
+  ["Contact Us", "/#enquiry"],
 ];
 
 const socials = [
