@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import Analytics from "@/components/Analytics";
 import { Poppins, Roboto, Playwrite_NZ_Basic } from "next/font/google";
 import "./globals.css";
 
@@ -110,22 +111,9 @@ export default function RootLayout({
         <Script id="js-detect" strategy="beforeInteractive">
           {`document.documentElement.classList.add('js')`}
         </Script>
-        {/* Google Analytics (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-SF309M7PPP"
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-SF309M7PPP');
-          `}
-        </Script>
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <Analytics />
         {/* Google Site Name structured data */}
         <script
           type="application/ld+json"
