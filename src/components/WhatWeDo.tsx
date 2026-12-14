@@ -81,6 +81,7 @@ export default function WhatWeDo() {
                     width={1600}
                     height={1000}
                     sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 33vw"
+                    quality={60}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
