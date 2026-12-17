@@ -128,17 +128,10 @@ export default function Founders() {
           </Reveal>
           <Reveal delay={0.05}>
             <p className="font-body text-lg leading-relaxed text-muted">
-              We are a{" "}
+              We are a team of skilled professionals, bringing together diverse
+              backgrounds, expertise and perspectives across creative, strategy,{" "}
               <Link
                 href="/careers"
-                className="text-accent underline-offset-2 hover:underline"
-              >
-                team of skilled professionals
-              </Link>
-              , bringing together diverse backgrounds, expertise and perspectives
-              across creative, strategy,{" "}
-              <Link
-                href="/retail"
                 className="text-accent underline-offset-2 hover:underline"
               >
                 design
