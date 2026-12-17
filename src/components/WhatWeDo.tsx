@@ -18,17 +18,19 @@ export const cards = [
     title: "Retail",
     desc: "Store design, pop-ups, flagship launches and multi-store rollouts nationwide.",
     name: "Retail Experiences — Store Design, Pop-Ups & Multi-Store Rollouts by Anthem",
-    alt: "Flagship retail store launch and spatial brand experience by Anthem",
+    alt: "Smirnoff retail activation and consumer brand experience produced by Anthem",
     href: "/retail",
-    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/projects-ARKS-1.webp",
+    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-retail.webp",
+    imgPosition: "object-[center_22%]",
   },
   {
     title: "Amplify",
     desc: "Creator collaborations, content production, media seeding and digital campaigns.",
     name: "Anthem Amplify — Creators, Seeding, Media & Brand Production by Anthem",
-    alt: "Digital campaigns, creator collaborations, and content production by Anthem",
+    alt: "Creator collaboration and digital brand campaign produced by Anthem Amplify",
     href: "/amplify",
-    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-digital.webp",
+    img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/jb-motorcade-activation.webp",
+    imgPosition: "object-[center_25%]",
   },
   {
     title: "Owned IPs",
@@ -82,7 +84,9 @@ export default function WhatWeDo() {
                     height={1000}
                     sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 33vw"
                     quality={60}
-                    className="absolute inset-0 h-full w-full object-cover"
+                    className={`absolute inset-0 h-full w-full object-cover ${
+                      "imgPosition" in card && card.imgPosition ? card.imgPosition : "object-center"
+                    }`}
                   />
                 </div>
 

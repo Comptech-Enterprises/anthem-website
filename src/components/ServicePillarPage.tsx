@@ -234,7 +234,9 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
                       width={1600}
                       height={1000}
                       sizes="(max-width: 640px) 90vw, 33vw"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                        "imgPosition" in card && card.imgPosition ? card.imgPosition : "object-center"
+                      }`}
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />

@@ -16,6 +16,7 @@ export type ServiceVertical = {
   img: string;
   imgName: string;
   imgAlt: string;
+  imgPosition?: string;
 };
 
 const R2 = "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads";
@@ -52,10 +53,11 @@ export const SERVICE_VERTICALS: ServiceVertical[] = [
       "Multi-Store Rollouts",
     ],
     href: "/retail",
-    img: `${R2}/projects-ARKS-1.webp`,
+    img: `${R2}/what-we-do-retail.webp`,
     imgName:
       "Retail Experiences — Store Design, Pop-Ups & Multi-Store Rollouts by Anthem",
-    imgAlt: "Flagship retail store launch and spatial brand experience by Anthem",
+    imgAlt: "Smirnoff retail activation and consumer brand experience produced by Anthem",
+    imgPosition: "object-[center_22%]",
   },
   {
     index: "03",
@@ -70,11 +72,12 @@ export const SERVICE_VERTICALS: ServiceVertical[] = [
       "Brand Film Production",
     ],
     href: "/amplify",
-    img: `${R2}/what-we-do-digital.webp`,
+    img: `${R2}/jb-motorcade-activation.webp`,
     imgName:
       "Anthem Amplify — Creators, Seeding, Media & Brand Production by Anthem",
     imgAlt:
-      "Digital campaigns, creator collaborations, and content production by Anthem",
+      "Creator collaboration and digital brand campaign produced by Anthem Amplify",
+    imgPosition: "object-[center_25%]",
   },
   {
     index: "04",
@@ -167,7 +170,9 @@ function EditorialSplitList() {
                   height={1000}
                   priority={i < 2}
                   sizes="(max-width: 1024px) 92vw, 520px"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+                    s.imgPosition ?? "object-center"
+                  }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent lg:bg-black/20" />
               </div>
