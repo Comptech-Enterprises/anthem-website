@@ -24,25 +24,46 @@ const stats = [
 
 const testimonials = [
   {
+    category: "Radico Khaitan — Retail & Brand Experiences",
     quote:
-      "Anthem transformed our brand launch into an experience people still talk about. Their attention to detail and creative execution is unmatched.",
-    name: "Brand Partner",
-    role: "Fortune 500 FMCG Company",
-    initial: "B",
+      "Anthem has been a valuable partner in bringing our retail vision to life. Their ability to understand the brand, translate ideas into engaging consumer experiences and execute with attention to detail has made them a dependable partner. They bring together creativity and on-ground understanding to deliver work that connects with consumers.",
+    name: "Abhishek Khaitan",
+    role: "Managing Director, Radico Khaitan",
   },
   {
+    category: "BCG — Corporate Events & Annual Offsite",
     quote:
-      "From concept to on-ground delivery, Anthem handled everything flawlessly. Our dealer meet across 5 cities ran without a single hitch.",
-    name: "Marketing Head",
-    role: "Leading Automotive Brand",
-    initial: "M",
+      "Anthem has been a trusted partner for our annual offsites and leadership gatherings. They understand the nuances of corporate events and what it takes to bring together senior leadership, manage multiple stakeholders and create an experience that is both seamless and engaging. Their attention to detail, proactive approach and ability to anticipate requirements make them a team we enjoy working with.",
+    name: "Ankush Wadhera",
+    role: "Managing Director & Partner, Boston Consulting Group",
   },
   {
+    category: "Automotive Brand — Brand Activations",
     quote:
-      "The retail store launch Anthem designed drove 3x footfall on opening weekend. They understand spatial branding like no one else.",
-    name: "Head of Retail",
-    role: "Premium Lifestyle Brand",
-    initial: "H",
+      "Anthem brings a strong understanding of how to translate a brand's identity into experiences that resonate with its audience. From the initial creative thinking to the final execution, the team brings energy, fresh perspectives and a strong sense of ownership. They understand the importance of getting every detail right when representing a brand.",
+    name: "Chief Marketing Officer / Head of Marketing",
+    role: "Automotive Brand",
+  },
+  {
+    category: "ARKS — Store Launch",
+    quote:
+      "The launch of our ARKS flagship store was an important milestone for the brand, and Anthem did an exceptional job of bringing it to life. From managing the guest experience and celebrity engagement to coordinating the many moving parts on the ground, the team ensured everything came together seamlessly. Their ability to manage complexity while maintaining the quality of the experience made the entire execution feel effortless.",
+    name: "Ranbir Kapoor",
+    role: "Actor",
+  },
+  {
+    category: "Smartphone Brand — Product Launch",
+    quote:
+      "Anthem understands how to create experiences that bring a product closer to its audience. Their team combines creative thinking with a strong understanding of consumer behaviour, ensuring that every interaction has a purpose. We appreciate their collaborative approach, attention to detail and ability to translate brand objectives into engaging experiences.",
+    name: "Chief Marketing Officer / Head of Brand Marketing",
+    role: "Smartphone Brand",
+  },
+  {
+    category: "Diageo India — Integrated Brand Experiences & Campaigns",
+    quote:
+      "Over the years, Anthem has been a valuable creative and execution partner across several of our brands and initiatives. From large-scale brand experiences and cultural platforms to creator-led campaigns and digital storytelling, the team consistently brings fresh thinking and a strong understanding of our objectives. Their ability to take an idea from concept to execution, while navigating the many complexities of each project, makes them a trusted partner.",
+    name: "Head of Luxury & Reserve Channel Marketing & Advocacy",
+    role: "Diageo India",
   },
 ];
 
@@ -99,55 +120,54 @@ export default function ContactPage() {
         {/* Two-column layout */}
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           {/* Left — Scrolling Testimonials + Stats */}
-          <div className="flex flex-col gap-5">
-            <Reveal delay={0.1}>
-              <div
-                className="relative overflow-hidden rounded-3xl"
-                style={{ height: "clamp(420px, 50vh, 560px)" }}
-              >
+          <div className="flex flex-col gap-5 lg:h-full">
+            <Reveal delay={0.1} className="flex flex-1 flex-col">
+              <div className="relative h-[520px] flex-1 overflow-hidden rounded-3xl lg:h-auto lg:min-h-[380px]">
                 <div
                   className="absolute inset-0 overflow-hidden"
                   style={{
                     maskImage:
-                      "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                      "linear-gradient(to bottom, transparent, black 7%, black 93%, transparent)",
                     WebkitMaskImage:
-                      "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                      "linear-gradient(to bottom, transparent, black 7%, black 93%, transparent)",
                   }}
                 >
-                  <div className="animate-marquee-vertical flex flex-col gap-5 p-6">
+                  <div
+                    className="animate-marquee-vertical flex flex-col gap-5 p-6 hover:[animation-play-state:paused]"
+                    style={{ animationDuration: "55s" }}
+                  >
                     {[...testimonials, ...testimonials].map((t, i) => (
                       <div
-                        key={`${t.name}-${i}`}
+                        key={`${t.category}-${i}`}
                         className="shrink-0 rounded-2xl border border-white/[0.1] bg-white/[0.06] p-6"
                       >
-                        <div className="mb-4 flex items-center justify-between">
+                        <div className="mb-3 flex items-center justify-between gap-3">
                           <Stars />
                           <svg
                             viewBox="0 0 24 24"
                             fill="currentColor"
-                            className="h-6 w-6 text-accent/30"
+                            className="h-6 w-6 shrink-0 text-accent/30"
                             aria-hidden="true"
                           >
                             <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 0 1-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 0 1-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
                           </svg>
                         </div>
 
+                        <p className="mb-2.5 font-display text-xs font-semibold tracking-wide text-accent">
+                          {t.category}
+                        </p>
+
                         <blockquote className="mb-5 font-body text-[15px] leading-relaxed text-white/80">
                           &ldquo;{t.quote}&rdquo;
                         </blockquote>
 
-                        <div className="flex items-center gap-3 border-t border-white/[0.08] pt-4">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 font-display text-sm font-bold text-accent">
-                            {t.initial}
-                          </div>
-                          <div>
-                            <p className="font-display text-sm font-semibold text-foreground">
-                              {t.name}
-                            </p>
-                            <p className="font-body text-xs text-white/50">
-                              {t.role}
-                            </p>
-                          </div>
+                        <div className="border-t border-white/[0.08] pt-4">
+                          <p className="font-display text-sm font-semibold text-foreground">
+                            {t.name}
+                          </p>
+                          <p className="mt-0.5 font-body text-xs text-white/50">
+                            {t.role}
+                          </p>
                         </div>
                       </div>
                     ))}
@@ -174,8 +194,8 @@ export default function ContactPage() {
           </div>
 
           {/* Right — Contact form */}
-          <Reveal delay={0.2}>
-            <div className="rounded-3xl border border-white/[0.1] bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8 lg:p-10">
+          <Reveal delay={0.2} className="lg:h-full">
+            <div className="flex h-full flex-col justify-center rounded-3xl border border-white/[0.1] bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8 lg:p-10">
               <iframe
                 title="zoho-target"
                 name="zoho_target_contact"

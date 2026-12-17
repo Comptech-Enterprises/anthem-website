@@ -152,7 +152,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "Anthem",
               url: "https://theanthem.in",
-              logo: "https://theanthem.in/logo.png",
+              logo: "https://theanthem.in/logo.webp",
               description:
                 "Anthem is an integrated creative marketing agency in India, with a presence in Delhi NCR, Mumbai and Bengaluru.",
               foundingDate: "2014",
@@ -165,8 +165,8 @@ export default function RootLayout({
                 addressCountry: "IN",
               },
               sameAs: [
-                "https://www.instagram.com/theanthemindia/",
-                "https://www.linkedin.com/company/theanthemindia/",
+                "https://www.instagram.com/anthem.in/",
+                "https://www.linkedin.com/company/anthemagency/",
               ],
               numberOfEmployees: {
                 "@type": "QuantitativeValue",

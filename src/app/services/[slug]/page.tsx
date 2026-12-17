@@ -20,15 +20,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const data = getCase(slug);
-  if (!data) return { title: "Case study — Anthem" };
+  if (!data) return { title: "Case Study" };
   const primaryImage = data.media[0];
   const primaryImageAlt = data.mediaMeta?.[0]?.alt ?? `${data.title} — ${data.company}`;
   return {
-    title: `${data.title} — Anthem`,
+    title: data.title,
     description: data.summary,
     alternates: { canonical: `/services/${slug}` },
     openGraph: {
-      title: `${data.title} — Anthem`,
+      title: `${data.title} | Anthem`,
       description: data.summary,
       url: `https://theanthem.in/services/${slug}`,
       siteName: "Anthem",

@@ -22,6 +22,16 @@ export type PillarApproach = {
   points: ApproachPoint[];
 };
 
+export type ExtraWorkCard = {
+  title: string;
+  tag: string;
+  summary: string;
+  image: string;
+  imageName: string;
+  imageAlt: string;
+  bgPosition?: string;
+};
+
 export type ServicePillar = {
   id: PillarId;
   slug: string;
@@ -33,10 +43,14 @@ export type ServicePillar = {
   intro: string;
   heroImage: string;
   heroAlt: string;
+  heroVideo?: string;
+  heroVideoPoster?: string;
+  heroVideoName?: string;
   secondaryImage: string;
   secondaryAlt: string;
   items: ServiceItem[];
   caseSlugs: string[];
+  extraCards?: ExtraWorkCard[];
   otherPillars: { href: string; name: string }[];
   faqs: PillarFAQ[];
   approach?: PillarApproach;
@@ -51,8 +65,7 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     eyebrow: "Events & Activations",
     titlePrefix: "Events &",
     titleHighlight: "Activations",
-    metaTitle:
-      "Events & Activations Agency India — Brand Activations, Live Events & Experiential Marketing | Anthem",
+    metaTitle: "Events & Activations Agency in India",
     metaDescription:
       "Anthem is an experiential marketing agency in India. 150+ brand activations, live events, corporate conferences, immersive installations, roadshows and trade shows across 30+ cities including Delhi NCR, Mumbai and Bengaluru.",
     intro:
@@ -169,8 +182,7 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     eyebrow: "Retail",
     titlePrefix: "Retail",
     titleHighlight: "Experiences",
-    metaTitle:
-      "Retail Marketing Agency India — In-Store Branding, Store Design, Pop-Ups & Activations | Anthem",
+    metaTitle: "Retail Marketing Agency in India",
     metaDescription:
       "Anthem builds retail experiences across India. Flagship store launches, pop-ups, in-store branding, visual merchandising, POSM and multi-store rollouts across 30+ cities including Delhi NCR, Mumbai and Bengaluru.",
     intro:
@@ -286,6 +298,9 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       "Creator and influencer marketing that turns brands into culture. Product seeding, paid media buying, meme marketing, brand films, digital strategy and owned media IPs across India. We build and manage full-spectrum creator ecosystems from nano and regional creators to celebrity talent, run always-on seeding calendars, produce brand films from script to final cut and operate owned media platforms including Food Talk India. Campaign-led or retainer, all in-house.",
     heroImage: `${R2}/what-we-do-digital.webp`,
     heroAlt: "Digital campaigns, creator collaborations, and content production by Anthem",
+    heroVideo: `${R2}/anthem-amplify-banner.mp4`,
+    heroVideoPoster: `${R2}/anthem-amplify-poster.webp`,
+    heroVideoName: "Anthem Amplify — Creators, Culture & Brand Production Showreel",
     secondaryImage: `${R2}/sliders-12.webp`,
     secondaryAlt: "Creator-led brand campaign and experiential pop-up content by Anthem",
     items: [
@@ -334,6 +349,19 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       "por-amor-potluck-don-julio",
       "hiring-campaign-diageo-india",
       "roku-gin-come-alive",
+    ],
+    extraCards: [
+      {
+        title: "J&B Motorcade Activation",
+        tag: "Digital Campaign - Creator & CGI",
+        summary:
+          "Brought J&B's Smooth Operator platform to life for its Non-Alcoholic range through CGI-led content, creator collaborations and social seeding across meme, city and nano-creator pages, driving 75M total reach.",
+        image: `${R2}/jb-motorcade-activation.webp`,
+        imageName: "J&B Motorcade Activation — Diageo Campaign by Anthem",
+        imageAlt:
+          "Creators holding J&B cans in front of the Smooth Operator motorcade car during Diageo campaign by Anthem",
+        bgPosition: "object-[center_25%]",
+      },
     ],
     otherPillars: [
       { href: "/events-and-activations", name: "Events & Activations" },

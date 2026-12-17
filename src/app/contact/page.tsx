@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { contactFAQStructuredData } from "@/data/contact-faqs";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Anthem | Experiential Marketing Agency India",
+  title: "Contact Us",
   description:
     "Get in touch with Anthem for brand activations, events, retail experiences and creative campaigns. Reach our team in Delhi NCR, Mumbai and Bengaluru.",
   alternates: { canonical: "/contact" },

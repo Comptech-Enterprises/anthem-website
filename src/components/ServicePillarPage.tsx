@@ -1,11 +1,88 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import { cards } from "./WhatWeDo";
 import { getCase } from "@/data/cases";
 import type { ServicePillar } from "@/data/service-pillars";
+
+function HeroVideo({
+  src,
+  poster,
+  name,
+  alt,
+}: {
+  src: string;
+  poster?: string;
+  name: string;
+  alt: string;
+}) {
+  const [muted, setMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const toggleMute = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setMuted(el.muted);
+  };
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        title={name}
+        aria-label={alt}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="absolute inset-0 h-full w-full object-cover"
+      >
+        {alt}
+      </video>
+      <button
+        type="button"
+        onClick={toggleMute}
+        aria-label={muted ? "Unmute video" : "Mute video"}
+        className="absolute bottom-4 right-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
+      >
+        {muted ? (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="h-4 w-4"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        ) : (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="h-4 w-4"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          </svg>
+        )}
+      </button>
+    </>
+  );
+}
 
 function CapabilityGrid({ items }: { items: ServicePillar["items"] }) {
   return (
@@ -35,6 +112,7 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
   const linkedCases = pillar.caseSlugs
     .map((slug) => getCase(slug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const extraCards = pillar.extraCards ?? [];
 
   return (
     <div className="relative overflow-hidden pt-32 pb-24 sm:pt-36">
@@ -42,16 +120,31 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
         {/* 1. Hero */}
         <section className="relative overflow-hidden rounded-3xl border border-white/10">
           <div className="flex flex-col lg:min-h-[540px] lg:flex-row-reverse">
-            <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:w-1/2">
-              <Image
-                src={pillar.heroImage}
-                alt={pillar.heroAlt}
-                width={1600}
-                height={1200}
-                priority
-                sizes="(max-width: 1023px) 100vw, 640px"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
+            <div
+              className={`relative lg:aspect-auto lg:w-1/2 ${
+                pillar.heroVideo
+                  ? "aspect-[4/5] sm:aspect-[4/3]"
+                  : "aspect-[4/3] sm:aspect-[16/9]"
+              }`}
+            >
+              {pillar.heroVideo ? (
+                <HeroVideo
+                  src={pillar.heroVideo}
+                  poster={pillar.heroVideoPoster ?? pillar.heroImage}
+                  name={pillar.heroVideoName ?? `${pillar.eyebrow} Showreel — Anthem`}
+                  alt={pillar.heroAlt}
+                />
+              ) : (
+                <Image
+                  src={pillar.heroImage}
+                  alt={pillar.heroAlt}
+                  width={1600}
+                  height={1200}
+                  priority
+                  sizes="(max-width: 1023px) 100vw, 640px"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
             </div>
 
             <div className="flex flex-col justify-center px-5 py-8 text-center sm:p-10 lg:w-1/2 lg:p-14 lg:text-left">
@@ -70,12 +163,12 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
               </p>
 
               <div className="mt-7">
-                <a
+                <Link
                   href="/contact"
                   className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 font-display text-sm font-semibold text-white transition-colors hover:bg-accent/90"
                 >
                   Get in Touch
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -165,7 +258,7 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
         </section>
 
         {/* 4. Selected Work */}
-        {linkedCases.length > 0 && (
+        {(linkedCases.length > 0 || extraCards.length > 0) && (
           <section className="border-t border-border pt-16" aria-label="Selected Work">
             <Reveal>
               <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -226,6 +319,37 @@ export default function ServicePillarPage({ pillar }: { pillar: ServicePillar })
                       </span>
                     </div>
                   </Link>
+                </Reveal>
+              ))}
+
+              {extraCards.map((card, i) => (
+                <Reveal key={card.title} delay={(linkedCases.length + i) * 0.06}>
+                  <div className="group relative flex h-full min-h-[260px] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-white/[0.04] p-7 backdrop-blur-xl transition-all duration-300 hover:border-accent/50 hover:shadow-[0_28px_80px_-32px_var(--accent-glow)]">
+                    <div className="pointer-events-none absolute inset-0 z-0 opacity-15 transition-opacity duration-500 group-hover:opacity-30">
+                      <Image
+                        src={card.image}
+                        alt={card.imageAlt}
+                        title={card.imageName}
+                        width={793}
+                        height={1024}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className={`absolute inset-0 h-full w-full object-cover ${card.bgPosition || "object-center"}`}
+                      />
+                    </div>
+
+                    <span className="relative z-10 self-end rounded-full border border-border/70 bg-background/70 px-3 py-1 font-body text-[10px] uppercase tracking-[0.14em] text-muted-2 group-hover:border-accent/50 group-hover:text-accent">
+                      {card.tag}
+                    </span>
+
+                    <div className="relative z-10 mt-6 flex flex-1 flex-col">
+                      <h3 className="font-display text-xl font-semibold text-foreground">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2.5 font-body text-sm leading-relaxed text-muted">
+                        {card.summary}
+                      </p>
+                    </div>
+                  </div>
                 </Reveal>
               ))}
             </div>
