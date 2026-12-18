@@ -6,6 +6,11 @@ import { useRef, useEffect } from "react";
 import AnimatedHeading from "./AnimatedHeading";
 import Reveal from "./Reveal";
 import { cases } from "@/data/cases";
+import { SERVICE_PILLARS } from "@/data/service-pillars";
+
+const extraWorkCards = Object.values(SERVICE_PILLARS).flatMap(
+  (p) => p.extraCards ?? [],
+);
 
 const ownedIp = [
   {
@@ -242,6 +247,54 @@ export default function Services() {
                   </span>
                 </div>
               </Link>
+            </div>
+          ))}
+
+          {extraWorkCards.map((card, i) => (
+            <div
+              key={card.title}
+              style={{ animationDelay: `${(cases.length + i) * 0.09}s` }}
+            >
+              <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface/60 p-7 backdrop-blur-sm transition-colors duration-300 hover:border-accent/50 hover:shadow-[0_28px_80px_-32px_var(--accent-glow)] sm:p-8">
+                <div className="pointer-events-none absolute inset-0 z-0 opacity-15 transition-opacity duration-500 group-hover:opacity-30">
+                  <Image
+                    src={card.image}
+                    alt={card.imageAlt}
+                    title={card.imageName}
+                    width={793}
+                    height={1024}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className={`h-full w-full object-cover ${card.bgPosition || "object-center"}`}
+                  />
+                </div>
+
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                  style={{
+                    background:
+                      "radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)",
+                  }}
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.04] to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                />
+
+                <span className="absolute top-6 right-6 z-10 rounded-full border border-border/70 bg-background/60 px-3 py-1 font-body text-[10px] uppercase tracking-[0.14em] text-muted-2 transition-colors duration-300 group-hover:border-accent/50 group-hover:text-accent">
+                  {card.tag}
+                </span>
+
+                <div className="relative flex flex-1 flex-col pt-8">
+                  <h3 className="font-display text-xl font-semibold sm:text-2xl">
+                    {card.title}
+                  </h3>
+
+                  <p className="mt-3 font-body text-sm leading-relaxed text-muted">
+                    {card.summary}
+                  </p>
+                </div>
+              </div>
             </div>
           ))}
         </StaggerGrid>
