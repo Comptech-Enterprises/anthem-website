@@ -111,7 +111,7 @@ export default function ContactPage() {
             <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Contact <span className="text-gradient">Us</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-lg font-body text-base leading-relaxed text-white/70">
+            <p className="mx-auto mt-5 max-w-lg font-body text-[13px] leading-relaxed text-white/70 lg:text-base">
               Reach out to us, and our team will get back to you promptly.
             </p>
           </div>
@@ -208,7 +208,7 @@ export default function ContactPage() {
               <div className="mb-8 flex flex-wrap items-center gap-6">
                 <a
                   href="mailto:info@theanthem.in"
-                  className="flex items-center gap-2 font-body text-sm text-white/60 transition-colors hover:text-accent"
+                  className="flex items-center gap-2 font-body text-[13px] text-white/60 lg:text-sm transition-colors hover:text-accent"
                 >
                   <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 text-accent" aria-hidden>
                     <path d="M3 4a2 2 0 00-2 2v1.161l8.441 4.221a1.25 1.25 0 001.118 0L19 7.162V6a2 2 0 00-2-2H3z" />
@@ -218,7 +218,7 @@ export default function ContactPage() {
                 </a>
                 <a
                   href="tel:+919873237041"
-                  className="flex items-center gap-2 font-body text-sm text-white/60 transition-colors hover:text-accent"
+                  className="flex items-center gap-2 font-body text-[13px] text-white/60 lg:text-sm transition-colors hover:text-accent"
                 >
                   <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 text-accent" aria-hidden>
                     <path fillRule="evenodd" d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 006.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 011.767-1.052l3.223.716A1.5 1.5 0 0118 15.352V16.5a1.5 1.5 0 01-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 012.43 8.326 13.019 13.019 0 012 5V3.5z" clipRule="evenodd" />
@@ -295,7 +295,7 @@ export default function ContactPage() {
                   />
 
                   <label className="flex flex-col gap-2">
-                    <span className="font-body text-sm text-white/60">
+                    <span className="font-body text-[13px] text-white/60 lg:text-sm">
                       Name <span className="text-red-500">*</span>
                     </span>
                     <input
@@ -308,7 +308,7 @@ export default function ContactPage() {
                   </label>
 
                   <label className="flex flex-col gap-2">
-                    <span className="font-body text-sm text-white/60">
+                    <span className="font-body text-[13px] text-white/60 lg:text-sm">
                       Email <span className="text-red-500">*</span>
                     </span>
                     <input
@@ -323,7 +323,7 @@ export default function ContactPage() {
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="flex flex-col gap-2">
-                      <span className="font-body text-sm text-white/60">
+                      <span className="font-body text-[13px] text-white/60 lg:text-sm">
                         Company
                       </span>
                       <input
@@ -335,7 +335,7 @@ export default function ContactPage() {
                     </label>
 
                     <label className="flex flex-col gap-2">
-                      <span className="font-body text-sm text-white/60">
+                      <span className="font-body text-[13px] text-white/60 lg:text-sm">
                         Phone <span className="text-red-500">*</span>
                       </span>
                       <input
@@ -350,7 +350,7 @@ export default function ContactPage() {
                   </div>
 
                   <label className="flex flex-col gap-2">
-                    <span className="font-body text-sm text-white/60">
+                    <span className="font-body text-[13px] text-white/60 lg:text-sm">
                       How can we help? <span className="text-red-500">*</span>
                     </span>
                     <textarea
@@ -365,7 +365,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-8 py-4 font-display text-sm font-semibold text-white transition-all hover:bg-accent/90 hover:shadow-[0_0_30px_var(--accent-glow)] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-8 py-4 font-display text-[13px] font-semibold text-white transition-all lg:text-sm hover:bg-accent/90 hover:shadow-[0_0_30px_var(--accent-glow)] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {status === "submitting" ? (
                       "Sending..."
@@ -385,7 +385,7 @@ export default function ContactPage() {
         </div>
       </div>
     </div>
-    <PageFAQ faqs={contactFAQsWithLinks} />
+    <PageFAQ faqs={contactFAQsWithLinks} compact />
     </>
   );
 }
