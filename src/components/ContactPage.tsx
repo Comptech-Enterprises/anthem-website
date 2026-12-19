@@ -177,14 +177,14 @@ export default function ContactPage() {
             </Reveal>
 
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-2.5 lg:gap-4">
               {stats.map((s) => (
-                <Reveal key={s.label} delay={0.3}>
-                  <div className="rounded-2xl border border-white/[0.1] bg-white/[0.04] p-5 text-center backdrop-blur-sm">
-                    <p className="font-display text-2xl font-bold text-accent">
+                <Reveal key={s.label} delay={0.3} className="h-full">
+                  <div className="h-full rounded-2xl border border-white/[0.1] bg-white/[0.04] p-3 text-center backdrop-blur-sm lg:p-5">
+                    <p className="font-display text-lg font-bold text-accent sm:text-2xl">
                       {s.value}
                     </p>
-                    <p className="mt-1 font-body text-xs text-white/50">
+                    <p className="mt-1 font-body text-[11px] leading-tight text-white/50 lg:text-xs">
                       {s.label}
                     </p>
                   </div>
