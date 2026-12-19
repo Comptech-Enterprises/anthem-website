@@ -121,8 +121,8 @@ export default function ContactPage() {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           {/* Left — Scrolling Testimonials + Stats */}
           <div className="flex flex-col gap-5 lg:h-full">
-            <Reveal delay={0.1} className="flex flex-1 flex-col">
-              <div className="relative h-[520px] flex-1 overflow-hidden rounded-3xl lg:h-auto lg:min-h-[380px]">
+            <Reveal delay={0.1} className="flex flex-col lg:flex-1">
+              <div className="relative h-[520px] overflow-hidden rounded-3xl lg:h-auto lg:flex-1 lg:min-h-[380px]">
                 <div
                   className="absolute inset-0 overflow-hidden"
                   style={{
