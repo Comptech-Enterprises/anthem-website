@@ -187,8 +187,8 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       "Anthem builds retail experiences across India. Flagship store launches, pop-ups, in-store branding, visual merchandising, POSM and multi-store rollouts across 30+ cities including Delhi NCR, Mumbai and Bengaluru.",
     intro:
       "We design and build retail experiences that make people stop, walk in and buy. Flagship store launches, pop-up stores, in-store branding, visual merchandising, shopper marketing and audited multi-store rollouts across 30+ Indian cities. From store concept to on-ground installation, all in-house.",
-    heroImage: `${R2}/projects-ARKS-1.webp`,
-    heroAlt: "ARKS flagship retail store launch and brand experience by Anthem",
+    heroImage: `${R2}/what-we-do-retail.webp`,
+    heroAlt: "Smirnoff retail activation and consumer brand experience produced by Anthem",
     secondaryImage: `${R2}/projects-ARKS-2.webp`,
     secondaryAlt: "Interactive retail installation and studio space at ARKS flagship launch",
     items: [
