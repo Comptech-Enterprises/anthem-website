@@ -122,7 +122,7 @@ export default function ContactPage() {
           {/* Left — Scrolling Testimonials + Stats */}
           <div className="flex flex-col gap-5 lg:h-full">
             <Reveal delay={0.1} className="flex flex-col lg:flex-1">
-              <div className="relative h-[520px] overflow-hidden rounded-3xl lg:h-auto lg:flex-1 lg:min-h-[380px]">
+              <div className="relative h-[460px] overflow-hidden rounded-3xl lg:h-auto lg:flex-1 lg:min-h-[380px]">
                 <div
                   className="absolute inset-0 overflow-hidden"
                   style={{
@@ -133,15 +133,15 @@ export default function ContactPage() {
                   }}
                 >
                   <div
-                    className="animate-marquee-vertical flex flex-col gap-5 p-6 hover:[animation-play-state:paused]"
+                    className="animate-marquee-vertical flex flex-col gap-3 p-4 hover:[animation-play-state:paused] lg:gap-5 lg:p-6"
                     style={{ animationDuration: "55s" }}
                   >
                     {[...testimonials, ...testimonials].map((t, i) => (
                       <div
                         key={`${t.category}-${i}`}
-                        className="shrink-0 rounded-2xl border border-white/[0.1] bg-white/[0.06] p-6"
+                        className="shrink-0 rounded-2xl border border-white/[0.1] bg-white/[0.06] p-4 lg:p-6"
                       >
-                        <div className="mb-3 flex items-center justify-between gap-3">
+                        <div className="mb-2 flex items-center justify-between gap-3 lg:mb-3">
                           <Stars />
                           <svg
                             viewBox="0 0 24 24"
@@ -153,19 +153,19 @@ export default function ContactPage() {
                           </svg>
                         </div>
 
-                        <p className="mb-2.5 font-display text-xs font-semibold tracking-wide text-accent">
+                        <p className="mb-1.5 font-display text-[11px] font-semibold tracking-wide text-accent lg:mb-2.5 lg:text-xs">
                           {t.category}
                         </p>
 
-                        <blockquote className="mb-5 font-body text-[15px] leading-relaxed text-white/80">
+                        <blockquote className="mb-3 font-body text-[13px] leading-snug text-white/80 lg:mb-5 lg:text-[15px] lg:leading-relaxed">
                           &ldquo;{t.quote}&rdquo;
                         </blockquote>
 
-                        <div className="border-t border-white/[0.08] pt-4">
-                          <p className="font-display text-sm font-semibold text-foreground">
+                        <div className="border-t border-white/[0.08] pt-3 lg:pt-4">
+                          <p className="font-display text-[13px] font-semibold text-foreground lg:text-sm">
                             {t.name}
                           </p>
-                          <p className="mt-0.5 font-body text-xs text-white/50">
+                          <p className="mt-0.5 font-body text-[11px] text-white/50 lg:text-xs">
                             {t.role}
                           </p>
                         </div>
