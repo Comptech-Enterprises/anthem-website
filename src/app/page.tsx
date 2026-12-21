@@ -19,10 +19,10 @@ const faqStructuredData = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What services does Anthem provide as an experiential marketing agency in India?",
+      name: "What services does Anthem provide as an integrated creative marketing agency in India?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Anthem is an integrated creative and experiential marketing agency in India operating across three core business verticals: Events & Activations, Retail, and Anthem Amplify. Headquartered in Delhi NCR with operations in Mumbai and Bengaluru, Anthem delivers end-to-end creative strategy and production across 30+ Indian cities.",
+        text: "Anthem is an integrated creative marketing agency in India operating across three core business verticals: Events & Activations, Retail, and Anthem Amplify. Headquartered in Delhi NCR with operations in Mumbai and Bengaluru, Anthem delivers end-to-end creative strategy and production across 30+ Indian cities.",
       },
     },
     {
@@ -30,7 +30,7 @@ const faqStructuredData = {
       name: "Where does Anthem operate and manage events across India?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Anthem is headquartered in Delhi NCR with operations in Mumbai and Bengaluru, executing brand experiences across 30+ Indian cities. Having delivered 150+ campaigns for 80+ brands, Anthem manages multi-city brand roadshows, retail launches, and corporate events nationwide with centralized creative direction and vetted local production networks.",
+        text: "Anthem is headquartered in Delhi NCR with operations in Mumbai and Bengaluru, executing brand experiences across 30+ Indian cities. Having delivered 150+ brand experiences for 80+ brands, Anthem manages multi-city brand roadshows, retail launches, and corporate events nationwide with centralized creative direction and vetted local production networks.",
       },
     },
     {

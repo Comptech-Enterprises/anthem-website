@@ -27,9 +27,9 @@ export const contactFAQs: ContactFAQ[] = [
     links: [{ text: "brand activations", href: "/events-and-activations" }],
   },
   {
-    q: "What services does Anthem provide as an experiential marketing agency?",
-    a: "Anthem is a full-service experiential marketing agency offering brand activations, retail experiences, corporate events, and digital-physical campaigns. Services span concept development, venue sourcing, fabrication, artist and talent management, on-ground logistics, and post-event analytics. Anthem handles end-to-end execution so brands focus on strategy.",
-    links: [{ text: "full-service experiential marketing agency", href: "/services" }],
+    q: "What services does Anthem provide as an integrated creative marketing agency?",
+    a: "Anthem is an integrated creative marketing agency offering brand activations, retail experiences, corporate events, and digital-physical campaigns. Services span concept development, venue sourcing, fabrication, artist and talent management, on-ground logistics, and post-event analytics. Anthem handles end-to-end execution so brands focus on strategy.",
+    links: [{ text: "integrated creative marketing agency", href: "/services" }],
   },
   {
     q: "What is the typical budget range for an Anthem activation?",
@@ -38,8 +38,8 @@ export const contactFAQs: ContactFAQ[] = [
   },
   {
     q: "Can Anthem manage multi-city events and nationwide campaigns?",
-    a: "Anthem has executed 500+ events for 200+ brands across Delhi NCR, Mumbai, and Bengaluru, including simultaneous multi-city launches and quarter-long retail campaigns. Anthem's regional production teams enable consistent brand experience delivery across all three cities.",
-    links: [{ text: "500+ events", href: "/our-work" }],
+    a: "Anthem delivers events and campaigns across Delhi NCR, Mumbai, and Bengaluru, including simultaneous multi-city launches and quarter-long retail campaigns. Anthem's regional production teams enable consistent brand experience delivery across all three cities.",
+    links: [{ text: "events and campaigns", href: "/our-work" }],
   },
   {
     q: "Does Anthem work with international brands entering the Indian market?",

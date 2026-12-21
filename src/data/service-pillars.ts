@@ -65,9 +65,9 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     eyebrow: "Events & Activations",
     titlePrefix: "Events &",
     titleHighlight: "Activations",
-    metaTitle: "Events & Activations Agency in India",
+    metaTitle: "Events & Activations in India",
     metaDescription:
-      "Anthem is an experiential marketing agency in India. 150+ brand activations, live events, corporate conferences, immersive installations, roadshows and trade shows across 30+ cities including Delhi NCR, Mumbai and Bengaluru.",
+      "Events and activations by Anthem, an integrated creative marketing agency: brand activations, live events, corporate conferences, immersive installations, roadshows and trade shows across 30+ cities including Delhi NCR, Mumbai and Bengaluru.",
     intro:
       "We have produced over 150 large-scale brand experiences across 30+ Indian cities and international markets. Festivals, executive summits, immersive brand worlds, multi-city roadshows. Concept to production to on-ground delivery, all under one roof.",
     heroImage: `${R2}/what-we-do-events.webp`,
@@ -182,7 +182,7 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     eyebrow: "Retail",
     titlePrefix: "Retail",
     titleHighlight: "Experiences",
-    metaTitle: "Retail Marketing Agency in India",
+    metaTitle: "Retail Experiences & Store Rollouts in India",
     metaDescription:
       "Anthem builds retail experiences across India. Flagship store launches, pop-ups, in-store branding, visual merchandising, POSM and multi-store rollouts across 30+ cities including Delhi NCR, Mumbai and Bengaluru.",
     intro:
@@ -291,9 +291,9 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
     eyebrow: "Amplify",
     titlePrefix: "Anthem",
     titleHighlight: "Amplify",
-    metaTitle: "Creator & Influencer Marketing Agency India — Anthem Amplify",
+    metaTitle: "Creator & Influencer Marketing in India — Anthem Amplify",
     metaDescription:
-      "India's creator and influencer marketing agency. Product seeding, paid media, meme marketing, brand films, digital strategy and owned media IPs by Anthem.",
+      "Creator and influencer marketing from Anthem, an integrated creative marketing agency. Product seeding, paid media, meme marketing, brand films, digital strategy and owned media IPs by Anthem.",
     intro:
       "Creator and influencer marketing that turns brands into culture. Product seeding, paid media buying, meme marketing, brand films, digital strategy and owned media IPs across India. We build and manage full-spectrum creator ecosystems from nano and regional creators to celebrity talent, run always-on seeding calendars, produce brand films from script to final cut and operate owned media platforms including Food Talk India. Campaign-led or retainer, all in-house.",
     heroImage: `${R2}/what-we-do-digital.webp`,

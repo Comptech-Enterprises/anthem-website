@@ -8,10 +8,10 @@ const link = "text-accent underline underline-offset-2 hover:text-accent/80 tran
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
-    q: "What services does Anthem provide as an experiential marketing agency in India?",
+    q: "What services does Anthem provide as an integrated creative marketing agency in India?",
     a: (
       <>
-        Anthem is an integrated creative and experiential marketing agency in India operating across three core business verticals: Events &amp; Activations, Retail, and Anthem Amplify. Headquartered in Delhi NCR with operations in Mumbai and Bengaluru, Anthem delivers end-to-end creative strategy and production across 30+ Indian cities - spanning brand activations, product launches, and <Link href="/corporate-events-in-delhi" className={link}>corporate event management</Link> under Events &amp; Activations; flagship store launches, pop-ups, and in-store consumer experiences under Retail; and creator campaigns, brand ambassador programs, meme marketing, and short-form video production under Anthem Amplify.
+        Anthem is an integrated creative marketing agency in India operating across three core business verticals: Events &amp; Activations, Retail, and Anthem Amplify. Headquartered in Delhi NCR with operations in Mumbai and Bengaluru, Anthem delivers end-to-end creative strategy and production across 30+ Indian cities - spanning brand activations, product launches, and <Link href="/corporate-events-in-delhi" className={link}>corporate event management</Link> under Events &amp; Activations; flagship store launches, pop-ups, and in-store consumer experiences under Retail; and creator campaigns, brand ambassador programs, meme marketing, and short-form video production under Anthem Amplify.
       </>
     ),
   },
@@ -19,7 +19,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "Where does Anthem operate and manage events across India?",
     a: (
       <>
-        Anthem is headquartered in Delhi NCR with operations in Mumbai and Bengaluru, executing brand experiences across 30+ Indian cities. Having delivered 150+ campaigns for 80+ brands, Anthem manages multi-city brand roadshows, retail launches, and corporate events nationwide with centralized creative direction and vetted local production networks. Explore our nationwide portfolio in <Link href="/our-work" className={link}>our work</Link>.
+        Anthem is headquartered in Delhi NCR with operations in Mumbai and Bengaluru, executing brand experiences across 30+ Indian cities. Having delivered 150+ brand experiences for 80+ brands, Anthem manages multi-city brand roadshows, retail launches, and corporate events nationwide with centralized creative direction and vetted local production networks. Explore our nationwide portfolio in <Link href="/our-work" className={link}>our work</Link>.
       </>
     ),
   },

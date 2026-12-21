@@ -72,7 +72,7 @@ export default function Navbar() {
         <Link href="/" className="group flex items-center">
           <Image
             src="https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/logo.webp"
-            alt="Anthem — Experiential Marketing Agency"
+            alt="Anthem — Integrated Creative Marketing Agency"
             title="Anthem Logo"
             width={180}
             height={80}

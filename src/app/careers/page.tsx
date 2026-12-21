@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import { careersFAQs } from "@/data/page-faqs";
 
 export const metadata: Metadata = {
-  title: "Careers at Anthem — Join India's Top Experiential Agency",
+  title: "Careers at Anthem — Integrated Creative Marketing Agency",
   description:
     "Join the team behind India's biggest brand experiences. Open roles for producers, strategists and creatives at Anthem, New Delhi.",
   alternates: { canonical: "/careers" },

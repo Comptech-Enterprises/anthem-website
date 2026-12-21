@@ -229,8 +229,8 @@ function EditorialSplitList() {
 
 const SERVICES_FAQS = [
   {
-    q: "How do Anthem’s four service verticals work together on a single campaign?",
-    a: "Anthem’s four verticals are Events and Activations, Retail, Amplify and Owned IPs. On one campaign they often run side by side. A spirits launch, for example, might start with a live event, carry on through in-store branding at retail outlets, and stay visible online through Amplify’s creators and paid media. Because one team plans all of it, the brand message stays the same everywhere a customer meets it.",
+    q: "How do Anthem’s three core verticals work together on a single campaign?",
+    a: "Anthem’s three core verticals are Events and Activations, Retail and Anthem Amplify, supported by our Owned IPs. On one campaign they often run side by side. A spirits launch, for example, might start with a live event, carry on through in-store branding at retail outlets, and stay visible online through Amplify’s creators and paid media. Because one team plans all of it, the brand message stays the same everywhere a customer meets it.",
   },
   {
     q: "Which Anthem service should a brand start with?",
@@ -309,7 +309,7 @@ export default function ServicesOverview() {
 
             <Reveal delay={0.08}>
               <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-muted sm:text-lg">
-                Four connected verticals covering live experiences, spatial
+                Three core verticals and our Owned IPs, covering live experiences, spatial
                 retail, creator-led digital campaigns and proprietary cultural
                 IPs.
               </p>

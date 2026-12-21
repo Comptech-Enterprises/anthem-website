@@ -8,12 +8,12 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Our Services — Events, Retail, Creator Marketing & Owned IPs",
   description:
-    "Explore Anthem's four service verticals: Events & Activations, Retail Experiences, Anthem Amplify (Creators, Media & Production) and Owned Cultural IPs across India.",
+    "Explore Anthem's three core verticals: Events & Activations, Retail and Anthem Amplify (Creators, Media & Production), plus our Owned Cultural IPs.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Our Services — Events, Retail, Creator Marketing & Owned IPs | Anthem",
     description:
-      "Four connected verticals covering live experiences, spatial retail, creator-led digital campaigns and proprietary cultural IPs across India.",
+      "Three core verticals and our Owned IPs, covering live experiences, spatial retail, creator-led digital campaigns and cultural platforms across India.",
     url: "https://theanthem.in/services",
     siteName: "Anthem",
     type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Our Services — Events, Retail, Creator Marketing & Owned IPs | Anthem",
     description:
-      "Explore Anthem's four service verticals: Events & Activations, Retail, Amplify and Owned IPs.",
+      "Explore Anthem's three core verticals: Events & Activations, Retail and Anthem Amplify, plus Owned IPs.",
     images: [
       "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/what-we-do-events.webp",
     ],
@@ -43,7 +43,7 @@ const servicesListSchema = {
   "@type": "ItemList",
   name: "Anthem Services",
   description:
-    "Experiential marketing, retail design, creator marketing and proprietary cultural IPs by Anthem.",
+    "Events and activations, retail design, creator marketing and proprietary cultural IPs by Anthem.",
   itemListElement: [
     {
       "@type": "ListItem",
@@ -78,10 +78,10 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How do Anthem's four service verticals work together on a single campaign?",
+      name: "How do Anthem's three core verticals work together on a single campaign?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Anthem's four verticals are Events and Activations, Retail, Amplify and Owned IPs. On one campaign they often run side by side. A spirits launch, for example, might start with a live event, carry on through in-store branding at retail outlets, and stay visible online through Amplify's creators and paid media. Because one team plans all of it, the brand message stays the same everywhere a customer meets it.",
+        text: "Anthem's three core verticals are Events and Activations, Retail and Anthem Amplify, supported by our Owned IPs. On one campaign they often run side by side. A spirits launch, for example, might start with a live event, carry on through in-store branding at retail outlets, and stay visible online through Amplify's creators and paid media. Because one team plans all of it, the brand message stays the same everywhere a customer meets it.",
       },
     },
     {

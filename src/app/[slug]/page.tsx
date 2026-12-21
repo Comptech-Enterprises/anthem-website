@@ -29,7 +29,7 @@ export async function generateMetadata({
   const { service, city } = match;
   const pageTitle = `${service.name} Company in ${city.name}`;
   const fullTitle = `${pageTitle} | Anthem`;
-  const description = `Anthem is a leading ${service.name.toLowerCase()} company in ${city.name}. ${service.description}`;
+  const description = `Anthem, an integrated creative marketing agency, delivers ${service.name.toLowerCase()} in ${city.name}. ${service.description}`;
 
   return {
     title: pageTitle,

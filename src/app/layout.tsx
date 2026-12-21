@@ -33,11 +33,11 @@ export const metadata: Metadata = {
   description:
     "Anthem is an integrated creative marketing agency helping brands connect with people through ideas, experiences and culture, with a presence in Delhi NCR, Mumbai and Bengaluru.",
   keywords: [
-    "experiential marketing agency India",
+    "integrated creative marketing agency India",
     "creative marketing agency India",
     "brand activation agency",
     "event management company India",
-    "experiential marketing company India",
+    "integrated creative agency India",
     "live events agency Delhi",
     "brand experience agency",
     "corporate events India",

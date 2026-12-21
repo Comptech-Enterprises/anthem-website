@@ -16,12 +16,6 @@ const ZOHO_XMIWTLD =
 const fieldClass =
   "w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-3.5 font-body text-foreground placeholder:text-white/40 outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent";
 
-const stats = [
-  { value: "500+", label: "Events Delivered" },
-  { value: "30+", label: "Cities Covered" },
-  { value: "200+", label: "Brands Served" },
-];
-
 const testimonials = [
   {
     category: "Radico Khaitan — Retail & Brand Experiences",
@@ -119,7 +113,7 @@ export default function ContactPage() {
 
         {/* Two-column layout */}
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-          {/* Left — Scrolling Testimonials + Stats */}
+          {/* Left — Scrolling Testimonials */}
           <div className="flex flex-col gap-5 lg:h-full">
             <Reveal delay={0.1} className="flex flex-col lg:flex-1">
               <div className="relative h-[460px] overflow-hidden rounded-3xl lg:h-auto lg:flex-1 lg:min-h-[380px]">
@@ -174,24 +168,7 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-            </Reveal>
-
-            {/* Stats row */}
-            <div className="grid grid-cols-3 gap-2.5 lg:gap-4">
-              {stats.map((s) => (
-                <Reveal key={s.label} delay={0.3} className="h-full">
-                  <div className="h-full rounded-2xl border border-white/[0.1] bg-white/[0.04] p-3 text-center backdrop-blur-sm lg:p-5">
-                    <p className="font-display text-lg font-bold text-accent sm:text-2xl">
-                      {s.value}
-                    </p>
-                    <p className="mt-1 font-body text-[11px] leading-tight text-white/50 lg:text-xs">
-                      {s.label}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+            </Reveal>          </div>
 
           {/* Right — Contact form */}
           <Reveal delay={0.2} className="lg:h-full">
