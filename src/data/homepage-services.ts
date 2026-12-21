@@ -32,7 +32,7 @@ export const HOMEPAGE_SERVICES: HomepageService[] = [
   {
     name: "Pop-ups & Kiosks",
     description:
-      "Pop-up stores, mall kiosks and high-street installations. Ideal for market testing and product launches in high-footfall locations across India.",
+      "Pop-up stores, mall kiosks and high-street installations at 80% less than permanent retail. Ideal for market testing and product launches in high-footfall locations across India.",
     vertical: "Retail",
   },
   {

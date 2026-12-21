@@ -210,7 +210,7 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       },
       {
         title: "Pop-ups & Kiosks",
-        desc: "Pop-up stores, mall kiosks, high-street installations and travel retail setups. Pop-ups let brands test markets, launch products or build buzz in high-footfall locations. We handle design, fabrication and on-ground build.",
+        desc: "Pop-up stores, mall kiosks, high-street installations and travel retail setups. Pop-ups cost roughly 80% less than a permanent store and let brands test markets, launch products or build buzz in high-footfall locations. We handle design, fabrication and on-ground build.",
       },
       {
         title: "Shopper & Trade Marketing",
@@ -249,7 +249,7 @@ export const SERVICE_PILLARS: Record<PillarId, ServicePillar> = {
       },
       {
         q: "How much does a pop-up store cost in India?",
-        a: "It depends on location, size and duration. A basic mall pop-up can start from 3 to 5 lakh for a weekend activation. A fully designed pop-up with custom fabrication runs 10 to 25 lakh. Pop-ups let brands test markets or launch products without a long-term lease. We share detailed proposals after a briefing call.",
+        a: "It depends on location, size and duration. A basic mall pop-up can start from 3 to 5 lakh for a weekend activation. A fully designed pop-up with custom fabrication runs 10 to 25 lakh. Pop-ups cost roughly 80% less than a permanent retail outlet and let brands test markets or launch products without a long-term lease. We share detailed proposals after a briefing call.",
       },
       {
         q: "What industries does Anthem work with for retail marketing?",
