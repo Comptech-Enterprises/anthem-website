@@ -114,26 +114,15 @@ export default function ContactPage() {
         {/* Two-column layout */}
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           {/* Left — Scrolling Testimonials */}
-          <div className="flex flex-col gap-5 lg:h-full">
-            <Reveal delay={0.1} className="flex flex-col lg:flex-1">
-              <div className="relative h-[460px] overflow-hidden rounded-3xl lg:h-auto lg:flex-1 lg:min-h-[380px]">
-                <div
-                  className="absolute inset-0 overflow-hidden"
-                  style={{
-                    maskImage:
-                      "linear-gradient(to bottom, transparent, black 7%, black 93%, transparent)",
-                    WebkitMaskImage:
-                      "linear-gradient(to bottom, transparent, black 7%, black 93%, transparent)",
-                  }}
-                >
-                  <div
-                    className="animate-marquee-vertical flex flex-col gap-3 p-4 hover:[animation-play-state:paused] lg:gap-5 lg:p-6"
-                    style={{ animationDuration: "55s" }}
-                  >
+          <div className="order-2 flex min-w-0 flex-col gap-5 lg:order-1 lg:h-full">
+            <Reveal delay={0.1} className="flex min-w-0 flex-col lg:flex-1">
+              <div className="relative overflow-hidden rounded-3xl lg:h-auto lg:flex-1 lg:min-h-[380px]">
+                <div className="testi-mask overflow-hidden lg:absolute lg:inset-0">
+                  <div className="testi-track flex w-max py-4 hover:[animation-play-state:paused] lg:w-auto lg:flex-col lg:p-6">
                     {[...testimonials, ...testimonials].map((t, i) => (
                       <div
                         key={`${t.category}-${i}`}
-                        className="shrink-0 rounded-2xl border border-white/[0.1] bg-white/[0.06] p-4 lg:p-6"
+                        className="mr-3 w-[280px] shrink-0 rounded-2xl border border-white/[0.1] bg-white/[0.06] p-4 lg:mr-0 lg:mb-5 lg:w-auto lg:p-6"
                       >
                         <div className="mb-2 flex items-center justify-between gap-3 lg:mb-3">
                           <Stars />
@@ -171,7 +160,7 @@ export default function ContactPage() {
             </Reveal>          </div>
 
           {/* Right — Contact form */}
-          <Reveal delay={0.2} className="lg:h-full">
+          <Reveal delay={0.2} className="order-1 min-w-0 lg:order-2 lg:h-full">
             <div className="flex h-full flex-col justify-center rounded-3xl border border-white/[0.1] bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8 lg:p-10">
               <iframe
                 title="zoho-target"
