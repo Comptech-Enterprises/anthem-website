@@ -88,8 +88,6 @@ export const SERVICE_VERTICALS: ServiceVertical[] = [
     highlights: [
       "Food Talk India",
       "Explorers Club",
-      "Community Platforms",
-      "Brand Partnerships",
     ],
     href: "/our-work#owned-ips",
     img: `${R2}/what-we-do-owned-ip.webp`,
@@ -185,10 +183,6 @@ function EditorialSplitList() {
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-display text-sm font-bold text-accent">
                     {s.index}
-                  </span>
-                  <span className="h-px w-6 bg-accent/60" aria-hidden="true" />
-                  <span className="font-body text-xs uppercase tracking-[0.14em] text-muted-2">
-                    {s.tagline}
                   </span>
                 </div>
 

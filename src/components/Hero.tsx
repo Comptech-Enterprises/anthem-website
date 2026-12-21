@@ -152,10 +152,10 @@ export default function Hero() {
           {words.map((w, i) => (
             <Fragment key={w}>
               {i > 0 && " "}
-              <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+              <span className="-mb-[0.1em] inline-block overflow-hidden align-bottom">
                 <span
                   ref={(el) => { wordRefs.current[i] = el; }}
-                  className={`inline-block hero-word-hide ${w === "Integrated" ? "text-gradient" : ""}`}
+                  className={`inline-block pb-[0.22em] hero-word-hide ${w === "Integrated" ? "text-gradient" : ""}`}
                 >
                   {w}
                 </span>

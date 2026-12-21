@@ -20,8 +20,8 @@ const founders = [
     copy: "The creative engine behind Anthem's most iconic work, Anjali brings a consumer-first lens and an instinct for culture. From conceptualising immersive brand worlds to bringing a vision into reality, she ensures every experience feels intentional, premium, and deeply resonant.",
     img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/founders-Anjali-Batra.webp",
     href: undefined,
-    linkedin: "https://www.linkedin.com/in/anjali-batra-1b45a636",
-    instagram: "https://www.instagram.com/anjali__batra/",
+    linkedin: undefined,
+    instagram: undefined,
   },
 ];
 
@@ -125,6 +125,16 @@ export default function Founders() {
               <span className="h-px w-10 bg-accent" aria-hidden="true" />
               The Team
             </h2>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <Image
+              src="/team.webp"
+              alt="The Anthem team"
+              width={2000}
+              height={1334}
+              sizes="(max-width: 1280px) 92vw, 1200px"
+              className="mb-8 h-auto w-full rounded-3xl border border-border"
+            />
           </Reveal>
           <Reveal delay={0.05}>
             <p className="font-body text-lg leading-relaxed text-muted">
