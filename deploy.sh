@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SERVER="anthem"
+SERVER="root@64.227.137.4"
 REPO_DIR="~/anthem-website"
 IMAGE="anthem-website"
 CONTAINER="anthem"
@@ -9,13 +9,13 @@ CONTAINER="anthem"
 echo "=== Deploying to $SERVER ==="
 
 echo ">> Pulling latest on server..."
-ssh "$SERVER" "cd $REPO_DIR && git pull"
+ssh "$SERVER" "cd $REPO_DIR && git pull --ff-only"
 
 echo ">> Building Docker image..."
 ssh "$SERVER" "cd $REPO_DIR && docker build -t $IMAGE ."
 
 echo ">> Restarting container..."
-ssh "$SERVER" "docker stop $CONTAINER 2>/dev/null || true && docker rm $CONTAINER 2>/dev/null || true && docker run -d --name $CONTAINER -p 3000:3000 --restart unless-stopped $IMAGE"
+ssh "$SERVER" "docker stop $CONTAINER 2>/dev/null || true && docker rm $CONTAINER 2>/dev/null || true && docker run -d --name $CONTAINER -p 127.0.0.1:3000:3000 --restart unless-stopped $IMAGE"
 
 echo ">> Waiting for server to come up..."
 sleep 5
