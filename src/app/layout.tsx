@@ -34,11 +34,11 @@ export const metadata: Metadata = {
   description:
     "Anthem is an integrated creative marketing agency helping brands connect with people through ideas, experiences and culture, with a presence in Delhi NCR, Mumbai and Bengaluru.",
   keywords: [
-    "experiential marketing agency India",
+    "integrated creative marketing agency India",
     "creative marketing agency India",
     "brand activation agency",
     "event management company India",
-    "experiential marketing company India",
+    "integrated creative agency India",
     "live events agency Delhi",
     "brand experience agency",
     "corporate events India",
@@ -140,7 +140,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "Anthem",
               url: "https://theanthem.in",
-              logo: "https://theanthem.in/logo.png",
+              logo: "https://theanthem.in/logo.webp",
               description:
                 "Anthem is an integrated creative marketing agency in India, with a presence in Delhi NCR, Mumbai and Bengaluru.",
               foundingDate: "2014",
@@ -153,8 +153,8 @@ export default function RootLayout({
                 addressCountry: "IN",
               },
               sameAs: [
-                "https://www.instagram.com/theanthemindia/",
-                "https://www.linkedin.com/company/theanthemindia/",
+                "https://www.instagram.com/anthem.in/",
+                "https://www.linkedin.com/company/anthemagency/",
               ],
               numberOfEmployees: {
                 "@type": "QuantitativeValue",

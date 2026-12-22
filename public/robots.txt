@@ -28,7 +28,7 @@ User-agent: PerplexityBot
 Allow: /
 
 
-User-agent: GoogleExtended
+User-agent: Google-Extended
 Allow: /
 
 

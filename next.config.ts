@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
               "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev https://www.google-analytics.com https://www.googletagmanager.com",
+              "media-src 'self' https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev",
               "font-src 'self' data:",
               "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
               "frame-src https://www.google.com",
@@ -28,15 +29,6 @@ const nextConfig: NextConfig = {
             ].join("; "),
           },
         ],
-      },
-    ];
-  },
-  async redirects() {
-    return [
-      {
-        source: "/services",
-        destination: "/our-work",
-        permanent: true,
       },
     ];
   },

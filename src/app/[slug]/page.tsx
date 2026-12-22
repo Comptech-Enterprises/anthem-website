@@ -27,15 +27,16 @@ export async function generateMetadata({
   if (!match) return { title: "Anthem" };
 
   const { service, city } = match;
-  const title = `${service.name} Company in ${city.name} — Anthem`;
-  const description = `Anthem is a leading ${service.name.toLowerCase()} company in ${city.name}. ${service.description}`;
+  const pageTitle = `${service.name} Company in ${city.name}`;
+  const fullTitle = `${pageTitle} | Anthem`;
+  const description = `Anthem, an integrated creative marketing agency, delivers ${service.name.toLowerCase()} in ${city.name}. ${service.description}`;
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: { canonical: `/${slug}` },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: `https://theanthem.in/${slug}`,
       siteName: "Anthem",
@@ -52,7 +53,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
     },
   };

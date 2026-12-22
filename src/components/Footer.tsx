@@ -3,9 +3,10 @@ import Link from "next/link";
 
 const pages = [
   ["Home", "/"],
+  ["Services", "/services"],
   ["Our Work", "/our-work"],
   ["Careers", "/careers"],
-  ["Contact Us", "/#enquiry"],
+  ["Contact Us", "/contact"],
 ];
 
 const socials = [
@@ -40,7 +41,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center">
               <Image
                 src="https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/logo.webp"
-                alt="Anthem — Experiential Marketing Agency"
+                alt="Anthem — Integrated Creative Marketing Agency"
                 title="Anthem Logo"
                 width={120}
                 height={90}

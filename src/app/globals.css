@@ -48,7 +48,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes body a scroll container and breaks position: sticky */
+  overflow-x: clip;
 }
 
 ::selection {
@@ -198,6 +199,45 @@ body {
     #000 92%,
     transparent
   );
+}
+
+/* Vertical marquee — cards scroll upward, duplicated for seamless loop */
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+.animate-marquee-vertical {
+  animation: marquee-vertical 25s linear infinite;
+}
+
+/* Contact testimonials — slide left to right on mobile, scroll up from lg */
+@keyframes testi-x {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.testi-track {
+  animation: testi-x 55s linear infinite;
+}
+.testi-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+@media (min-width: 1024px) {
+  .testi-track {
+    animation-name: marquee-vertical;
+  }
+  .testi-mask {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  }
 }
 
 /* soft floating for ambient accents */

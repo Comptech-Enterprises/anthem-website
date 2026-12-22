@@ -20,8 +20,8 @@ const founders = [
     copy: "The creative engine behind Anthem's most iconic work, Anjali brings a consumer-first lens and an instinct for culture. From conceptualising immersive brand worlds to bringing a vision into reality, she ensures every experience feels intentional, premium, and deeply resonant.",
     img: "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads/founders-Anjali-Batra.webp",
     href: undefined,
-    linkedin: "https://www.linkedin.com/in/anjali-batra-1b45a636",
-    instagram: "https://www.instagram.com/anjali__batra/",
+    linkedin: undefined,
+    instagram: undefined,
   },
 ];
 
@@ -127,20 +127,57 @@ export default function Founders() {
             </h2>
           </Reveal>
           <Reveal delay={0.05}>
+            <Image
+              src="/team.webp"
+              alt="The Anthem team"
+              width={2000}
+              height={1334}
+              sizes="(max-width: 1280px) 92vw, 1200px"
+              className="mb-8 h-auto w-full rounded-3xl border border-border"
+            />
+          </Reveal>
+          <Reveal delay={0.05}>
             <p className="font-body text-lg leading-relaxed text-muted">
-              Anthem is an integrated experiential marketing agency with a 30+ member team of strategists, creative directors, experiential producers, content creators and digital marketers. We&apos;re headquartered in{" "}
-              <Link href="/experience-design-in-delhi" className="text-accent underline-offset-2 hover:underline">Delhi NCR</Link> with operations in{" "}
-              <Link href="/event-management-in-mumbai" className="text-accent underline-offset-2 hover:underline">Mumbai</Link>. Founded in 2014 by{" "}
-              <Link href="http://shuchir.theanthem.in/" target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-2 hover:underline">Shuchir Suri</Link> and Anjali Batra, the team has delivered over 150 brand experiences across 30+ cities in India for 80+ brands including{" "}
-              <Link href="/services/hiring-campaign-diageo-india" className="text-accent underline-offset-2 hover:underline">Diageo</Link>,{" "}
-              <Link href="/services/bcg-india-leadership-meet" className="text-accent underline-offset-2 hover:underline">BCG</Link>,{" "}
-              <Link href="/services/whisky-experiments" className="text-accent underline-offset-2 hover:underline">Johnnie Walker</Link>,{" "}
-              <Link href="/services/don-julio-cinco-on" className="text-accent underline-offset-2 hover:underline">Don Julio</Link>,{" "}
-              <Link href="/services/hendricks-house-of-oddities" className="text-accent underline-offset-2 hover:underline">Hendrick&apos;s</Link> and{" "}
-              <Link href="/services/arks-store-launch" className="text-accent underline-offset-2 hover:underline">ARKS by Ranbir Kapoor</Link>.
-              {" "}Our in-house capabilities cover creative strategy, experience design, event production and fabrication, content production, and influencer marketing through our creator network Anthem Amplify. We also create and run our own experiential properties.{" "}
-              <Link href="https://foodtalk.theanthem.in/" target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-2 hover:underline">Food Talk India</Link> is one of the country&apos;s leading food culture platforms.{" "}
-              <Link href="https://www.instagram.com/exploraboratories/" target="_blank" rel="noopener noreferrer" className="text-accent underline-offset-2 hover:underline">Explorers Club</Link> is a lifestyle and culture-led festival that has drawn 1.5 lakh+ attendees across 3 cities. Every project is handled end-to-end, from concept through execution and post-event content.
+              We are a team of skilled professionals, bringing together diverse
+              backgrounds, expertise and perspectives across creative, strategy,{" "}
+              <Link
+                href="/careers"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                design
+              </Link>
+              ,{" "}
+              <Link
+                href="/events-and-activations"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                production
+              </Link>
+              ,{" "}
+              <Link
+                href="/amplify"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                digital and marketing
+              </Link>
+              . With experience across industries and an understanding of
+              different brands, businesses and audiences, we bring the right mix
+              of minds and{" "}
+              <Link
+                href="/services"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                capabilities
+              </Link>{" "}
+              to every project. Different strengths, one collaborative approach,
+              and a shared drive to{" "}
+              <Link
+                href="/our-work"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                create work that makes an impact
+              </Link>
+              .
             </p>
           </Reveal>
         </div>

@@ -11,11 +11,11 @@ export const careersFAQs: FAQItem[] = [
   },
   {
     q: "Where are Anthem team members located, and is work remote or on-site?",
-    a: "Headquartered in Delhi NCR (Chhatarpur, New Delhi) with a robust operating footprint in Mumbai, Anthem directs execution crews pan-India. Given that core activations involve physical fabrication, on-site event execution, and experiential setups across 30+ cities, technical and production positions are based on-ground. Strategic planning, digital marketing, and design disciplines operate on a hybrid workflow anchored out of our Delhi NCR and Mumbai offices.",
+    a: "Headquartered in Delhi NCR (Chhatarpur, New Delhi) with a robust operating footprint in Mumbai, Anthem directs execution crews pan-India. Given that core activations involve physical fabrication, on-site event execution, and experiential setups across 30+ cities, technical and production positions are based on-ground. Strategic planning, digital marketing, and design disciplines are anchored out of our Delhi NCR and Mumbai offices.",
   },
   {
     q: "What is work culture and team size at Anthem?",
-    a: "Established in 2014 by Shuchir Suri and Anjali Batra, Anthem operates with a 30+ member team of strategists, experiential producers, and digital marketers. The agency fosters high-ownership execution where creative concepts move rapidly into live activations. Team members get direct exposure across integrated campaigns-ranging from executive corporate meets for BCG to large-scale 100,000+ attendee culture festivals.",
+    a: "Established in 2014 by Shuchir Suri and Anjali Batra, Anthem operates with a team of strategists, experiential producers, and digital marketers. The agency fosters high-ownership execution where creative concepts move rapidly into live activations. Team members get direct exposure across integrated campaigns-ranging from executive corporate meets for BCG to large-scale 100,000+ attendee culture festivals.",
   },
   {
     q: "What brands and projects do employees work on at Anthem?",
@@ -63,7 +63,7 @@ export const caseStudyFAQs: Record<string, FAQItem[]> = {
     },
     {
       q: "Who produces and executes World Class Festival in India?",
-      a: "World Class Festival India is produced end-to-end by Anthem, an integrated creative and experiential marketing agency headquartered in Delhi NCR with an active operational presence in Mumbai. Anthem directs the full lifecycle for Diageo India-encompassing creative strategy, spatial architecture, stage fabrication, talent management, F&B curation, and live execution.",
+      a: "World Class Festival India is produced end-to-end by Anthem, an integrated creative marketing agency headquartered in Delhi NCR with an active operational presence in Mumbai. Anthem directs the full lifecycle for Diageo India-encompassing creative strategy, spatial architecture, stage fabrication, talent management, F&B curation, and live execution.",
     },
   ],
   "bcg-india-leadership-meet": [
@@ -72,8 +72,8 @@ export const caseStudyFAQs: Record<string, FAQItem[]> = {
       a: "The BCG India Leadership Meet served as a premier 3-day executive retreat conceptualized for 500+ senior leaders and partners of Boston Consulting Group (BCG) India. Anthem directed the venture end-to-end as an integrated leadership experience, uniting plenary keynote sessions, interactive strategy tracks, custom spatial architecture, resort operations, recognition galas, and live music stages.",
     },
     {
-      q: "Is Anthem a top corporate event company in Delhi NCR for large enterprise meets?",
-      a: "Yes. Headquartered in Delhi NCR with a 12-year operational footprint, Anthem ranks among the premier corporate event management companies in India. The team routinely executes multi-day enterprise gatherings-such as the BCG Palooza leadership retreat in Goa for 500+ attendees-overseeing hospitality logistics, complex AV setups, stage fabrication, and live run-of-show execution.",
+      q: "Does Anthem manage large enterprise meets in Delhi NCR?",
+      a: "Yes. Headquartered in Delhi NCR with a 12-year operational footprint, Anthem delivers corporate events as one of its core capabilities. The team routinely executes multi-day enterprise gatherings-such as the BCG Palooza leadership retreat in Goa for 500+ attendees-overseeing hospitality logistics, complex AV setups, stage fabrication, and live run-of-show execution.",
     },
     {
       q: "How does Anthem plan and manage corporate parties, annual days, and executive galas?",
@@ -128,11 +128,11 @@ export const caseStudyFAQs: Record<string, FAQItem[]> = {
   ],
   "arks-store-launch": [
     {
-      q: "What retail launch services does Anthem provide as an experiential marketing agency?",
+      q: "What retail launch services does Anthem provide as an integrated creative marketing agency?",
       a: "Anthem delivers turnkey retail launch and brand activation services across India, covering spatial concept design, dramatic reveal staging, celebrity management, guest curation, mall licensing, and crowd operations. For the launch of ARKS (A Ranbir Kapoor Studio) at DLF Avenue Saket, New Delhi, Anthem orchestrated end-to-end event production, a live fireside chat, an interactive matcha bar, and safe crowd logistics for over 5,000 attendees.",
     },
     {
-      q: "How does an experiential agency manage large crowds and celebrity appearances at mall store launches?",
+      q: "How does Anthem manage large crowds and celebrity appearances at mall store launches?",
       a: "Managing high-profile celebrity store launches in premium shopping centres requires multi-tier security zoning, mall authority coordination, and frictionless guest flow. For Ranbir Kapoor’s ARKS flagship launch at DLF Avenue Saket, Anthem deployed dedicated VIP arrival corridors, zoned security barricading, staged queueing for 5,000+ public fans, and private invite-only preview access to ensure guest safety without compromising brand intimacy.",
     },
     {
@@ -155,7 +155,7 @@ export const caseStudyFAQs: Record<string, FAQItem[]> = {
   "whisky-experiments": [
     {
       q: "What experiential marketing agency led Johnnie Walker Black Label’s Whisky Experiments campaign in India?",
-      a: "Anthem, an integrated creative and experiential marketing agency headquartered in Delhi NCR with offices in Mumbai, conceptualised and executed the year-long Johnnie Walker Black Label ‘Whisky Experiments’ platform for Diageo India. The campaign repositioned the iconic Scotch whisky into contemporary cocktail culture across 500+ activated on-trade outlets, 50+ bespoke activations, and 5 large-scale experiential events.",
+      a: "Anthem, an integrated creative marketing agency headquartered in Delhi NCR with offices in Mumbai, conceptualised and executed the year-long Johnnie Walker Black Label ‘Whisky Experiments’ platform for Diageo India. The campaign repositioned the iconic Scotch whisky into contemporary cocktail culture across 500+ activated on-trade outlets, 50+ bespoke activations, and 5 large-scale experiential events.",
     },
     {
       q: "How does an integrated brand campaign reposition a heritage spirits brand for modern consumers?",
@@ -189,7 +189,7 @@ export const caseStudyFAQs: Record<string, FAQItem[]> = {
     },
     {
       q: "What corporate event management services does Anthem deliver in Delhi NCR and across India?",
-      a: "Anthem is a premier corporate event management and experiential marketing agency headquartered in Delhi NCR with an office in Mumbai. Anthem delivers end-to-end corporate event services across India, including executive leadership offsites, corporate retreats, employer branding summits, employee engagement festivals, annual stakeholder meets, brand IP rollouts, and experiential hackathons. Anthem’s full-service scope encompasses creative concepting, venue transformation, stage and AV production, hospitality, artist and keynote curation, and digital content capture.",
+      a: "Anthem is an integrated creative marketing agency headquartered in Delhi NCR with an office in Mumbai. Anthem delivers end-to-end corporate event services across India, including executive leadership offsites, corporate retreats, employer branding summits, employee engagement festivals, annual stakeholder meets, brand IP rollouts, and experiential hackathons. Anthem’s full-service scope encompasses creative concepting, venue transformation, stage and AV production, hospitality, artist and keynote curation, and digital content capture.",
     },
     {
       q: "How does Anthem design unconventional corporate events differently from traditional event planners?",

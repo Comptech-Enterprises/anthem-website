@@ -29,7 +29,7 @@ export default function About() {
 
         <Reveal delay={0.05}>
           <h2 className="max-w-4xl font-display text-3xl font-bold leading-tight sm:text-5xl">
-            An experiential agency that delivers{" "}
+            An integrated creative marketing agency that delivers{" "}
             <span className="text-gradient">360° brand campaigns</span> — rooted
             in innovation, consumer insight and storytelling.
           </h2>
