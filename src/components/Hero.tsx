@@ -8,6 +8,11 @@ const R2 = "https://pub-c591ee037cf34224a3fb5b70122e4a59.r2.dev/uploads";
 
 const slides = [
   {
+    src: `${R2}/projects-don-julio-1.webp`,
+    name: "Anthem Don Julio Brand Experience",
+    alt: "Don Julio brand experience and runway showcase produced by Anthem",
+  },
+  {
     src: `${R2}/sliders-1.webp`,
     name: "Anthem Live Brand Experience Showcase",
     alt: "Live experiential marketing event and crowd activation produced by Anthem",
