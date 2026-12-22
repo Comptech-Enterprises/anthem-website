@@ -11,15 +11,18 @@ jobs:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1
         with:
-          host: 13.234.21.123
-          username: ec2-user
+          host: 64.227.137.4
+          username: root
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
+            set -e
             cd ~/anthem-website
-            git pull
+            git pull --ff-only
             docker build -t anthem-website .
-            docker stop anthem 2>/dev/null || true
-            docker rm anthem 2>/dev/null || true
-            docker run -d --name anthem -p 3000:3000 --restart unless-stopped anthem-website
-            sleep 5
-            curl -sf http://localhost:3000 > /dev/null && echo "Deploy OK" || echo "Deploy FAILED"
+            docker rm -f anthem 2>/dev/null || true
+            docker run -d --name anthem -p 127.0.0.1:3000:3000 --restart unless-stopped anthem-website
+            curl -sf --retry 15 --retry-delay 1 --retry-all-errors -o /dev/null http://127.0.0.1:3000
+            echo "Deploy OK"
+            # Old images and build cache previously filled the server disk.
+            docker image prune -f
+            docker builder prune -f --filter until=168h
