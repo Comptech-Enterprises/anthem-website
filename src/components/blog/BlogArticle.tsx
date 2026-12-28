@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BlogBackdrop from "./BlogBackdrop";
 import BlogBreadcrumbs from "./BlogBreadcrumbs";
 import BlogLeadForm from "./BlogLeadForm";
 import BlogMobileCta from "./BlogMobileCta";
@@ -33,6 +34,7 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
 
   return (
     <div className="relative pb-28 pt-40 sm:pt-44">
+      <BlogBackdrop />
       <BlogBreadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.title }]} />
       <BlogMobileCta formId={FORM_ID} />
 

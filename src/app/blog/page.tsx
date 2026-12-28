@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
+import BlogBackdrop from "@/components/blog/BlogBackdrop";
 import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
 import BlogList from "@/components/blog/BlogList";
 import BlogMeta from "@/components/blog/BlogMeta";
@@ -27,6 +28,7 @@ export default function BlogPage() {
       <SmoothScroll />
       <Navbar />
       <main className="relative flex-1">
+        <BlogBackdrop />
         <BlogBreadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
         <div className="mx-auto max-w-[1440px] px-6 pb-28 pt-44 sm:px-10 md:pt-52">
           <h1 className="sr-only">Anthem Blog</h1>
