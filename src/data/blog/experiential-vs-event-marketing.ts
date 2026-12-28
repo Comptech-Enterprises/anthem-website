@@ -18,7 +18,7 @@ const post: BlogPost = {
   readingMinutes: 18,
   cover: {
     src: "/blog/experiential-vs-event-marketing-cover.webp",
-    alt: "Experiential Marketing versus Event Marketing: What Is the Difference? With Indian examples",
+    alt: "Experiential Marketing versus Event Marketing guide cover image",
     width: 1600,
     height: 900,
   },
