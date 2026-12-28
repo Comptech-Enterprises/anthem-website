@@ -5,10 +5,10 @@ import Reveal from "./Reveal";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export const ZOHO_ACTION = "https://crm.zoho.in/crm/WebToLeadForm";
-export const ZOHO_XNQSJSDP =
+const ZOHO_ACTION = "https://crm.zoho.in/crm/WebToLeadForm";
+const ZOHO_XNQSJSDP =
   "d9ddfb2c95414f25515752ab245967c6c0ca43ca6bca131757c50bbc13d7b9a7";
-export const ZOHO_XMIWTLD =
+const ZOHO_XMIWTLD =
   "482c44dfdb88df2d950b50a0ccc1c0f528c6789209fc73ec2e7ea85e8936234f08487edb3aaa4737b303b060f8874d34";
 
 const fieldClass =

@@ -2,11 +2,11 @@ import Image from "next/image";
 import AuthorCard, { AuthorPhoto } from "./AuthorCard";
 import BlogBackdrop from "./BlogBackdrop";
 import BlogBreadcrumbs from "./BlogBreadcrumbs";
-import BlogLeadForm from "./BlogLeadForm";
 import BlogMobileCta from "./BlogMobileCta";
 import BlogRow from "./BlogRow";
 import BlogToc from "./BlogToc";
 import ShareButton from "./ShareButton";
+import ContactForm from "../ContactForm";
 import { formatDate, posts } from "@/data/blog";
 import type { BlogPost } from "@/data/blog/types";
 
@@ -86,8 +86,12 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
 
           <div className="mx-auto w-full max-w-[965px]">
             <AuthorCard author={post.author} />
-            <div id={FORM_ID} className="xl:sticky xl:top-32">
-              <BlogLeadForm postTitle={post.title} />
+            <div
+              id={FORM_ID}
+              className="rounded-3xl border border-white/[0.1] bg-white/[0.04] p-6 sm:p-8 xl:sticky xl:top-28 xl:max-h-[calc(100vh-8rem)] xl:overflow-y-auto xl:p-5"
+            >
+              <p className="mb-4 font-display text-lg font-semibold leading-snug">Talk to the Anthem team</p>
+              <ContactForm leadSource="Anthem Website - Blog" compact />
             </div>
           </div>
         </div>
