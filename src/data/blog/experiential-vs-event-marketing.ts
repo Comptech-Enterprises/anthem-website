@@ -22,10 +22,10 @@ const post: BlogPost = {
   dateModified: "2026-12-28",
   readingMinutes: 18,
   cover: {
-    src: "/blog/experiential-vs-event-marketing-banner.webp",
+    src: "/blog/experiential-vs-event-marketing-cover-1200x630.webp",
     alt: "Experiential Marketing versus Event Marketing guide cover image",
-    width: 1600,
-    height: 900,
+    width: 1200,
+    height: 630,
   },
   toc: [
   {
