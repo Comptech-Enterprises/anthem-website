@@ -31,7 +31,7 @@ export const careersFAQs: FAQItem[] = [
   },
   {
     q: "What is hiring and interview process at Anthem?",
-    a: "Our recruitment process follows four structured stages: 1. Portfolio Submission - Submit your CV and case study deck to hr@theanthem.in. 2. Initial Review - Our team reviews materials and connects within 7 business days. 3. Practical Task - Candidates complete a practical brief (spatial layout, campaign idea, or creator plan). 4. Leadership Interview - Final interview with co-founders and department leads.",
+    a: "Our recruitment process follows four structured stages: 1. Portfolio Submission - Submit your CV and case study deck to hr@theanthem.in. 2. Initial Review - Our team reviews materials and connects within 7 business days. 3. Practical Task - Candidates complete a practical brief (spatial layout, campaign idea, or creator plan). 4. Leadership Interview - Final interview with founders and department leads.",
   },
   {
     q: "What specific skills and qualifications does Anthem prioritize?",
