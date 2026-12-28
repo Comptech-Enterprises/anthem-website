@@ -60,10 +60,7 @@ export function AuthorAbout({ author }: { author: BlogAuthor }) {
     <section aria-label="About the author" className="mt-14 rounded-2xl border border-border bg-surface p-6 sm:p-8">
       <p className="mb-5 font-body text-xs font-bold uppercase tracking-[0.14em] text-accent">About the author</p>
       <AuthorName author={author} />
-      <p className="mt-5 font-body leading-relaxed text-foreground">{author.bio}</p>
-      {author.about.map((text) => (
-        <p key={text} className="mt-4 font-body text-[15px] leading-relaxed text-muted">{text}</p>
-      ))}
+      <p className="mt-5 font-body leading-relaxed text-muted">{author.about}</p>
       <LinkedInLink author={author} />
     </section>
   );

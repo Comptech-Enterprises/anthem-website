@@ -6,8 +6,8 @@ export interface BlogAuthor {
   linkedin: string;
   /** One line, shown beside the article. */
   bio: string;
-  /** Paragraphs shown after the article. */
-  about: string[];
+  /** Introduction shown after the article. */
+  about: string;
 }
 
 export interface BlogPost {
