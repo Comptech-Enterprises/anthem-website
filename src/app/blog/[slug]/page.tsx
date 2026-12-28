@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
-import BlogArticle from "@/components/BlogArticle";
+import BlogArticle from "@/components/blog/BlogArticle";
 import Footer from "@/components/Footer";
 import { getPost, posts } from "@/data/blog";
 
@@ -75,6 +75,7 @@ export default async function BlogPostPage({
         logo: { "@type": "ImageObject", url: `${SITE}/logo.webp` },
       },
       mainEntityOfPage: url,
+      articleSection: post.category,
       keywords: post.keywords.join(", "),
       inLanguage: "en-IN",
     },

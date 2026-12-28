@@ -5,7 +5,11 @@ import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
-import { formatDate, posts } from "@/data/blog";
+import BlogBreadcrumbs from "@/components/blog/BlogBreadcrumbs";
+import BlogList from "@/components/blog/BlogList";
+import BlogMeta from "@/components/blog/BlogMeta";
+import { ReadButton } from "@/components/blog/BlogRow";
+import { posts } from "@/data/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -15,50 +19,48 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  const latest = posts[0];
+
   return (
     <>
       <ScrollProgress />
       <SmoothScroll />
       <Navbar />
-      <main className="flex-1">
-        <section className="container-x pb-28 pt-36 sm:pt-44">
-          <h1 className="mb-12 font-display text-4xl font-bold sm:text-6xl">
-            The Anthem <span className="text-gradient">Blog</span>
-          </h1>
-          <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface transition-colors hover:border-accent"
-                >
-                  <Image
-                    src={post.cover.src}
-                    alt={post.cover.alt}
-                    width={post.cover.width}
-                    height={post.cover.height}
-                    sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 400px"
-                    priority
-                    className="h-auto w-full"
-                  />
-                  <div className="flex flex-1 flex-col p-6">
-                    <p className="font-body text-xs text-muted">
-                      <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
-                      <span className="mx-2 text-muted-2" aria-hidden>·</span>
-                      {post.readingMinutes} min read
-                    </p>
-                    <h2 className="mt-3 font-display text-xl font-semibold leading-snug transition-colors group-hover:text-accent">
-                      {post.title}
-                    </h2>
-                    <p className="mt-3 font-body text-sm leading-relaxed text-muted">
-                      {post.description}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+      <main className="relative flex-1">
+        <BlogBreadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
+        <div className="mx-auto max-w-[1440px] px-6 pb-28 pt-44 sm:px-10 md:pt-52">
+          <h1 className="sr-only">Anthem Blog</h1>
+          <section className="grid items-center gap-10 md:grid-cols-2">
+            <div>
+              <h2 className="font-display text-5xl font-medium leading-none tracking-[-0.03em] md:text-7xl">Latest</h2>
+              <Link
+                href={`/blog/${latest.slug}`}
+                className="mt-8 block max-w-[560px] font-display text-[26px] font-medium leading-[1.2] tracking-[-0.02em] transition-colors hover:text-accent md:text-[36px]"
+              >
+                {latest.title}
+              </Link>
+              <div className="mt-8 flex flex-col gap-5">
+                <BlogMeta post={latest} />
+                <ReadButton slug={latest.slug} />
+              </div>
+            </div>
+            <Link
+              href={`/blog/${latest.slug}`}
+              className="order-first block overflow-hidden rounded-3xl border border-border md:order-none"
+            >
+              <Image
+                src={latest.cover.src}
+                alt={latest.cover.alt}
+                width={latest.cover.width}
+                height={latest.cover.height}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                priority
+                className="h-auto w-full"
+              />
+            </Link>
+          </section>
+          <BlogList />
+        </div>
       </main>
       <Footer />
     </>

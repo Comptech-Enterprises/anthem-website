@@ -7,6 +7,7 @@ const post: BlogPost = {
   metaTitle: "Experiential vs Event Marketing in India: Guide & Examples",
   description:
     "Experiential marketing vs event marketing explained with Indian examples across retail, corporate, FMCG and lifestyle, ROI metrics, compliance and FAQs.",
+  category: "Guides",
   keywords: [
     "experiential marketing vs event marketing",
     "experiential marketing India",

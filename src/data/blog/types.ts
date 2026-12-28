@@ -4,6 +4,7 @@ export interface BlogPost {
   /** Used as-is in the browser tab, without the "| Anthem" suffix. */
   metaTitle: string;
   description: string;
+  category: string;
   keywords: string[];
   /** ISO dates (YYYY-MM-DD). */
   datePublished: string;
