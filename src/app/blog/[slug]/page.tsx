@@ -1,0 +1,121 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Navbar from "@/components/Navbar";
+import ScrollProgress from "@/components/ScrollProgress";
+import SmoothScroll from "@/components/SmoothScroll";
+import BlogArticle from "@/components/BlogArticle";
+import Footer from "@/components/Footer";
+import { getPost, posts } from "@/data/blog";
+
+const SITE = "https://theanthem.in";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return posts.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return { title: "Blog" };
+  const { src: url, alt, width, height } = post.cover;
+  return {
+    title: { absolute: post.metaTitle },
+    description: post.description,
+    keywords: post.keywords,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      title: post.metaTitle,
+      description: post.description,
+      url: `${SITE}/blog/${slug}`,
+      siteName: "Anthem",
+      type: "article",
+      locale: "en_IN",
+      publishedTime: post.datePublished,
+      modifiedTime: post.dateModified,
+      images: [{ url, alt, width, height }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.metaTitle,
+      description: post.description,
+      images: [url],
+    },
+  };
+}
+
+export default async function BlogPostPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const url = `${SITE}/blog/${slug}`;
+  const org = { "@type": "Organization", name: "Anthem", url: SITE };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.description,
+      image: `${SITE}${post.cover.src}`,
+      datePublished: post.datePublished,
+      dateModified: post.dateModified,
+      author: org,
+      publisher: {
+        ...org,
+        logo: { "@type": "ImageObject", url: `${SITE}/logo.webp` },
+      },
+      mainEntityOfPage: url,
+      keywords: post.keywords.join(", "),
+      inLanguage: "en-IN",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: post.faqs.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        ["Home", SITE],
+        ["Blog", `${SITE}/blog`],
+        [post.title, url],
+      ].map(([name, item], i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+        item,
+      })),
+    },
+  ];
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ScrollProgress />
+      <SmoothScroll />
+      <Navbar />
+      <main className="flex-1">
+        <BlogArticle post={post} />
+      </main>
+      <Footer />
+    </>
+  );
+}
