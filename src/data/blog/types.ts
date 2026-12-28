@@ -4,9 +4,7 @@ export interface BlogAuthor {
   /** Square photo in /public. */
   photo: string;
   linkedin: string;
-  /** One line, shown beside the article. */
-  bio: string;
-  /** Introduction shown after the article. */
+  /** Introduction shown with the article. */
   about: string;
 }
 

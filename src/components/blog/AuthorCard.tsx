@@ -43,24 +43,12 @@ function LinkedInLink({ author }: { author: BlogAuthor }) {
   );
 }
 
-/** Short card beside the article. Wide screens only: below `xl` it would repeat AuthorAbout. */
+/** Shown beside the article on wide screens, and after it below `xl`. */
 export default function AuthorCard({ author }: { author: BlogAuthor }) {
   return (
-    <section aria-label="Author" className="mb-10 hidden xl:block">
+    <section aria-label="About the author" className="mb-10">
       <AuthorName author={author} />
-      <p className="mt-4 font-body text-sm leading-relaxed text-muted">{author.bio}</p>
-      <LinkedInLink author={author} />
-    </section>
-  );
-}
-
-/** Full introduction shown after the article. */
-export function AuthorAbout({ author }: { author: BlogAuthor }) {
-  return (
-    <section aria-label="About the author" className="mt-14 rounded-2xl border border-border bg-surface p-6 sm:p-8">
-      <p className="mb-5 font-body text-xs font-bold uppercase tracking-[0.14em] text-accent">About the author</p>
-      <AuthorName author={author} />
-      <p className="mt-5 font-body leading-relaxed text-muted">{author.about}</p>
+      <p className="mt-4 font-body text-sm leading-relaxed text-muted">{author.about}</p>
       <LinkedInLink author={author} />
     </section>
   );

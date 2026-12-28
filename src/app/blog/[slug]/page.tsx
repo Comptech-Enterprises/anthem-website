@@ -75,7 +75,7 @@ export default async function BlogPostPage({
         "@type": "Person",
         name: post.author.name,
         jobTitle: post.author.role,
-        description: post.author.bio,
+        description: post.author.about,
         image: `${SITE}${post.author.photo}`,
         sameAs: [post.author.linkedin],
         worksFor: org,

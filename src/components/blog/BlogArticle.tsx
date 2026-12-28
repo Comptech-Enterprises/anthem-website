@@ -1,5 +1,5 @@
 import Image from "next/image";
-import AuthorCard, { AuthorAbout, AuthorPhoto } from "./AuthorCard";
+import AuthorCard, { AuthorPhoto } from "./AuthorCard";
 import BlogBackdrop from "./BlogBackdrop";
 import BlogBreadcrumbs from "./BlogBreadcrumbs";
 import BlogLeadForm from "./BlogLeadForm";
@@ -82,7 +82,6 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
                 <li key={tag} className="rounded-full bg-surface-3 px-3 py-1 font-body text-xs text-muted">{tag}</li>
               ))}
             </ul>
-            <AuthorAbout author={post.author} />
           </div>
 
           <div className="mx-auto w-full max-w-[965px]">
