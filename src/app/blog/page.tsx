@@ -41,6 +41,9 @@ export default function BlogPage() {
               >
                 {latest.title}
               </Link>
+              <p className="mt-5 line-clamp-3 max-w-[560px] font-body text-base leading-relaxed text-muted md:text-lg">
+                {latest.excerpt}
+              </p>
               <div className="mt-8 flex flex-col gap-5">
                 <BlogMeta post={latest} />
                 <ReadButton slug={latest.slug} />

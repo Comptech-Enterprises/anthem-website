@@ -22,6 +22,7 @@ export default function BlogRow({ post }: { post: BlogPost }) {
         <h3 className="font-display text-2xl font-medium leading-tight tracking-[-0.01em] lg:text-[28px]">
           <Link href={`/blog/${post.slug}`} className="transition-colors hover:text-accent">{post.title}</Link>
         </h3>
+        <p className="-mt-3 line-clamp-2 font-body text-base leading-relaxed text-muted">{post.excerpt}</p>
         <div className="flex flex-col gap-4">
           <BlogMeta post={post} />
           <ReadButton slug={post.slug} />

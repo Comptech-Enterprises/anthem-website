@@ -14,6 +14,8 @@ export interface BlogPost {
   /** Used as-is in the browser tab, without the "| Anthem" suffix. */
   metaTitle: string;
   description: string;
+  /** Opening lines of the article, shown under the title on the blog page. */
+  excerpt: string;
   author: BlogAuthor;
   category: string;
   keywords: string[];

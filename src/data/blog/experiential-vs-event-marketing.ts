@@ -4,10 +4,12 @@ import type { BlogPost } from "./types";
 const post: BlogPost = {
   slug: "experiential-marketing-vs-event-marketing",
   title:
-    "Experiential Marketing vs Event Marketing: What Is the Difference? (With Indian Examples)",
+    "Experiential Marketing vs Event Marketing: What Is the Difference?",
   metaTitle: "Experiential vs Event Marketing in India: Guide & Examples",
   description:
     "Experiential marketing vs event marketing explained with Indian examples across retail, corporate, FMCG and lifestyle, ROI metrics, compliance and FAQs.",
+  excerpt:
+    "Experiential marketing builds a hands-on, two-way brand interaction designed to change how people feel, remember, and talk about a brand. Event marketing gathers an audience at a planned time and place to communicate a message, launch a product, or build relationships.",
   author: shuchirSuri,
   category: "Guides",
   keywords: [
@@ -20,7 +22,7 @@ const post: BlogPost = {
   dateModified: "2026-12-28",
   readingMinutes: 18,
   cover: {
-    src: "/blog/experiential-vs-event-marketing-cover.webp",
+    src: "/blog/experiential-vs-event-marketing-banner.webp",
     alt: "Experiential Marketing versus Event Marketing guide cover image",
     width: 1600,
     height: 900,
