@@ -28,6 +28,7 @@ export async function generateMetadata({
     title: { absolute: post.metaTitle },
     description: post.description,
     keywords: post.keywords,
+    authors: [{ name: post.author.name, url: post.author.linkedin }],
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       title: post.metaTitle,
@@ -36,6 +37,7 @@ export async function generateMetadata({
       siteName: "Anthem",
       type: "article",
       locale: "en_IN",
+      authors: [post.author.name],
       publishedTime: post.datePublished,
       modifiedTime: post.dateModified,
       images: [{ url, alt, width, height }],
@@ -69,7 +71,15 @@ export default async function BlogPostPage({
       image: `${SITE}${post.cover.src}`,
       datePublished: post.datePublished,
       dateModified: post.dateModified,
-      author: org,
+      author: {
+        "@type": "Person",
+        name: post.author.name,
+        jobTitle: post.author.role,
+        description: post.author.bio,
+        image: `${SITE}${post.author.photo}`,
+        sameAs: [post.author.linkedin],
+        worksFor: org,
+      },
       publisher: {
         ...org,
         logo: { "@type": "ImageObject", url: `${SITE}/logo.webp` },

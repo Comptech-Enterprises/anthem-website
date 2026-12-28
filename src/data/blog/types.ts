@@ -1,9 +1,22 @@
+export interface BlogAuthor {
+  name: string;
+  role: string;
+  /** Square photo in /public. */
+  photo: string;
+  linkedin: string;
+  /** One line, shown beside the article. */
+  bio: string;
+  /** Paragraphs shown after the article. */
+  about: string[];
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
   /** Used as-is in the browser tab, without the "| Anthem" suffix. */
   metaTitle: string;
   description: string;
+  author: BlogAuthor;
   category: string;
   keywords: string[];
   /** ISO dates (YYYY-MM-DD). */

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AuthorCard, { AuthorAbout, AuthorPhoto } from "./AuthorCard";
 import BlogBackdrop from "./BlogBackdrop";
 import BlogBreadcrumbs from "./BlogBreadcrumbs";
 import BlogLeadForm from "./BlogLeadForm";
@@ -10,24 +11,6 @@ import { formatDate, posts } from "@/data/blog";
 import type { BlogPost } from "@/data/blog/types";
 
 const FORM_ID = "blog-form";
-
-const profiles = [
-  ["LinkedIn", "https://www.linkedin.com/company/anthemagency/"],
-  ["Instagram", "https://www.instagram.com/anthem.in/?hl=en"],
-];
-
-function Avatar({ size }: { size: number }) {
-  return (
-    <Image
-      src="/blog/anthem-avatar.webp"
-      alt=""
-      width={size}
-      height={size}
-      className="shrink-0 rounded-full"
-      style={{ width: size, height: size }}
-    />
-  );
-}
 
 export default function BlogArticle({ post }: { post: BlogPost }) {
   const more = posts.filter((p) => p.slug !== post.slug).slice(0, 4);
@@ -45,9 +28,11 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
           </h1>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3 font-body text-sm text-muted">
-              <Avatar size={44} />
+              <AuthorPhoto author={post.author} size={44} />
               <div>
-                <p className="font-medium text-foreground">By Anthem</p>
+                <p>
+                  <span className="font-medium text-foreground">By {post.author.name}</span>, {post.author.role}
+                </p>
                 <p className="mt-1 text-xs sm:text-sm">
                   Last updated: <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time>
                   <span aria-hidden> · </span>
@@ -97,35 +82,11 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
                 <li key={tag} className="rounded-full bg-surface-3 px-3 py-1 font-body text-xs text-muted">{tag}</li>
               ))}
             </ul>
+            <AuthorAbout author={post.author} />
           </div>
 
           <div className="mx-auto w-full max-w-[965px]">
-            <section aria-label="About the author" className="mb-10">
-              <div className="flex items-center gap-4">
-                <Avatar size={64} />
-                <div>
-                  <p className="font-display text-base font-semibold">Anthem</p>
-                  <p className="font-body text-xs text-muted">Integrated creative marketing agency</p>
-                </div>
-              </div>
-              <p className="mt-4 font-body text-sm leading-relaxed text-muted">
-                Anthem helps brands connect with people through ideas, experiences and culture, with teams in Delhi NCR,
-                Mumbai and Bengaluru.
-              </p>
-              <div className="mt-4 flex gap-2">
-                {profiles.map(([label, href]) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg bg-surface-3 px-3 py-2 font-body text-xs text-foreground transition-colors hover:bg-accent hover:text-black"
-                  >
-                    {label}
-                  </a>
-                ))}
-              </div>
-            </section>
+            <AuthorCard author={post.author} />
             <div id={FORM_ID} className="xl:sticky xl:top-32">
               <BlogLeadForm postTitle={post.title} />
             </div>

@@ -1,3 +1,4 @@
+import { shuchirSuri } from "./authors";
 import type { BlogPost } from "./types";
 
 const post: BlogPost = {
@@ -7,6 +8,7 @@ const post: BlogPost = {
   metaTitle: "Experiential vs Event Marketing in India: Guide & Examples",
   description:
     "Experiential marketing vs event marketing explained with Indian examples across retail, corporate, FMCG and lifestyle, ROI metrics, compliance and FAQs.",
+  author: shuchirSuri,
   category: "Guides",
   keywords: [
     "experiential marketing vs event marketing",
