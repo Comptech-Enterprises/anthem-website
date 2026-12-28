@@ -36,6 +36,10 @@ User-agent: Googlebot
 Allow: /
 
 
+User-agent: Bingbot
+Allow: /
+
+
 # Block admin/private paths
 User-agent: *
 Disallow: /api/

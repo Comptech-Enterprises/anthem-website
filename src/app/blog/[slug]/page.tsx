@@ -61,58 +61,61 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const url = `${SITE}/blog/${slug}`;
-  const org = { "@type": "Organization", name: "Anthem", url: SITE };
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: post.title,
-      description: post.description,
-      image: `${SITE}${post.cover.src}`,
-      datePublished: post.datePublished,
-      dateModified: post.dateModified,
-      author: {
-        "@type": "Person",
-        name: post.author.name,
-        jobTitle: post.author.role,
-        description: post.author.about,
-        image: `${SITE}${post.author.photo}`,
-        sameAs: [post.author.linkedin],
-        worksFor: org,
+  const org = { "@type": "Organization", name: "The Anthem", url: `${SITE}/` };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        headline: post.title,
+        description: post.description,
+        image: `${SITE}${post.cover.src}`,
+        datePublished: post.datePublished,
+        dateModified: post.dateModified,
+        author: {
+          "@type": "Person",
+          name: post.author.name,
+          url: post.author.linkedin,
+          jobTitle: post.author.role,
+          description: post.author.about,
+          image: `${SITE}${post.author.photo}`,
+          sameAs: [post.author.linkedin],
+          worksFor: org,
+        },
+        publisher: {
+          ...org,
+          logo: { "@type": "ImageObject", url: `${SITE}/logo.webp` },
+        },
+        articleSection: post.category,
+        keywords: post.keywords.join(", "),
+        inLanguage: "en-IN",
       },
-      publisher: {
-        ...org,
-        logo: { "@type": "ImageObject", url: `${SITE}/logo.webp` },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          ["Home", `${SITE}/`],
+          ["Blog", `${SITE}/blog`],
+          // The part before the colon, e.g. "Experiential Marketing vs Event Marketing".
+          [post.title.split(":")[0], url],
+        ].map(([name, item], i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name,
+          item,
+        })),
       },
-      mainEntityOfPage: url,
-      articleSection: post.category,
-      keywords: post.keywords.join(", "),
-      inLanguage: "en-IN",
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: post.faqs.map(({ q, a }) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        ["Home", SITE],
-        ["Blog", `${SITE}/blog`],
-        [post.title, url],
-      ].map(([name, item], i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name,
-        item,
-      })),
-    },
-  ];
+      {
+        "@type": "FAQPage",
+        mainEntity: post.faqs.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          // Answers may contain inline HTML for the page; schema gets plain text.
+          acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") },
+        })),
+      },
+    ],
+  };
 
   return (
     <>
