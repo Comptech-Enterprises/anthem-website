@@ -6,7 +6,7 @@ import VendorPage from "@/components/VendorPage";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Vendor Registration",
+  title: "Introduce Your Services",
   description:
     "Register your business as a vendor with Anthem. Share your contact details, the services you offer and the cities you work in.",
   alternates: { canonical: "/vendors" },

@@ -129,7 +129,7 @@ export default function VendorForm() {
           "Sending..."
         ) : (
           <>
-            Register as Vendor
+            Submit Your Profile
             <span aria-hidden="true" className="text-lg">
               &rarr;
             </span>

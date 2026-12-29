@@ -24,7 +24,7 @@ export default function VendorPage() {
           <div className="mb-16 text-center">
             <p className="mb-4 font-hand text-lg text-accent">Partner With Anthem</p>
             <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Vendor <span className="text-gradient">Registration</span>
+              Introduce <span className="text-gradient">Your Services</span>
             </h1>
             <p className="mx-auto mt-5 max-w-lg font-body text-[13px] leading-relaxed text-white/70 lg:text-base">
               Do you supply services for events, retail or brand experiences? Add your details and join our vendor list.
