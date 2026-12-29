@@ -10,7 +10,7 @@ const ZOHO_XNQSJSDP =
 const ZOHO_XMIWTLD =
   "482c44dfdb88df2d950b50a0ccc1c0f528c6789209fc73ec2e7ea85e8936234f08487edb3aaa4737b303b060f8874d34";
 
-const fieldClass =
+export const fieldClass =
   "w-full rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 font-body text-foreground placeholder:text-white/40 outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent";
 
 /** The enquiry form on the contact page and beside blog posts. Submits to Zoho CRM. */
