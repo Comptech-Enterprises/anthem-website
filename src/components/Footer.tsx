@@ -6,6 +6,7 @@ const pages = [
   ["Services", "/services"],
   ["Our Work", "/our-work"],
   ["Blog", "/blog"],
+  ["Awards", "/awards"],
   ["Careers", "/careers"],
   ["Vendors", "/vendors"],
   ["Contact Us", "/contact"],
