@@ -7,6 +7,7 @@ const pages = [
   ["Our Work", "/our-work"],
   ["Blog", "/blog"],
   ["Careers", "/careers"],
+  ["Vendors", "/vendors"],
   ["Contact Us", "/contact"],
 ];
 
@@ -54,7 +55,7 @@ export default function Footer() {
 
           <div className="flex flex-col items-center gap-6 sm:items-end">
             <nav aria-label="Footer navigation">
-              <ul className="flex flex-wrap items-center gap-6 font-body text-sm">
+              <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-body text-sm sm:justify-end">
                 {pages.map(([label, href]) => (
                   <li key={href}>
                     <Link
