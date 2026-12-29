@@ -87,7 +87,7 @@ export default function ContactForm({
           <input type="hidden" name="xnQsjsdp" value={ZOHO_XNQSJSDP} />
           <input type="hidden" name="xmIwtLD" value={ZOHO_XMIWTLD} />
           <input type="hidden" name="actionType" value="TGVhZHM=" />
-          <input type="hidden" name="returnURL" value="null" />
+          <input type="hidden" name="returnURL" value="https://theanthem.in/thank-you" />
           <input type="hidden" name="zc_gad" value="" />
           <input
             type="hidden"

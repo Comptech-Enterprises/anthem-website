@@ -47,9 +47,7 @@ export default function JobApplication() {
                 Send us your portfolio, a note about yourself, and the role you see yourself in.
               </p>
               <a
-                href="https://mail.google.com/mail/?view=cm&to=hr@theanthem.in&su=Application%20—%20Anthem"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:hr@theanthem.in?subject=Application%20%E2%80%94%20Anthem"
                 className="group relative inline-flex items-center gap-3 rounded-full border border-accent/40 px-8 py-4 font-display text-lg font-semibold text-accent transition-all hover:border-accent hover:shadow-[0_0_40px_var(--accent-glow)]"
               >
                 <span className="relative z-10">hr@theanthem.in</span>

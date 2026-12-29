@@ -10,7 +10,7 @@ import { careersFAQs } from "@/data/page-faqs";
 export const metadata: Metadata = {
   title: "Careers at Anthem — Integrated Creative Marketing Agency",
   description:
-    "Join the team behind India's biggest brand experiences. Open roles for producers, strategists and creatives at Anthem, New Delhi.",
+    "Join the team behind India's biggest brand experiences. Open roles for producers, strategists and creatives across Delhi NCR, Mumbai and Bengaluru.",
   alternates: { canonical: "/careers" },
 };
 
