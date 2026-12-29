@@ -3,21 +3,6 @@
 import { useEffect, useRef, useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { fieldClass } from "./ContactForm";
 
-const services = [
-  "Fabrication & stage",
-  "Sound & lighting",
-  "LED & AV",
-  "Decor & florals",
-  "Catering & bar",
-  "Printing & branding",
-  "Photo & video",
-  "Artists & talent",
-  "Staffing & hospitality",
-  "Transport & logistics",
-  "Venue",
-  "Other",
-];
-
 const field = `${fieldClass} py-3.5`;
 const labelClass = "font-body text-[13px] text-white/60 lg:text-sm";
 
@@ -38,8 +23,6 @@ function Field({ label, ...input }: { label: string } & InputHTMLAttributes<HTML
  */
 export default function VendorForm() {
   const [submitted, setSubmitted] = useState<[string, string][] | null>(null);
-  const [serviceError, setServiceError] = useState(false);
-  const servicesRef = useRef<HTMLFieldSetElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
 
   // The confirmation is shorter than the form, so bring it into view.
@@ -50,12 +33,6 @@ export default function VendorForm() {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const chosen = data.getAll("services").map(String);
-    if (chosen.length === 0) {
-      setServiceError(true);
-      servicesRef.current?.querySelector("input")?.focus();
-      return;
-    }
     const value = (name: string) => String(data.get(name) ?? "").trim();
     const summary: [string, string][] = [
       ["Business", value("business")],
@@ -64,8 +41,7 @@ export default function VendorForm() {
       ["Phone", value("phone")],
       ["Based in", value("city")],
       ["Website or profile", value("website")],
-      ["Services", chosen.join(", ")],
-      ["About", value("about")],
+      ["Work and services", value("services")],
     ];
     setSubmitted(summary.filter(([, v]) => v));
   }
@@ -112,38 +88,16 @@ export default function VendorForm() {
         <Field label="Website or Instagram" name="website" maxLength={200} placeholder="Link to your work" />
       </div>
 
-      <fieldset
-        ref={servicesRef}
-        aria-describedby={serviceError ? "services-error" : undefined}
-        onChange={() => setServiceError(false)}
-      >
-        <legend className={labelClass}>
-          Services you offer <span className="text-red-500">*</span>
-        </legend>
-        <div className="mt-3 flex flex-wrap gap-2.5">
-          {services.map((service) => (
-            <label key={service} className="cursor-pointer">
-              <input type="checkbox" name="services" value={service} className="peer sr-only" />
-              <span className="block rounded-full border border-white/[0.12] bg-white/[0.05] px-4 py-2.5 font-body text-[13px] text-white/80 transition-colors hover:border-accent peer-checked:border-accent peer-checked:bg-accent peer-checked:text-black peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-black lg:text-sm">
-                {service}
-              </span>
-            </label>
-          ))}
-        </div>
-        {serviceError && (
-          <p id="services-error" role="alert" className="mt-3 font-body text-sm text-red-400">
-            Choose at least one service.
-          </p>
-        )}
-      </fieldset>
-
       <label className="flex flex-col gap-2">
-        <span className={labelClass}>About your work</span>
+        <span className={labelClass}>
+          Your work and services <span className="text-red-500">*</span>
+        </span>
         <textarea
-          name="about"
-          rows={4}
+          name="services"
+          rows={6}
+          required
           maxLength={2000}
-          placeholder="Past projects, team size, cities you cover..."
+          placeholder="Tell us what services you offer, your past work and the cities you cover..."
           className={field}
         />
       </label>

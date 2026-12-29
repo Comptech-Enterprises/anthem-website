@@ -19,6 +19,7 @@ const links = [
   { label: "Our Work", href: "/our-work", kind: "route" as const },
   { label: "Blog", href: "/blog", kind: "route" as const },
   { label: "Careers", href: "/careers", kind: "route" as const },
+  { label: "Vendors", href: "/vendors", kind: "route" as const },
   { label: "Contact Us", href: "/contact", kind: "route" as const },
 ];
 
@@ -191,7 +192,7 @@ export default function Navbar() {
         }`}
       >
         <div className="overflow-hidden">
-          <ul className="container-x flex flex-col py-3 divide-y divide-border/30">
+          <ul className="container-x flex max-h-[calc(100dvh-6rem)] flex-col divide-y divide-border/30 overflow-y-auto overscroll-contain py-3">
             {links.map((l) => {
               if (l.kind === "dropdown") {
                 return (
