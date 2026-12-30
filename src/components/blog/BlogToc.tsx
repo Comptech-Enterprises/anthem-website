@@ -16,6 +16,9 @@ export default function BlogToc({ toc }: { toc: BlogPost["toc"] }) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= 140) current = id;
       }
+      // Short closing sections cannot scroll up to the header, so the page end counts as the last one.
+      const { scrollHeight } = document.documentElement;
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= scrollHeight - 2) current = toc[toc.length - 1]?.id;
       setActive(current);
     };
     update();

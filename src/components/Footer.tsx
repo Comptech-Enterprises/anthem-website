@@ -12,6 +12,11 @@ const pages = [
   ["Contact Us", "/contact"],
 ];
 
+const legalPages = [
+  ["Privacy Policy", "/privacy-policy"],
+  ["Terms and Conditions", "/terms-and-conditions"],
+];
+
 const socials = [
   {
     label: "Instagram",
@@ -91,6 +96,18 @@ export default function Footer() {
             </address>
           </div>
         </div>
+
+        <nav aria-label="Legal" className="mt-12 border-t border-border pt-6">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-body text-xs sm:justify-end">
+            {legalPages.map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="text-muted transition-colors hover:text-accent">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );
