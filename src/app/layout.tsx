@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import Analytics from "@/components/Analytics";
+import Clarity from "@/components/Clarity";
 import { Poppins, Roboto, Playwrite_NZ_Basic } from "next/font/google";
 import "./globals.css";
 
@@ -114,6 +115,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Analytics />
+        <Clarity />
         {/* Google Site Name structured data */}
         <script
           type="application/ld+json"
